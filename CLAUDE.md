@@ -25,3 +25,24 @@ Renstek oyunlarını yükleyip güncelleyen Android uygulaması. iOS sonra: Appl
 
 ## Sürüm numaraları
 - Numara `Cargo.toml` içinde. İlk yayın `0.1.0`; düzeltme üçüncü haneyi, yeni özellik ikinciyi artırır. `1.0.0`'a geçilmez, harfli numara kullanılmaz, ayrıca onay istenmez.
+
+## Yeni oyun eklemek
+`oyunlar.json` dosyasına kayıt eklenip `main` dalına gönderilir; launcher'ı yeniden yayınlamak gerekmez. Oyunun:
+- paket adı `com.renstek.` ile başlar,
+- yayın etiketi `v0.1.0`, dosyası `<repo adı>-0.1.0.apk` biçimindedir,
+- APK'sı kalıcı Renstek anahtarıyla imzalıdır,
+- ikonu yalnızca `rect`, `circle` ve ortalı `text` içeren bir SVG'dir,
+- adı ve açıklaması Latin harfleriyle yazılır.
+
+APK için JDK 17+, Android SDK (platform 37) ve NDK 29 gerekir. Varsayılan yerleri `~/Android/jdk17` ve `~/Android/Sdk`; `JAVA_HOME` ve `ANDROID_HOME` ile değiştirilebilir.
+
+# Yayın düzeni
+
+Bu düzen de Renstek'in tüm projelerinde geçerlidir; yeni uygulamalar ve sonraki yayınlar hep böyle hazırlanır.
+
+- **Simge:** iOS tipi yuvarlak köşeli kare. Köşe eğrisi `renstek-pms/assets/icon.svg` içindeki zemin yoluyla aynıdır (yarıçap yaklaşık %22,4), zemin turuncu `#F26B1F`, çizim beyaz. Windows, Linux ve web simgeleri kenar boşluksuz; macOS `.icns` kenar boşluklu; iPhone (`apple-touch-icon`) ve maskable simgeler tam kare kalır, çünkü köşeyi sistem yuvarlar.
+- **README:** en üstte `docs/afis.png` (koyu zemin, solda simge, ad ve İngilizce tanıtım, sağda gerçek ekran görüntüsü). Altında aç / indir düğmeleri, kullanılan dillerin logolu rozetleri, sürüm, platform ve lisans rozetleri. Önce İngilizce, sonra Türkçe anlatım. Kaynaktan derleme ve geliştirme bilgisi yazılmaz, kurulum adımları yazılır.
+- **Lisans:** tüm hakları saklıdır. `LICENSE` dosyası olur, README'nin altında da yazar.
+- **Sürüm:** yukarıdaki sürümleme kuralı uygulanır; değişiklik günlüğü ya da yayın notu güncellenir ve kurulum dosyaları GitHub Releases'e konur.
+- **Launcher:** Android oyunu buradaki `oyunlar.json` listesine, masaüstü uygulaması Renstek Launcher'a eklenir. Launcher ile kurulan uygulamada uygulama içi güncelleme kapanır, Launcher yoksa açık kalır.
+- **Profil:** yeni ürün `tunagirit/tunagirit` README'sindeki listeye eklenir.
