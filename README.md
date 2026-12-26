@@ -82,5 +82,5 @@ Android 5.0 ve üstü gerekir. iOS sürümü henüz yok.
 <p align="center">
   © 2026 Renstek · <b>All rights reserved / Tüm hakları saklıdır.</b><br/>
   The source is public for viewing only — see <a href="LICENSE">LICENSE</a>. · Kaynak kodu yalnızca incelenmek için açıktır — <a href="LICENSE">LICENSE</a>.
-  <br/><sub>Third party / Üçüncü taraf: <a href="https://github.com/not-fl3/miniquad">miniquad</a> (MIT / Apache-2.0, including <code>QuadNative.java</code>; <a href="https://github.com/tunagirit/renstek-sudoku/blob/main/UCUNCU-TARAF.md">licence text</a>) · Noto Sans (SIL OFL 1.1, <a href="assets/NOTO-LISANS.txt">licence</a>) · other Rust dependencies are listed in <code>Cargo.lock</code></sub>
+  <br/><sub>Third party / Üçüncü taraf: <a href="https://github.com/not-fl3/miniquad">miniquad</a> (MIT / Apache-2.0, including <code>QuadNative.java</code>; <a href="https://github.com/tunagirit/renstek-sudoku/blob/main/UCUNCU-TARAF.md">licence text</a>) · Montserrat (SIL OFL 1.1, <a href="assets/MONTSERRAT-LISANS.txt">licence</a>) · other Rust dependencies are listed in <code>Cargo.lock</code></sub>
 </p>
