@@ -245,6 +245,44 @@
           ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
         ]
       }
+    },
+    {
+      "id": "minesweeper",
+      "paket": "com.renstek.minesweeper",
+      "repo": "tunagirit/renstek-minesweeper",
+      "ad": {
+        "en": "Minesweeper",
+        "tr": "Mayın Tarlası"
+      },
+      "aciklama": {
+        "en": "Clear the board without a single guess; endless boards, four levels. No ads, works offline.",
+        "tr": "Hiç tahmin etmeden tabloyu temizle; sınırsız tablo, dört seviye. Reklamsız, internetsiz oynanır."
+      },
+      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"18\" y=\"18\" width=\"8.4\" height=\"8.4\" rx=\"1.6\" fill=\"#F79F6D\"/><rect x=\"27.8\" y=\"18\" width=\"8.4\" height=\"8.4\" rx=\"1.6\" fill=\"#F79F6D\"/><rect x=\"37.6\" y=\"18\" width=\"8.4\" height=\"8.4\" rx=\"1.6\" fill=\"#fff\"/><rect x=\"37.6\" y=\"27.8\" width=\"8.4\" height=\"8.4\" rx=\"1.6\" fill=\"#F79F6D\"/><rect x=\"37.6\" y=\"37.6\" width=\"8.4\" height=\"8.4\" rx=\"1.6\" fill=\"#F79F6D\"/><circle cx=\"27.1\" cy=\"36.9\" r=\"5.6\" fill=\"#fff\"/><rect x=\"17.4\" y=\"35.8\" width=\"19.4\" height=\"2.2\" rx=\"1.1\" fill=\"#fff\"/><rect x=\"26\" y=\"27.2\" width=\"2.2\" height=\"19.4\" rx=\"1.1\" fill=\"#fff\"/><circle cx=\"31.7\" cy=\"41.5\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"32.3\" cy=\"42.1\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"32.9\" cy=\"42.7\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"31.7\" cy=\"32.3\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"32.3\" cy=\"31.7\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"32.9\" cy=\"31.1\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"22.5\" cy=\"41.5\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"21.9\" cy=\"42.1\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"21.3\" cy=\"42.7\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"22.5\" cy=\"32.3\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"21.9\" cy=\"31.7\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"21.3\" cy=\"31.1\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"25.2\" cy=\"35\" r=\"1.5\" fill=\"#F26B1F\"/><rect x=\"40.1\" y=\"19.6\" width=\"1.3\" height=\"5.4\" rx=\"0.4\" fill=\"#F26B1F\"/><rect x=\"40.1\" y=\"19.6\" width=\"3.9\" height=\"3\" rx=\"0.5\" fill=\"#F26B1F\"/></svg>",
+      "gorseller": [
+        "docs/oyun.png",
+        "docs/koyu.png",
+        "docs/ana-ekran.png",
+        "docs/tablet.png"
+      ],
+      "ozellikler": {
+        "en": [
+          ["Never a guess", "Every board can be solved by thinking alone, and the first tap is always safe."],
+          ["Four levels", "Easy, Medium, Hard and Expert, from 10 to 40 mines. Every game is a new board."],
+          ["Easy flags", "Hold a square to flag it, or switch on flag mode. Tap a finished number to open around it."],
+          ["Hint and try again", "A hint clears a wrong flag or opens a safe square. After a mine, try the same board again."],
+          ["82 languages", "Opens in your phone's language; change it in the settings."],
+          ["Every screen", "Phone, tablet, foldable and landscape."]
+        ],
+        "tr": [
+          ["Tahmin yok", "Her tablo yalnızca düşünerek çözülür, ilk dokunuş hep güvenlidir."],
+          ["Dört seviye", "Kolay, Orta, Zor, Uzman; 10 mayından 40 mayına. Her oyun yeni bir tablo."],
+          ["Kolay bayrak", "Kareye basılı tut ya da bayrak modunu aç. Bayrakları tamam olan sayıya dokununca çevresi açılır."],
+          ["İpucu ve yeniden deneme", "İpucu yanlış bayrağı kaldırır ya da güvenli kare açar. Mayına basınca aynı tablo yeniden denenebilir."],
+          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
+          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
+        ]
+      }
     }
   ]
 }
