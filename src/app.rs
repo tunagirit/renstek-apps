@@ -1,9 +1,10 @@
 //! Ekranlar ve dokunma. Çizim düzeni ve renkler renstek-sudoku ile aynıdır.
+use crate::kaydirma::Kaydirma;
 use crate::kurallar::{self, Durum, Kurulu, Oyun, Sekil, Yayin};
 use crate::metin::{hata, Dizgi, Metin, DIL_ADI, METIN};
 use crate::sistem::{self, Olay};
 use cekirdek::gfx::{rgb, Color, Gfx, Rect};
-use cekirdek::miniquad::{window, EventHandler, KeyCode, KeyMods, MouseButton, TouchPhase};
+use cekirdek::miniquad::{window, EventHandler, KeyCode, KeyMods, MouseButton, TextureId, TouchPhase};
 use cekirdek::platform;
 use cekirdek::store::Store;
 use cekirdek::text::Texts;
@@ -46,6 +47,10 @@ enum Screen {
     Home,
     Settings,
     Languages,
+    /// Bir oyunun ayrıntıları
+    Detail,
+    /// Tam ekran görüntü
+    Shot,
 }
 
 #[derive(Clone, Copy)]
@@ -53,6 +58,8 @@ enum Icon {
     Back,
     Gear,
     Refresh,
+    /// Kutuya dokununca ayrıntı açılır
+    More,
 }
 
 #[derive(Clone)]
@@ -64,6 +71,12 @@ enum Is {
     Denetle,
     IzinVer,
     IzinVazgec,
+}
+
+enum Resim {
+    Bekliyor,
+    Yok,
+    Hazir(TextureId, f32, f32),
 }
 
 struct Dugme {
@@ -88,6 +101,8 @@ struct Kutu {
     not: &'static str,
     ilerleme: Option<Option<u32>>,
     dugmeler: Vec<Dugme>,
+    /// Dokununca ayrıntısı açılacak paket
+    ayrinti: Option<String>,
 }
 
 pub struct App {
@@ -119,9 +134,26 @@ pub struct App {
     down: Option<(f32, f32)>,
     dragging: bool,
     tap: Option<(f32, f32)>,
-    scroll: f32,
-    max_scroll: f32,
-    speed: f32,
+    /// İzlenen parmak; ötekiler sayılmaz
+    parmak: u64,
+    /// Kayan listeyi durduran dokunuş düğmeye basmaz
+    durduran: bool,
+    yatay: bool,
+    dikey: Kaydirma,
+    /// Görüntü şeridi ya da tam ekran görüntü sayfaları
+    yan: Kaydirma,
+    /// Dönünce liste bıraktığın yerde kalsın
+    ana_konum: f32,
+    serit: Option<Rect>,
+    serit_konum: f32,
+    sayfa_eni: f32,
+    ilk_sayfa: usize,
+    baslangic: Instant,
+    onceki_kare: f64,
+    basildi: f64,
+    /// Ayrıntısı açık oyunun paketi
+    secili: String,
+    resimler: HashMap<String, Resim>,
 }
 
 fn simdi() -> u64 {
@@ -157,13 +189,17 @@ impl App {
             surum_biliniyor: !son.is_empty(), son, bekleyen: HashSet::new(), denetleniyor: false,
             elle: false, ulasilan: 0, denendi: None, kurulum: None, izin_isteyen: None, mesaj: None,
             theme, dil_secimi, dil: 1, dark: false, active: true, mouse: (0.0, 0.0), down: None,
-            dragging: false, tap: None, scroll: 0.0, max_scroll: 0.0, speed: 0.0,
+            dragging: false, tap: None, parmak: 0, durduran: false, yatay: false,
+            dikey: Kaydirma::default(), yan: Kaydirma::default(), ana_konum: 0.0, serit: None, serit_konum: 0.0, sayfa_eni: 0.0,
+            ilk_sayfa: 0, baslangic: Instant::now(), onceki_kare: 0.0, basildi: 0.0,
+            secili: String::new(), resimler: HashMap::new(),
         };
         sistem::hazir();
         #[cfg(not(target_os = "android"))]
         match std::env::var("LAUNCHER_EKRAN").as_deref() {
             Ok("ayarlar") => app.screen = Screen::Settings,
             Ok("dil") => app.screen = Screen::Languages,
+            Ok("ayrinti") => app.ayrinti(app.oyunlar[0].paket.clone()),
             _ => {}
         }
         app.refresh_system();
@@ -313,6 +349,10 @@ impl App {
                     self.oyunlar = l;
                     self.store.write("liste.json", &s);
                 }
+                // Açılamayan görseller "Tekrar dene" ile yeniden istenir
+                if matches!(self.screen, Screen::Detail | Screen::Shot) {
+                    self.resimleri_iste();
+                }
                 self.bekleyen = self.oyunlar.iter().map(|o| o.repo.clone()).chain([KENDI.1.into()]).collect();
                 for r in &self.bekleyen {
                     sistem::son_sor(r);
@@ -355,6 +395,19 @@ impl App {
                     }
                 }
             }
+            Olay::Resim(adres, r) => {
+                // Ayrıntı ekranından çıkıldıysa gelen resim yer kaplamasın
+                if !self.resimler.contains_key(&adres) {
+                    return;
+                }
+                let yeni = match r {
+                    Some((w, h, px)) => Resim::Hazir(self.g.load_image(w, h, &px), w as f32, h as f32),
+                    None => Resim::Yok,
+                };
+                if let Some(Resim::Hazir(id, ..)) = self.resimler.insert(adres, yeni) {
+                    self.g.drop_image(id);
+                }
+            }
             Olay::Dondu => {
                 self.kurulular();
                 self.izin_sonrasi();
@@ -370,12 +423,70 @@ impl App {
             Screen::Home => platform::leave(),
             Screen::Settings => self.git(Screen::Home),
             Screen::Languages => self.git(Screen::Settings),
+            Screen::Detail => {
+                for (_, r) in self.resimler.drain() {
+                    if let Resim::Hazir(id, ..) = r {
+                        self.g.drop_image(id);
+                    }
+                }
+                self.git(Screen::Home);
+            }
+            Screen::Shot => {
+                self.git(Screen::Detail);
+                (self.yan.konum, self.yan.azami) = (self.serit_konum, self.serit_konum);
+            }
         }
     }
+
     fn git(&mut self, s: Screen) {
+        if self.screen == Screen::Home {
+            self.ana_konum = self.dikey.konum;
+        }
+        // Tam ekran görüntüden dönünce ayrıntı bıraktığın yerde kalır
+        if self.screen != Screen::Shot && s != Screen::Shot {
+            self.dikey = Kaydirma::default();
+        }
+        if s == Screen::Home {
+            // Sınır ilk çizimde yeniden hesaplanır
+            (self.dikey.konum, self.dikey.azami) = (self.ana_konum, self.ana_konum);
+        }
+        self.yan = Kaydirma::default();
+        self.serit = None;
         self.screen = s;
-        (self.scroll, self.speed) = (0.0, 0.0);
         self.mesaj = None;
+    }
+
+    fn ayrinti(&mut self, paket: String) {
+        self.git(Screen::Detail);
+        self.secili = paket;
+        self.resimleri_iste();
+    }
+
+    fn secili(&self) -> Option<&Oyun> {
+        self.oyunlar.iter().find(|o| o.paket == self.secili)
+    }
+
+    fn resimleri_iste(&mut self) {
+        for a in self.secili().map_or(vec![], |o| o.gorseller.clone()) {
+            if !matches!(self.resimler.get(&a), Some(Resim::Bekliyor | Resim::Hazir(..))) {
+                sistem::resim_sor(&a);
+                self.resimler.insert(a, Resim::Bekliyor);
+            }
+        }
+    }
+
+    /// Bu görüntüyü tam ekran açar.
+    fn goruntu(&mut self, i: usize) {
+        self.serit_konum = self.yan.konum;
+        self.git(Screen::Shot);
+        let w = window::screen_size().0;
+        self.sayfa_eni = w;
+        self.yan.azami = w * i as f32;
+        self.yan.konum = self.yan.azami;
+    }
+
+    fn saat(&self) -> f64 {
+        self.baslangic.elapsed().as_secs_f64()
     }
 
     // ---- çizim yardımcıları ----
@@ -391,7 +502,7 @@ impl App {
         hit
     }
     fn pressed(&self, r: Rect) -> bool {
-        !self.dragging && self.down.is_some_and(|p| r.has(p)) && r.has(self.mouse)
+        !self.dragging && !self.durduran && self.down.is_some_and(|p| r.has(p)) && r.has(self.mouse)
     }
     #[allow(clippy::too_many_arguments)]
     fn label(&mut self, s: &str, x: f32, cy: f32, align: f32, size: f32, max: f32, c: Color) -> f32 {
@@ -463,6 +574,7 @@ impl App {
                 path(&yay);
                 path(&[(7.6, -9.6), (6.6, -4.6), (1.6, -5.4)]);
             }
+            Icon::More => path(&[(-2.5, -5.0), (2.5, 0.0), (-2.5, 5.0)]),
         }
     }
 
@@ -526,7 +638,7 @@ impl App {
         }
         let mut k = Kutu {
             ikon: o.ikon.clone(), baslik: o.ad[self.dil].clone(), aciklama: o.aciklama[self.dil].clone(),
-            surum, not: "", ilerleme: None, dugmeler: vec![],
+            surum, not: "", ilerleme: None, dugmeler: vec![], ayrinti: Some(p()),
         };
         if self.surec(&mut k, &o.paket) {
             return k;
@@ -556,7 +668,7 @@ impl App {
         }
         let mut k = Kutu {
             ikon: vec![], baslik: m.kendi.into(), aciklama: m.kendi_not.into(), surum: String::new(),
-            not: "", ilerleme: None, dugmeler: vec![self.dugme(m.guncelle, true, Is::Kur(KENDI.0.into()))],
+            not: "", ilerleme: None, dugmeler: vec![self.dugme(m.guncelle, true, Is::Kur(KENDI.0.into()))], ayrinti: None,
         };
         self.surec(&mut k, KENDI.0);
         Some(k)
@@ -586,7 +698,10 @@ impl App {
         let tx = x + pad + ikon;
         let soluk = if ikon > 0.0 { p.soft } else { p.ink };
         let mut ty = y + pad + (ust - yazi_h) / 2.0;
-        self.label(&k.baslik, tx, ty + 12.0 * u, 0.0, 19.0 * u, ic - ikon, p.ink);
+        if k.ayrinti.is_some() {
+            self.icon(Icon::More, (x + w - pad - 3.0 * u, ty + 12.0 * u), u, p.faint);
+        }
+        self.label(&k.baslik, tx, ty + 12.0 * u, 0.0, 19.0 * u, ic - ikon - 16.0 * u, p.ink);
         ty = self.satirlar(&aciklama, tx, ty + 26.0 * u, 15.0 * u, ic - ikon, soluk);
         self.label(&k.surum, tx, ty + 11.0 * u, 0.0, 13.0 * u, ic - ikon, soluk);
 
@@ -616,7 +731,24 @@ impl App {
         for (i, d) in k.dugmeler.iter().enumerate() {
             self.button(Rect::new(x + pad + i as f32 * (bw + ara), y, bw, 48.0 * u), d, u);
         }
+        // Düğmeler dışında kalan her yer
+        if let Some(paket) = &k.ayrinti {
+            if self.hit(r) {
+                self.ayrinti(paket.clone());
+            }
+        }
         h
+    }
+
+    /// Yüksekliğini döndürür, mesaj yoksa 0.
+    fn mesaj_kutusu(&mut self, a: Rect, y: f32, u: f32) -> f32 {
+        let p = self.p();
+        let Some((s, kotu)) = self.mesaj.clone() else { return 0.0 };
+        let l = self.bol(&s, 15.0 * u, a.w - 32.0 * u);
+        let h = l.len() as f32 * 15.0 * SATIR * u + 24.0 * u;
+        self.g.rect(Rect::new(a.x, y, a.w, h), 14.0 * u, if kotu { p.bad_bg } else { p.info });
+        self.satirlar(&l, a.x + 16.0 * u, y + 12.0 * u, 15.0 * u, a.w - 32.0 * u, if kotu { p.bad } else { p.ink });
+        h + 12.0 * u
     }
 
     /// Bittiği y'yi döndürür.
@@ -637,13 +769,7 @@ impl App {
             self.denetle(true);
         }
         let mut y = a.y + 60.0 * u;
-        if let Some((s, kotu)) = self.mesaj.clone() {
-            let l = self.bol(&s, 15.0 * u, a.w - 32.0 * u);
-            let h = l.len() as f32 * 15.0 * SATIR * u + 24.0 * u;
-            self.g.rect(Rect::new(a.x, y, a.w, h), 14.0 * u, if kotu { p.bad_bg } else { p.info });
-            self.satirlar(&l, a.x + 16.0 * u, y + 12.0 * u, 15.0 * u, a.w - 32.0 * u, if kotu { p.bad } else { p.ink });
-            y += h + 12.0 * u;
-        }
+        y += self.mesaj_kutusu(a, y, u);
         // Kutular çizimden önce hazırlanır: basılan düğme durumu değiştirebilir
         let oyunlar: Vec<Kutu> = self.oyunlar.iter().map(|o| self.oyun_kutusu(o)).collect();
         for k in self.kendi_kutusu().into_iter().chain(oyunlar) {
@@ -666,6 +792,120 @@ impl App {
             self.back();
         }
         a.y + 56.0 * u
+    }
+
+    fn resim(&mut self, adres: &str, r: Rect, radius: f32, u: f32) {
+        let p = self.p();
+        match self.resimler.get(adres) {
+            Some(&Resim::Hazir(id, ..)) => self.g.image(id, r, radius),
+            Some(Resim::Yok) => {
+                self.g.rect(r, radius, p.card);
+                let c = r.center();
+                self.label(self.m().resim_yok, c.0, c.1, 0.5, 13.0 * u, r.w - 16.0 * u, p.soft);
+            }
+            _ => self.g.rect(r, radius, p.card),
+        }
+    }
+
+    /// En / boy; inmemiş görüntü telefon ekranı sayılır.
+    fn oran(&self, adres: &str) -> f32 {
+        match self.resimler.get(adres) {
+            Some(Resim::Hazir(_, w, h)) => w / h,
+            _ => 0.45,
+        }
+    }
+
+    fn detail(&mut self, a: Rect, full: Rect, u: f32) -> f32 {
+        let p = self.p();
+        let mut y = self.header(a, "", u);
+        let Some(o) = self.secili().filter(|_| self.screen == Screen::Detail) else {
+            // Oyun listeden kalktıysa
+            if self.screen == Screen::Detail {
+                self.back();
+            }
+            return y;
+        };
+        let kutu = Kutu { ayrinti: None, ..self.oyun_kutusu(o) };
+        let (gorseller, ozellikler) = (o.gorseller.clone(), o.ozellikler[self.dil].clone());
+        y += self.mesaj_kutusu(a, y, u);
+        y += self.kutu(a.x, y, a.w, &kutu, u) + 16.0 * u;
+
+        if !gorseller.is_empty() {
+            let (h, ara) = ((full.h * 0.62).min(360.0 * u), 10.0 * u);
+            let en: Vec<f32> = gorseller.iter().map(|g| self.oran(g) * h).collect();
+            self.yan.azami = (en.iter().sum::<f32>() + ara * (en.len() - 1) as f32 - a.w).max(0.0);
+            self.yan.it(0.0);
+            let mut x = a.x - self.yan.konum.round();
+            for (i, g) in gorseller.iter().enumerate() {
+                let r = Rect::new(x, y, en[i], h);
+                if r.x < self.g.w && r.x + r.w > 0.0 && r.y < self.g.h && r.y + r.h > 0.0 {
+                    self.resim(g, r, 14.0 * u, u);
+                    self.g.frame(r, 14.0 * u, u.max(1.0), p.press);
+                }
+                if self.hit(r) {
+                    if let Some(Resim::Yok) = self.resimler.get(g) {
+                        self.resimleri_iste();
+                    } else {
+                        self.goruntu(i);
+                        return y;
+                    }
+                }
+                x += en[i] + ara;
+            }
+            self.serit = Some(Rect::new(0.0, y, self.g.w, h));
+            y += h + 16.0 * u;
+        }
+
+        if !ozellikler.is_empty() {
+            let (pad, ic) = (16.0 * u, a.w - 32.0 * u);
+            let l: Vec<_> = ozellikler.into_iter().map(|(b, s)| (b, self.bol(&s, 15.0 * u, ic))).collect();
+            let h: f32 = l.iter().map(|(_, s)| 38.0 * u + s.len() as f32 * 15.0 * SATIR * u).sum();
+            self.g.rect(Rect::new(a.x, y, a.w, h + pad), 14.0 * u, p.card);
+            for (baslik, s) in l {
+                self.label(&baslik, a.x + pad, y + 26.0 * u, 0.0, 16.0 * u, ic, p.ink);
+                y = self.satirlar(&s, a.x + pad, y + 38.0 * u, 15.0 * u, ic, p.soft);
+            }
+            y += pad;
+        }
+        y + 12.0 * u
+    }
+
+    fn shot(&mut self, full: Rect, u: f32) {
+        let p = self.p();
+        let Some(o) = self.secili() else { return self.back() };
+        let gorseller = o.gorseller.clone();
+        let (w, n) = (self.g.w, gorseller.len());
+        // Ekran döndüyse aynı sayfada kal
+        let azami = w * n.saturating_sub(1) as f32;
+        if self.yan.azami != azami && !self.yan.kayiyor() && !self.dragging {
+            let eski = if self.sayfa_eni > 0.0 { self.sayfa_eni } else { w };
+            self.yan.konum *= w / eski;
+        }
+        self.yan.azami = azami;
+        self.sayfa_eni = w;
+        let (ust, alt) = (52.0 * u, 36.0 * u);
+        let yer = Rect::new(full.x + 12.0 * u, full.y + ust, full.w - 24.0 * u, full.h - ust - alt);
+        for (i, g) in gorseller.iter().enumerate() {
+            let dx = (i as f32 * w - self.yan.konum).round();
+            if dx.abs() >= w {
+                continue;
+            }
+            let oran = self.oran(g);
+            let h = yer.h.min(yer.w / oran);
+            let r = Rect::new(yer.center().0 - h * oran / 2.0 + dx, yer.center().1 - h / 2.0, h * oran, h);
+            self.resim(g, r, 14.0 * u, u);
+            self.g.frame(r, 14.0 * u, u.max(1.0), p.press);
+        }
+        let simdiki = (self.yan.konum / w).round() as usize;
+        for i in 0..n {
+            let x = w / 2.0 + (i as f32 - (n - 1) as f32 / 2.0) * 16.0 * u;
+            let r = Rect::new(x - 4.0 * u, full.y + full.h - alt / 2.0 - 4.0 * u, 8.0 * u, 8.0 * u);
+            self.g.rect(r, 4.0 * u, if i == simdiki { p.accent } else { p.faint });
+        }
+        let r = Rect::new(full.x + 8.0 * u, full.y + 2.0 * u, 48.0 * u, 48.0 * u);
+        if self.icon_button(Icon::Back, r, u, p.ink) {
+            self.back();
+        }
     }
 
     fn settings(&mut self, a: Rect, u: f32) -> f32 {
@@ -746,31 +986,58 @@ impl App {
         let full = Rect::new(il, it, (w - il - ir).max(1.0), (h - it - ib).max(1.0));
         let dp = platform::scale();
         let u = olcek(full.w, full.h, dp);
+        // Tam piksel: yazılar ve kutular birlikte kayar
+        let bas = self.dikey.konum.round();
         let alan = |en: f32| {
             let cw = (full.w - 32.0 * u).min(en * u);
-            Rect::new(full.x + (full.w - cw) / 2.0, full.y + 12.0 * u - self.scroll, cw, full.h)
+            Rect::new(full.x + (full.w - cw) / 2.0, full.y + 12.0 * u - bas, cw, full.h)
         };
         let (ana, ayar, dil) = (alan(if full.w > full.h * 1.1 { 520.0 } else { 380.0 }), alan(420.0), alan(520.0));
         // Durum çubuğunun altına kayan düğmelere dokunulmasın
         self.tap = self.tap.filter(|t| t.1 >= it);
-        let bas = self.scroll;
-        let son = match self.screen {
+        let ekran = self.screen;
+        let son = match ekran {
             Screen::Home => self.home(ana, u),
             Screen::Settings => self.settings(ayar, u),
             Screen::Languages => self.languages(dil, u),
+            Screen::Detail => self.detail(ana, full, u),
+            Screen::Shot => {
+                self.shot(full, u);
+                0.0
+            }
         };
-        self.max_scroll = (son + bas + 12.0 * u - (full.y + full.h)).max(0.0);
-        if self.scroll > self.max_scroll {
-            self.scroll = self.max_scroll;
-            window::schedule_update();
+        if self.screen == ekran && ekran != Screen::Shot {
+            self.dikey.azami = (son + bas + 12.0 * u - (full.y + full.h)).max(0.0);
+            if self.dikey.konum > self.dikey.azami {
+                self.dikey.konum = self.dikey.azami;
+                window::schedule_update();
+            }
         }
         self.g.rect(Rect::new(0.0, 0.0, w, it), 0.0, p.bg);
         self.tap = None;
         self.g.end();
     }
 
-    fn kaydir(&mut self, d: f32) {
-        self.scroll = (self.scroll + d).clamp(0.0, self.max_scroll);
+    /// O anda parmağın kaydırdığı
+    fn kayan(&mut self) -> &mut Kaydirma {
+        if self.yatay { &mut self.yan } else { &mut self.dikey }
+    }
+
+    fn sayfa_cevir(&mut self, yon: f32) {
+        let w = self.g.w;
+        let konum = ((self.yan.konum / w).round() + yon) * w;
+        self.yan.sayfaya(konum);
+        self.touched();
+    }
+
+    fn birak(&mut self) {
+        let (t, w, ilk) = (self.saat(), self.g.w, self.ilk_sayfa);
+        if self.screen == Screen::Shot {
+            self.yan.sayfaya_birak(t, w, ilk);
+        } else {
+            self.kayan().birak(t);
+        }
+        self.dragging = false;
     }
 
     fn touched(&mut self) {
@@ -798,10 +1065,14 @@ impl EventHandler for App {
             // miniquad yüzey yokken boşuna dönebiliyor; arka planda pil harcatma
             std::thread::sleep(Duration::from_millis(50));
         }
-        if self.down.is_none() && self.speed.abs() > 0.5 {
-            self.kaydir(-self.speed);
-            self.speed *= 0.94;
-            window::schedule_update();
+        let t = self.saat();
+        let dt = (t - self.onceki_kare).min(0.05) as f32;
+        self.onceki_kare = t;
+        for k in [&mut self.dikey, &mut self.yan] {
+            if k.kayiyor() {
+                k.ilerle(dt);
+                window::schedule_update();
+            }
         }
     }
 
@@ -821,9 +1092,13 @@ impl EventHandler for App {
     fn mouse_button_down_event(&mut self, b: MouseButton, x: f32, y: f32) {
         if b == MouseButton::Left {
             self.mouse = (x, y);
-            self.down = Some((x, y));
             self.dragging = false;
-            self.speed = 0.0;
+            self.durduran = self.dikey.kayiyor() || self.yan.kayiyor();
+            self.down = Some((x, y));
+            self.basildi = self.saat();
+            self.dikey.dur();
+            self.yan.dur();
+            self.ilk_sayfa = (self.yan.konum / self.g.w).round() as usize;
             self.touched();
         }
     }
@@ -831,30 +1106,55 @@ impl EventHandler for App {
         if b != MouseButton::Left {
             return;
         }
+        let once = self.mouse;
         self.mouse = (x, y);
         if let Some(d) = self.down.take() {
-            if !self.dragging {
+            if self.dragging {
+                // Son hareketler yalnızca kalkış yeriyle bildirilmiş olabilir
+                if (x - once.0).abs().max((y - once.1).abs()) > 1.0 {
+                    let (t, p) = (self.saat(), if self.yatay { x } else { y });
+                    self.kayan().oynat(t, p);
+                }
+                self.birak();
+            } else if !self.durduran {
                 // Basılan yer sayılır; parmak kalkarken biraz kayabilir
                 self.tap = Some(d);
+            } else if self.screen == Screen::Shot {
+                self.sayfa_cevir(0.0);
             }
         }
         self.touched();
     }
     fn mouse_motion_event(&mut self, x: f32, y: f32) {
-        let dy = y - self.mouse.1;
         self.mouse = (x, y);
         let Some(d) = self.down else { return };
-        let limit = 10.0 * platform::scale();
-        if (x - d.0).abs() > limit || (y - d.1).abs() > limit {
+        let (t, limit) = (self.saat(), 8.0 * platform::scale());
+        let (dx, dy) = ((x - d.0).abs(), (y - d.1).abs());
+        if !self.dragging && dx.max(dy) > limit {
             self.dragging = true;
+            self.yatay = match self.screen {
+                Screen::Shot => true,
+                Screen::Detail => dx > dy && self.serit.is_some_and(|r| r.has(d)),
+                _ => false,
+            };
+            // Telefon yavaşsa ilk hareket uzun gelebilir; eşikten sonrası kaybolmasın
+            let (ilk, p) = if self.yatay { (d.0, x) } else { (d.1, y) };
+            let t0 = self.basildi;
+            self.kayan().bas(t0, ilk + (p - ilk).clamp(-limit, limit));
         }
         if self.dragging {
-            self.kaydir(-dy);
-            self.speed = self.speed * 0.5 + dy * 0.5;
+            let p = if self.yatay { x } else { y };
+            self.kayan().oynat(t, p);
         }
         self.touched();
     }
-    fn touch_event(&mut self, phase: TouchPhase, _id: u64, x: f32, y: f32) {
+    fn touch_event(&mut self, phase: TouchPhase, id: u64, x: f32, y: f32) {
+        if phase == TouchPhase::Started && self.down.is_none() {
+            self.parmak = id;
+        }
+        if id != self.parmak {
+            return;
+        }
         match phase {
             TouchPhase::Started => self.mouse_button_down_event(MouseButton::Left, x, y),
             TouchPhase::Moved => self.mouse_motion_event(x, y),
@@ -862,12 +1162,20 @@ impl EventHandler for App {
             // Sistem hareketi (geri kaydırma gibi) dokunma sayılmasın
             TouchPhase::Cancelled => {
                 self.down = None;
+                self.dragging = false;
+                if self.screen == Screen::Shot {
+                    self.sayfa_cevir(0.0);
+                }
                 self.touched();
             }
         }
     }
     fn mouse_wheel_event(&mut self, _: f32, y: f32) {
-        self.kaydir(-y.signum() * 60.0 * platform::scale());
+        if self.screen == Screen::Shot {
+            return self.sayfa_cevir(-y.signum());
+        }
+        self.dikey.dur();
+        self.dikey.it(-y.signum() * 60.0 * platform::scale());
         self.touched();
     }
 
@@ -875,6 +1183,8 @@ impl EventHandler for App {
         self.touched();
         match k {
             KeyCode::Escape | KeyCode::Back if !repeat => self.back(),
+            KeyCode::Left if self.screen == Screen::Shot => self.sayfa_cevir(-1.0),
+            KeyCode::Right if self.screen == Screen::Shot => self.sayfa_cevir(1.0),
             KeyCode::PageUp | KeyCode::Up => self.mouse_wheel_event(0.0, 1.0),
             KeyCode::PageDown | KeyCode::Down => self.mouse_wheel_event(0.0, -1.0),
             _ => {}

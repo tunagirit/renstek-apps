@@ -28,6 +28,7 @@ pub struct Metin {
     pub temalar: [&'static str; 3],
     pub dil: &'static str,
     pub oto: &'static str,
+    pub resim_yok: &'static str,
 }
 
 pub const DIL_ADI: [&str; 2] = ["Türkçe", "English"];
@@ -42,6 +43,7 @@ pub const METIN: [Metin; 2] = [
         izin_ver: "İzin ver", kendi: "Launcher güncellemesi hazır",
         kendi_not: "Kurulunca uygulama kapanır, yeniden aç.", guncel: "Her şey güncel.", hazir: "hazır.",
         ayarlar: "Ayarlar", tema: "Tema", temalar: ["Otomatik", "Açık", "Koyu"], dil: "Dil", oto: "Otomatik",
+        resim_yok: "Görsel açılamadı",
     },
     Metin {
         oyunlar: "games", yukle: "Install", guncelle: "Update", oyna: "Play", kaldir: "Uninstall",
@@ -52,6 +54,7 @@ pub const METIN: [Metin; 2] = [
         izin_ver: "Allow", kendi: "Launcher update available",
         kendi_not: "The app closes when it’s installed. Open it again.", guncel: "Everything is up to date.", hazir: "is ready.",
         ayarlar: "Settings", tema: "Theme", temalar: ["Automatic", "Light", "Dark"], dil: "Language", oto: "Automatic",
+        resim_yok: "Couldn’t load image",
     },
 ];
 

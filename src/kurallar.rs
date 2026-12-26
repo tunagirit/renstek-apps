@@ -80,6 +80,10 @@ pub struct Oyun {
     pub ad: Ceviri,
     pub aciklama: Ceviri,
     pub ikon: Vec<Sekil>,
+    /// Ekran görüntülerinin adresleri
+    pub gorseller: Vec<String>,
+    /// Türkçe, İngilizce: başlık ve açıklama
+    pub ozellikler: [Vec<(String, String)>; 2],
 }
 
 /// Uzaktan gelen liste: bozuk ya da yabancı kayıtlar atılır, hiç kayıt kalmazsa None
@@ -100,7 +104,18 @@ fn oyun(v: &Value) -> Option<Oyun> {
         let en = v["en"].as_str()?;
         Some([v["tr"].as_str().unwrap_or(en).into(), en.into()])
     };
+    let gorsel = |v: &Value| {
+        let s = v.as_str()?;
+        let duz = s.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-' | b'/'));
+        (duz && !s.contains("..")).then(|| format!("https://raw.githubusercontent.com/{repo}/main/{s}"))
+    };
+    let ozellik = |dil: &str| -> Vec<(String, String)> {
+        let l = v["ozellikler"][dil].as_array().or(v["ozellikler"]["en"].as_array());
+        l.into_iter().flatten().filter_map(|o| Some((o[0].as_str()?.into(), o[1].as_str()?.into()))).collect()
+    };
     Some(Oyun {
+        gorseller: v["gorseller"].as_array().into_iter().flatten().filter_map(gorsel).collect(),
+        ozellikler: ["tr", "en"].map(ozellik),
         paket: paket.into(),
         repo: repo.into(),
         ad: ceviri(&v["ad"])?,
@@ -229,11 +244,21 @@ mod tests {
             for d in ["tr", "en"] {
                 assert!(v["ad"][d].is_string() && v["aciklama"][d].is_string(), "{} {d}", o.paket);
             }
+            assert!(!o.gorseller.is_empty() && o.ozellikler.iter().all(|l| !l.is_empty()), "{}: ayrıntı eksik", o.paket);
             // Desteklenmeyen öğe ikonda sessizce eksik kalmasın
             let svg = v["ikon"].as_str().unwrap();
             let oge = svg.matches('<').count() - svg.matches("</").count() - 1;
             assert_eq!(o.ikon.len(), oge, "{}: ikonda yalnızca rect, circle ve text kullan", o.paket);
         }
+    }
+
+    #[test]
+    fn gorsel_adresi_repodan_disari_cikamaz() {
+        let l = liste(r#"{"oyunlar":[{"paket":"com.renstek.a","repo":"tunagirit/a","ad":{"en":"A"},
+            "gorseller":["docs/oyun.png","../b/x.png","docs/a b.png",3],
+            "ozellikler":{"en":[["Fast","Very"],["eksik"]]}}]}"#).unwrap();
+        assert_eq!(l[0].gorseller, ["https://raw.githubusercontent.com/tunagirit/a/main/docs/oyun.png"]);
+        assert_eq!(l[0].ozellikler[0], [("Fast".to_string(), "Very".to_string())]);
     }
 
     #[test]

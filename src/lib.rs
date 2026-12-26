@@ -1,4 +1,5 @@
 mod app;
+mod kaydirma;
 mod kurallar;
 mod metin;
 mod sistem;

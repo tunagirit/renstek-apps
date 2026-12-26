@@ -3,7 +3,7 @@
 Renstek oyunlarını yükleyip güncelleyen Android uygulaması. iOS sonra: Apple başka uygulama kurmaya izin vermez, yöntem seçilmedi.
 
 - `oyunlar.json`: oyun listesi. Launcher bunu `main` dalından okur, APK'ya da gömülür. `main`'e giden değişiklik hemen yayındadır.
-- `src/kurallar.rs`: sürüm, liste, ikon ve düğme kuralları (testli) · `src/app.rs`: ekranlar · `src/metin.rs`: çeviriler ve yazı dizme
+- `src/kurallar.rs`: sürüm, liste, ikon ve düğme kuralları (testli) · `src/kaydirma.rs`: kaydırma (testli) · `src/app.rs`: ekranlar · `src/metin.rs`: çeviriler ve yazı dizme
 - `src/sistem.rs`: işletim sistemi arayüzü (Android köprüsü, bilgisayarda taklit); iOS karşılığı buraya yazılır
 - `android/java`: `Installs.java` ağ, imza denetimi, kurulum · `MainActivity.java` Sudoku'daki ortak kabuk
 - `cekirdek` renstek-sudoku'dan sürüm etiketiyle gelir (`Cargo.toml`)
@@ -33,7 +33,8 @@ Renstek oyunlarını yükleyip güncelleyen Android uygulaması. iOS sonra: Appl
 - yayın etiketi `v0.1.0`, dosyası `<repo adı>-0.1.0.apk` biçimindedir,
 - APK'sı kalıcı Renstek anahtarıyla imzalıdır,
 - ikonu yalnızca `rect`, `circle` ve ortalı `text` içeren bir SVG'dir,
-- adı ve açıklaması Latin harfleriyle yazılır.
+- adı ve açıklaması Latin harfleriyle yazılır,
+- `gorseller` alanı kendi reposunun `main` dalındaki ekran görüntülerinin yollarıdır (dik 540x1200, yatay 1280x800; bir kenar en çok 2048), `ozellikler` alanı README'deki özellik tablosudur (en ve tr).
 
 APK için JDK 17+, Android SDK (platform 37) ve NDK 29 gerekir. Varsayılan yerleri `~/Android/jdk17` ve `~/Android/Sdk`; `JAVA_HOME` ve `ANDROID_HOME` ile değiştirilebilir.
 

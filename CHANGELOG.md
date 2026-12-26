@@ -1,5 +1,11 @@
 # Değişiklik Günlüğü
 
+## [0.2.0] – 2026-12-26
+
+- Oyuna dokununca ayrıntıları açılır: ekran görüntüleri ve özellikler; görüntüye dokununca tam ekran olur
+- Kaydırma düzeltildi: parmağı izler, bırakınca her telefonda aynı hızda kayar
+- Kayan listeyi durduran dokunuş düğmeye basmaz; ayrıntıdan ve ayarlardan dönünce liste bıraktığın yerde kalır
+
 ## [0.1.2] – 2026-12-26
 
 - Yazı tipi Sudoku ile aynı: Montserrat

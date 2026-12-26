@@ -11,10 +11,14 @@ pub enum Olay {
     Son(String, Option<String>),
     /// Paket ve adım: "iniyor 42", "kuruluyor 100", "bitti", "hata kod"
     Kurulum(String, String),
+    /// Adres ve resim (en, boy, RGBA); indirilemediyse None
+    Resim(String, Option<Resim>),
     /// Launcher yeniden öne geldi
     #[cfg_attr(not(target_os = "android"), allow(dead_code))]
     Dondu,
 }
+
+pub type Resim = (u16, u16, Vec<u8>);
 
 static KUYRUK: Mutex<Vec<Olay>> = Mutex::new(vec![]);
 /// Pencere açılmadan uyandırma istenemez.
@@ -47,6 +51,10 @@ pub fn liste_sor() {
 /// Cevap `Olay::Son`
 pub fn son_sor(repo: &str) {
     imp::cagir("son", repo, "");
+}
+/// Cevap `Olay::Resim`; saklanan resim yenilenince ikinci kez gelebilir
+pub fn resim_sor(adres: &str) {
+    imp::cagir("resim", adres, "");
 }
 pub fn izinli() -> bool {
     imp::cagir("izinli", "", "").is_some()
@@ -119,10 +127,26 @@ mod imp {
             _ => Olay::Dondu,
         });
     }
+
+    /// Installs.java `image`
+    #[no_mangle]
+    unsafe extern "C" fn Java_com_renstek_gamelauncher_Installs_image(
+        env: *mut ndk_sys::JNIEnv, _: ndk_sys::jobject,
+        adres: ndk_sys::jstring, w: i32, h: i32, px: ndk_sys::jbyteArray,
+    ) {
+        let r = (!px.is_null()).then(|| {
+            let n = (**env).GetArrayLength.unwrap()(env, px);
+            let mut v = vec![0u8; n as usize];
+            (**env).GetByteArrayRegion.unwrap()(env, px, 0, n, v.as_mut_ptr() as _);
+            (w as u16, h as u16, v)
+        });
+        ekle(Olay::Resim(yazi(env, adres).unwrap(), r));
+    }
 }
 
 /// Bilgisayarda ekranı denemek için taklit. LAUNCHER_DENE: "eski" (0.1.0 kurulu), "yabanci",
 /// "cevrimdisi", "izinsiz" ya da "yeni" (launcher güncellemesi); boşsa oyun kurulu değildir.
+/// Ekran görüntüleri LAUNCHER_RESIM klasöründen okunur: `renstek-sudoku-oyun.png`
 #[cfg(not(target_os = "android"))]
 mod imp {
     use super::*;
@@ -130,6 +154,18 @@ mod imp {
 
     static KURULU: Mutex<Option<String>> = Mutex::new(None);
     static IS: Mutex<u32> = Mutex::new(0);
+
+    fn resim(adres: &str) -> Option<Resim> {
+        let mut p = adres.split('/').skip(4);
+        let ad = format!("{}-{}", p.next()?, p.last()?);
+        let f = std::fs::File::open(std::path::Path::new(&std::env::var_os("LAUNCHER_RESIM")?).join(ad)).ok()?;
+        let mut d = png::Decoder::new(std::io::BufReader::new(f));
+        d.set_transformations(png::Transformations::normalize_to_color8() | png::Transformations::ALPHA);
+        let mut r = d.read_info().ok()?;
+        let mut v = vec![0; r.output_buffer_size()?];
+        let i = r.next_frame(&mut v).ok()?;
+        (i.color_type == png::ColorType::Rgba).then_some((i.width as u16, i.height as u16, v))
+    }
 
     pub fn cagir(is: &str, a: &str, _b: &str) -> Option<String> {
         let dene = std::env::var("LAUNCHER_DENE").unwrap_or_default();
@@ -158,6 +194,7 @@ mod imp {
                 };
                 sonra(300, Olay::Son(a.into(), v.map(String::from)));
             }
+            "resim" => sonra(400, Olay::Resim(a.into(), resim(a))),
             "izinli" => return (dene != "izinsiz").then(String::new),
             "kur" => {
                 let no = *IS.lock().unwrap();

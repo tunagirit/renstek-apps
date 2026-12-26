@@ -6,6 +6,8 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -18,6 +20,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.ByteBuffer;
 import java.security.MessageDigest;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
@@ -36,7 +39,9 @@ final class Installs {
     private static final String GITHUB = "https://github.com/tunagirit/";
     private static final String CATALOG =
         "https://raw.githubusercontent.com/tunagirit/renstek-game-launcher/main/oyunlar.json";
+    private static final String IMAGES = "https://raw.githubusercontent.com/tunagirit/";
     private static final int MAX_TEXT = 1 << 20;
+    private static final int MAX_IMAGE = 8 << 20;
 
     static volatile Installs current;
 
@@ -96,6 +101,9 @@ final class Installs {
     /** Rust kuyruğuna düşer (src/sistem.rs `Olay`). */
     private static native void event(String name, String key, String value);
 
+    /** RGBA; resim açılamadıysa `px` null. */
+    private static native void image(String url, int w, int h, byte[] px);
+
     // ---- Rust'ın çağırdıkları ----
 
     String call(String op, String a, String b) {
@@ -103,6 +111,7 @@ final class Installs {
             case "surum": return installed(a);
             case "liste": catalog(); break;
             case "son": latest(a); break;
+            case "resim": image(a); break;
             case "izinli": return canInstall() ? "1" : null;
             case "izin": allowInstalls(); break;
             case "kur": install(a, b); break;
@@ -171,6 +180,83 @@ final class Installs {
             }
             event("son", repo, tag);
         });
+    }
+
+    /** Ekran görüntüsü: saklanan hemen gösterilir, bir günden eskiyse ardından yenilenir. */
+    private void image(String url) {
+        net.execute(() -> {
+            if (!url.startsWith(IMAGES)) {
+                image(url, 0, 0, null);
+                return;
+            }
+            File dir = new File(act.getCacheDir(), "resim");
+            File f = new File(dir, url.substring(IMAGES.length()).replace('/', '_'));
+            boolean shown = f.exists() && show(url, f);
+            if (shown && System.currentTimeMillis() - f.lastModified() < 24 * 3600_000L) {
+                return;
+            }
+            File part = null;
+            try {
+                dir.mkdirs();
+                part = File.createTempFile("indir", null, dir);
+                fetchImage(url, part);
+                if (part.renameTo(f) && show(url, f)) {
+                    return;
+                }
+            } catch (IOException e) {
+                // aşağıda bildirilir
+            } finally {
+                if (part != null) {
+                    part.delete();
+                }
+            }
+            if (!shown) {
+                image(url, 0, 0, null);
+            }
+        });
+    }
+
+    private void fetchImage(String url, File to) throws IOException {
+        HttpURLConnection c = connect(url);
+        try (OutputStream out = new FileOutputStream(to)) {
+            if (c.getResponseCode() != 200) {
+                throw new IOException("resim yok");
+            }
+            InputStream in = c.getInputStream();
+            byte[] b = new byte[32 * 1024];
+            for (int n, all = 0; (n = in.read(b)) > 0; ) {
+                all += n;
+                if (all > MAX_IMAGE) {
+                    throw new IOException("çok büyük");
+                }
+                out.write(b, 0, n);
+            }
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    private boolean show(String url, File f) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(f.getPath(), o);
+        int side = Math.max(o.outWidth, o.outHeight);
+        o.inJustDecodeBounds = false;
+        // Eski telefonlarda dokunun kenarı en çok 2048 olabilir
+        for (o.inSampleSize = 1; side / o.inSampleSize > 2048; o.inSampleSize *= 2) { }
+        Bitmap m = BitmapFactory.decodeFile(f.getPath(), o);
+        if (m == null) {
+            f.delete();
+            return false;
+        }
+        if (m.getConfig() != Bitmap.Config.ARGB_8888) {
+            m = m.copy(Bitmap.Config.ARGB_8888, false);
+        }
+        ByteBuffer px = ByteBuffer.allocate(m.getWidth() * m.getHeight() * 4);
+        m.copyPixelsToBuffer(px);
+        image(url, m.getWidth(), m.getHeight(), px.array());
+        m.recycle();
+        return true;
     }
 
     private void open(String p) {
