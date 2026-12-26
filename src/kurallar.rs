@@ -120,30 +120,24 @@ pub struct Sekil {
     /// çizgi kalınlığı, 0 = dolu
     pub cizgi: f32,
     pub renk: Color,
-    /// doluysa kutu değil, bu noktalardan geçen `cizgi` kalınlığında çizgi
-    pub yol: Vec<(f32, f32)>,
+    /// doluysa kutu değil, ortası x,y olan h boyunda yazı
+    pub yazi: String,
 }
 
-/// "M18 20L46 20": yalnızca büyük M ve L
-fn yol(d: &str) -> Option<Vec<(f32, f32)>> {
-    d.strip_prefix('M')?.split('L').map(|n| {
-        let (x, y) = n.trim().split_once([' ', ','])?;
-        Some((x.parse().ok()?, y.parse().ok()?))
-    }).collect()
-}
-
-/// SVG'nin oyun ikonlarına yeten kısmı: `rect`, `circle` ve düz çizgili `path`. Başka öğeler atlanır.
+/// SVG'nin oyun ikonlarına yeten kısmı: `rect`, `circle` ve ortalı `text`. Başka öğeler atlanır.
 fn ikon(svg: &str) -> Vec<Sekil> {
     let mut out = vec![];
-    for t in svg.split('<').filter_map(|t| t.split('>').next()) {
+    for (t, ic) in svg.split('<').filter_map(|t| t.split_once('>')) {
         let oku = |ad: &str| t.split(&format!(" {ad}=\"")).nth(1)?.split('"').next();
         let sayi = |ad: &str| oku(ad).and_then(|s| s.parse::<f32>().ok()).unwrap_or(0.0);
         let alfa = oku("opacity").and_then(|s| s.parse().ok()).unwrap_or(1.0);
         let boya = |ad: &str| oku(ad).and_then(renk).map(|c| [c[0], c[1], c[2], alfa]);
-        if t.starts_with("path ") {
-            if let (Some(yol), Some(renk)) = (oku("d").and_then(yol), boya("stroke")) {
-                let cizgi = sayi("stroke-width").max(1.0);
-                out.push(Sekil { x: 0.0, y: 0.0, w: 0.0, h: 0.0, r: 0.0, cizgi, renk, yol });
+        if t.starts_with("text ") {
+            if let Some(renk) = boya("fill") {
+                // SVG'de y taban çizgisi; büyük harf ve rakam boyu yazının 0,714'ü
+                let h = sayi("font-size");
+                let y = sayi("y") - 0.357 * h;
+                out.push(Sekil { x: sayi("x"), y, w: 0.0, h, r: 0.0, cizgi: 0.0, renk, yazi: ic.into() });
             }
             continue;
         }
@@ -158,13 +152,13 @@ fn ikon(svg: &str) -> Vec<Sekil> {
             (sayi("x"), sayi("y"), sayi("width"), sayi("height"), sayi("rx"))
         };
         if let Some(renk) = boya("fill") {
-            out.push(Sekil { x, y, w, h, r, cizgi: 0.0, renk, yol: vec![] });
+            out.push(Sekil { x, y, w, h, r, cizgi: 0.0, renk, yazi: String::new() });
         }
         if let Some(renk) = boya("stroke") {
             // SVG çizgiyi kenarın ortasına, çizici içine koyar
             let c = sayi("stroke-width").max(1.0);
             let k = c / 2.0;
-            out.push(Sekil { x: x - k, y: y - k, w: w + c, h: h + c, r: r + k, cizgi: c, renk, yol: vec![] });
+            out.push(Sekil { x: x - k, y: y - k, w: w + c, h: h + c, r: r + k, cizgi: c, renk, yazi: String::new() });
         }
     }
     out
@@ -238,15 +232,15 @@ mod tests {
             // Desteklenmeyen öğe ikonda sessizce eksik kalmasın
             let svg = v["ikon"].as_str().unwrap();
             let oge = svg.matches('<').count() - svg.matches("</").count() - 1;
-            assert_eq!(o.ikon.len(), oge, "{}: ikonda yalnızca rect, circle ve düz çizgili path kullan", o.paket);
+            assert_eq!(o.ikon.len(), oge, "{}: ikonda yalnızca rect, circle ve text kullan", o.paket);
         }
     }
 
     #[test]
     fn ikon_okunur() {
-        let l = ikon(r##"<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F26B1F"/><circle cx="32" cy="32" r="8" fill="none" stroke="#fff" stroke-width="4" opacity="0.4"/><path d="M1 2L3 4" stroke="#fff" stroke-width="2"/><path d="M0 0C1 1 2 2 3 3" stroke="#fff"/></svg>"##);
+        let l = ikon(r##"<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F26B1F"/><circle cx="32" cy="32" r="8" fill="none" stroke="#fff" stroke-width="4" opacity="0.4"/><text x="20" y="30" font-size="10" fill="#fff">7</text><path d="M0 0"/></svg>"##);
         assert_eq!(l.len(), 3);
-        assert_eq!((l[2].yol.as_slice(), l[2].cizgi), ([(1.0, 2.0), (3.0, 4.0)].as_slice(), 2.0));
+        assert_eq!((l[2].yazi.as_str(), l[2].x, l[2].y, l[2].h), ("7", 20.0, 26.43, 10.0));
         assert_eq!((l[0].w, l[0].r, l[0].renk), (64.0, 14.0, rgb(0xF26B1F)));
         assert_eq!((l[1].x, l[1].w, l[1].r, l[1].cizgi), (22.0, 20.0, 10.0, 4.0));
         assert_eq!(l[1].renk, [1.0, 1.0, 1.0, 0.4]);

@@ -477,11 +477,8 @@ impl App {
     fn oyun_ikonu(&mut self, l: &[Sekil], r: Rect) {
         let k = r.w / 64.0;
         for s in l {
-            if !s.yol.is_empty() {
-                for n in s.yol.windows(2) {
-                    let at = |p: (f32, f32)| (r.x + p.0 * k, r.y + p.1 * k);
-                    self.g.line(at(n[0]), at(n[1]), s.cizgi * k, s.renk);
-                }
+            if !s.yazi.is_empty() {
+                self.label(&s.yazi, r.x + s.x * k, r.y + s.y * k, 0.5, s.h * k, r.w, s.renk);
                 continue;
             }
             let q = Rect::new(r.x + s.x * k, r.y + s.y * k, s.w * k, s.h * k);

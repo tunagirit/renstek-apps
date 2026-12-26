@@ -24,7 +24,7 @@ iOS sürümü henüz yok.
 - paket adı `com.renstek.` ile başlar,
 - yayın etiketi `v0.1.0`, dosyası `<repo adı>-0.1.0.apk` biçimindedir,
 - APK'sı kalıcı Renstek anahtarıyla imzalıdır,
-- ikonu yalnızca `rect`, `circle` ve düz çizgili `path` içeren bir SVG'dir,
+- ikonu yalnızca `rect`, `circle` ve ortalı `text` içeren bir SVG'dir,
 - adı ve açıklaması Latin harfleriyle yazılır.
 
 ## Geliştirme
