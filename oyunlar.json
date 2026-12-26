@@ -69,6 +69,20 @@
         "tr": "Köşeleri dönen kelimeleri bul; dört seviye, 82 dilde kelimeler. Reklamsız, internetsiz oynanır."
       },
       "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"18\" y=\"18\" width=\"18.3\" height=\"8.6\" rx=\"4.3\" fill=\"#fff\"/><rect x=\"27.7\" y=\"18\" width=\"8.6\" height=\"28\" rx=\"4.3\" fill=\"#fff\"/><rect x=\"27.7\" y=\"37.4\" width=\"18.3\" height=\"8.6\" rx=\"4.3\" fill=\"#fff\"/><rect x=\"20.1\" y=\"19.4\" width=\"1.35\" height=\"5.8\" fill=\"#F26B1F\"/><rect x=\"21.45\" y=\"19.4\" width=\"3.05\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"21.45\" y=\"21.63\" width=\"2.55\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"31.32\" y=\"19.4\" width=\"1.35\" height=\"5.8\" fill=\"#F26B1F\"/><rect x=\"29.8\" y=\"29.1\" width=\"1.35\" height=\"4.45\" fill=\"#F26B1F\"/><rect x=\"29.8\" y=\"33.55\" width=\"4.4\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"29.8\" y=\"38.8\" width=\"1.35\" height=\"5.8\" fill=\"#F26B1F\"/><rect x=\"31.15\" y=\"38.8\" width=\"3.05\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"31.15\" y=\"41.03\" width=\"2.55\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"31.15\" y=\"43.25\" width=\"3.05\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"39.5\" y=\"38.8\" width=\"4.4\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"41.02\" y=\"40.15\" width=\"1.35\" height=\"4.45\" fill=\"#F26B1F\"/><rect x=\"39.5\" y=\"19.4\" width=\"1.35\" height=\"5.8\" fill=\"#F79F6D\"/><rect x=\"42.55\" y=\"19.4\" width=\"1.35\" height=\"5.8\" fill=\"#F79F6D\"/><rect x=\"40.85\" y=\"21.63\" width=\"1.7\" height=\"1.35\" fill=\"#F79F6D\"/><rect x=\"20.1\" y=\"29.1\" width=\"4.4\" height=\"1.35\" fill=\"#F79F6D\"/><rect x=\"21.63\" y=\"30.45\" width=\"1.35\" height=\"4.45\" fill=\"#F79F6D\"/><rect x=\"39.5\" y=\"29.1\" width=\"1.35\" height=\"5.8\" fill=\"#F79F6D\"/><rect x=\"40.85\" y=\"29.1\" width=\"3.05\" height=\"1.35\" fill=\"#F79F6D\"/><rect x=\"40.85\" y=\"31.33\" width=\"2.55\" height=\"1.35\" fill=\"#F79F6D\"/><rect x=\"20.1\" y=\"38.8\" width=\"1.35\" height=\"5.8\" fill=\"#F79F6D\"/><rect x=\"23.15\" y=\"38.8\" width=\"1.35\" height=\"5.8\" fill=\"#F79F6D\"/><rect x=\"21.45\" y=\"41.03\" width=\"1.7\" height=\"1.35\" fill=\"#F79F6D\"/></svg>"
+    },
+    {
+      "id": "color-connect",
+      "paket": "com.renstek.colorconnect",
+      "repo": "tunagirit/renstek-color-connect",
+      "ad": {
+        "en": "Color Connect",
+        "tr": "Renk Bağlama"
+      },
+      "aciklama": {
+        "en": "Connect the matching colours and fill the board; endless boards, four levels. No ads, works offline.",
+        "tr": "Aynı renkleri bağla, bütün kareleri doldur; sınırsız tablo, dört seviye. Reklamsız, internetsiz oynanır."
+      },
+      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"30\" y=\"20.6\" width=\"4\" height=\"13.4\" rx=\"2\" fill=\"#F79F6D\"/><rect x=\"30\" y=\"30\" width=\"13.4\" height=\"4\" rx=\"2\" fill=\"#F79F6D\"/><circle cx=\"32\" cy=\"22.6\" r=\"4.5\" fill=\"#F79F6D\"/><circle cx=\"32\" cy=\"22.6\" r=\"1.8\" fill=\"#F26B1F\"/><circle cx=\"41.4\" cy=\"32\" r=\"4.5\" fill=\"#F79F6D\"/><circle cx=\"41.4\" cy=\"32\" r=\"1.8\" fill=\"#F26B1F\"/><rect x=\"20.6\" y=\"20.6\" width=\"4\" height=\"22.8\" rx=\"2\" fill=\"#fff\"/><rect x=\"20.6\" y=\"39.4\" width=\"22.8\" height=\"4\" rx=\"2\" fill=\"#fff\"/><circle cx=\"22.6\" cy=\"22.6\" r=\"4.5\" fill=\"#fff\"/><circle cx=\"22.6\" cy=\"22.6\" r=\"1.8\" fill=\"#F26B1F\"/><circle cx=\"41.4\" cy=\"41.4\" r=\"4.5\" fill=\"#fff\"/><circle cx=\"41.4\" cy=\"41.4\" r=\"1.8\" fill=\"#F26B1F\"/></svg>"
     }
   ]
 }
