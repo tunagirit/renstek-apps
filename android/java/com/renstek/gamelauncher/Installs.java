@@ -9,8 +9,6 @@ import android.content.pm.Signature;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
-import android.webkit.JavascriptInterface;
-import android.webkit.WebView;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -24,15 +22,13 @@ import java.security.MessageDigest;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 /**
- * JavaScript'in çağırdığı sistem işleri. Hangi düğmenin görüneceği gibi kararlar ui/kurallar.js'te;
- * neyin indirilip kurulabileceğine dair güvenlik denetimleri burada, çünkü oyun listesi uzaktan gelir.
+ * Rust tarafının (src/sistem.rs) istediği sistem işleri: ağ, imza denetimi, kurulum. Hangi düğmenin
+ * görüneceği gibi kararlar Rust'ta; neyin indirilip kurulabileceğine dair güvenlik denetimleri burada,
+ * çünkü oyun listesi uzaktan gelir.
  */
-final class Bridge {
+final class Installs {
     /** Yalnızca Renstek'in kalıcı anahtarıyla imzalı oyunlar kurulur (sertifikanın SHA-256 özeti). */
     private static final String CERT = "2f89ff40c7e83c87f71989040579b57cd29ae2870c57f2e844614ec967236dd7";
     private static final String GITHUB = "https://github.com/tunagirit/";
@@ -40,10 +36,9 @@ final class Bridge {
         "https://raw.githubusercontent.com/tunagirit/renstek-game-launcher/main/oyunlar.json";
     private static final int MAX_TEXT = 1 << 20;
 
-    static volatile Bridge current;
+    static volatile Installs current;
 
     private final MainActivity act;
-    private final WebView web;
     private final PackageManager pm;
     private final ExecutorService net = Executors.newFixedThreadPool(4);
     private final ExecutorService installs = Executors.newSingleThreadExecutor();
@@ -56,9 +51,8 @@ final class Bridge {
     private boolean visible;
     private Intent waiting;
 
-    Bridge(MainActivity act, WebView web) {
+    Installs(MainActivity act) {
         this.act = act;
-        this.web = web;
         pm = act.getPackageManager();
         // Önceki açılıştan yarım kalan kurulumlar yer kaplamasın
         PackageInstaller pi = pm.getPackageInstaller();
@@ -90,59 +84,43 @@ final class Bridge {
             act.show(i);
         }
         if (on) {
-            emit("dondu", "null");
+            event("dondu", "", null);
         }
     }
 
-    /** window.olay(ad, veri) */
-    void emit(String name, String json) {
-        act.runOnUiThread(() -> {
-            if (!act.isDestroyed()) {
-                web.evaluateJavascript("window.olay&&olay(" + JSONObject.quote(name) + "," + json + ")", null);
-            }
-        });
-    }
+    /** Rust kuyruğuna düşer (src/sistem.rs `Olay`). */
+    private static native void event(String name, String key, String value);
 
-    private void reply(int id, String value) {
-        emit("yanit", "{\"id\":" + id + ",\"deger\":" + (value == null ? "null" : JSONObject.quote(value)) + "}");
-    }
+    // ---- Rust'ın çağırdıkları ----
 
-    // ---- JavaScript'in çağırdıkları ----
-
-    @JavascriptInterface
-    public String info() throws Exception {
-        JSONObject o = new JSONObject();
-        o.put("surum", pm.getPackageInfo(act.getPackageName(), 0).versionName);
-        o.put("paket", act.getPackageName());
-        o.put("dil", Locale.getDefault().getLanguage());
-        o.put("koyu", act.isDark());
-        o.put("tema", act.theme());
-        try (InputStream in = act.getAssets().open("oyunlar.json")) {
-            o.put("liste", text(in));
+    String call(String op, String a, String b) {
+        switch (op) {
+            case "surum": return installed(a);
+            case "liste": catalog(); break;
+            case "son": latest(a); break;
+            case "izinli": return canInstall() ? "1" : null;
+            case "izin": allowInstalls(); break;
+            case "kur": install(a, b); break;
+            case "vazgec": cancel(); break;
+            case "ac": open(a); break;
+            case "kaldir": uninstall(a); break;
+            default: throw new IllegalArgumentException(op);
         }
-        return o.toString();
+        return null;
     }
 
-    /** ["paket"] → {"paket": {"surum": "0.1.1", "bizim": true}}; kurulu olmayan yazılmaz. */
-    @JavascriptInterface
-    public String installed(String packages) throws JSONException {
-        JSONArray a = new JSONArray(packages);
-        JSONObject out = new JSONObject();
-        for (int i = 0; i < a.length(); i++) {
-            String p = a.getString(i);
-            try {
-                PackageInfo x = pm.getPackageInfo(p, signFlag());
-                out.put(p, new JSONObject().put("surum", x.versionName).put("bizim", ours(x)));
-            } catch (PackageManager.NameNotFoundException e) {
-                // kurulu değil
-            }
+    /** "0.1.1 1": sürüm ve imzanın bizim olup olmadığı; kurulu değilse null */
+    private String installed(String p) {
+        try {
+            PackageInfo x = pm.getPackageInfo(p, signFlag());
+            return x.versionName + (ours(x) ? " 1" : " 0");
+        } catch (PackageManager.NameNotFoundException e) {
+            return null;
         }
-        return out.toString();
     }
 
     /** Güncel oyun listesi; ulaşılamazsa null döner. */
-    @JavascriptInterface
-    public void catalog(int id) {
+    private void catalog() {
         net.execute(() -> {
             String s = null;
             try {
@@ -157,7 +135,7 @@ final class Bridge {
             } catch (IOException e) {
                 // null: gömülü ya da son bilinen liste kullanılır
             }
-            reply(id, s);
+            event("liste", "", s);
         });
     }
 
@@ -165,8 +143,7 @@ final class Bridge {
      * Son yayının etiketi ("v0.1.1"), yayın yoksa "", ulaşılamazsa null. Yönlendirme adresinden okunur:
      * GitHub API'sinin saatte 60 istek sınırı, aynı IP'yi paylaşan mobil abonelerde çabuk dolar.
      */
-    @JavascriptInterface
-    public void latest(int id, String repo) {
+    private void latest(String repo) {
         net.execute(() -> {
             String tag = null;
             try {
@@ -187,47 +164,32 @@ final class Bridge {
             } catch (IOException e) {
                 // null
             }
-            reply(id, tag);
+            event("son", repo, tag);
         });
     }
 
-    /** "oto", "acik" ya da "koyu" */
-    @JavascriptInterface
-    public void theme(String mode) {
-        act.runOnUiThread(() -> act.setThemeMode(mode));
-    }
-
-    /** Ayarlar açıkken geri tuşu uygulamadan çıkmaz, "geri" olayını gönderir. */
-    @JavascriptInterface
-    public void panel(boolean open) {
-        act.runOnUiThread(() -> act.setPanel(open));
-    }
-
-    @JavascriptInterface
-    public boolean open(String p) {
+    private void open(String p) {
         Intent i = pm.getLaunchIntentForPackage(p);
-        return i != null && act.show(i);
+        if (i != null) {
+            act.show(i);
+        }
     }
 
-    @JavascriptInterface
-    public void uninstall(String p) {
+    private void uninstall(String p) {
         act.show(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + p)));
     }
 
-    @JavascriptInterface
-    public boolean canInstall() {
+    private boolean canInstall() {
         return Build.VERSION.SDK_INT < 26 || pm.canRequestPackageInstalls();
     }
 
     /** İzin değişince Android launcher'ı kapatabilir; bu yüzden indirmeden önce istenir. */
-    @JavascriptInterface
-    public void allowInstalls() {
+    private void allowInstalls() {
         act.show(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + act.getPackageName())));
     }
 
     /** İndirir, denetler, sisteme kurdurur. Sonuçlar "kurulum" olayıyla gelir. */
-    @JavascriptInterface
-    public void install(String p, String url) {
+    private void install(String p, String url) {
         final int j;
         synchronized (this) {
             if (pkg != null) {
@@ -258,8 +220,7 @@ final class Bridge {
         });
     }
 
-    @JavascriptInterface
-    public void cancel() {
+    void cancel() {
         int s;
         HttpURLConnection d;
         synchronized (this) {
@@ -278,14 +239,14 @@ final class Bridge {
             abandon(s);
         }
         if (d != null) {
-            // Ağ bağlantısı arayüz iş parçacığında kapatılamaz
+            // Ağ bağlantısı ana iş parçacığında kapatılamaz
             new Thread(d::disconnect).start();
         }
     }
 
     // ---- Kurulum adımları ----
 
-    /** Mesajı arayüzdeki hata kodudur. */
+    /** Mesajı metin.rs içindeki hata kodudur. */
     private static final class Failure extends Exception {
         Failure(String code) {
             super(code);
@@ -296,7 +257,7 @@ final class Bridge {
         return j == job && pkg != null;
     }
 
-    private void progress(int j, String step, int pct) throws JSONException {
+    private void progress(int j, String step, int pct) {
         String p;
         synchronized (this) {
             if (!alive(j)) {
@@ -304,7 +265,7 @@ final class Bridge {
             }
             p = pkg;
         }
-        emit("kurulum", new JSONObject().put("paket", p).put("adim", step).put("yuzde", pct).toString());
+        event("kurulum", p, step + " " + pct);
     }
 
     private void finish(int j, String error) {
@@ -318,12 +279,7 @@ final class Bridge {
             session = -1;
             waiting = null;
         }
-        try {
-            emit("kurulum", new JSONObject().put("paket", p).put("adim", error == null ? "bitti" : "hata")
-                .put("hata", error).toString());
-        } catch (JSONException e) {
-            throw new IllegalStateException(e);
-        }
+        event("kurulum", p, error == null ? "bitti" : "hata " + error);
     }
 
     private void download(int j, String url, File to) throws IOException, Failure {
@@ -362,8 +318,6 @@ final class Bridge {
             if (size > 0 && done != size) {
                 throw new IOException("yarım indi");
             }
-        } catch (JSONException e) {
-            throw new IOException(e);
         } finally {
             synchronized (this) {
                 if (download == c) {
@@ -435,7 +389,7 @@ final class Bridge {
             int flags = PendingIntent.FLAG_UPDATE_CURRENT
                 | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
             x.commit(PendingIntent.getBroadcast(act, s, i, flags).getIntentSender());
-        } catch (IOException | JSONException e) {
+        } catch (IOException e) {
             abandon(s);
             throw new Failure("yer");
         }
@@ -447,7 +401,7 @@ final class Bridge {
         int j;
         synchronized (this) {
             if (session < 0 || i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -2) != session) {
-                emit("dondu", "null"); // iptalden sonra gelen sonuç: yalnızca durumu yenile
+                event("dondu", "", null); // iptalden sonra gelen sonuç: yalnızca durumu yenile
                 return;
             }
             j = job;

@@ -7,39 +7,42 @@ import android.graphics.Color;
 import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+import android.view.SurfaceView;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowManager;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import android.widget.FrameLayout;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
+import java.util.Locale;
+import oyun.cekirdek.Bridge;
+import quad_native.QuadNative;
 
-/** Arayüz assets içindeki HTML'dir; burada yalnızca pencere ve sistem işleri var. */
+/** renstek-sudoku içindeki ortak Android kabuğundan alındı, kurulum işleri eklendi. Ekranı Rust çizer. */
 public final class MainActivity extends Activity {
-    private FrameLayout root;
-    private WebView web;
-    private Bridge bridge;
-    private volatile String mode;
-    private boolean panel;
-    /** OnBackInvokedCallback; o sınıf Android 13'ten önce yok */
-    private Object back;
+    static {
+        System.loadLibrary("oyun");
+    }
+
+    private boolean resumed;
+    private Installs installs;
+    private int left, top, right, bottom;
 
     @Override
-    @SuppressWarnings({"deprecation", "SetJavaScriptEnabled"})
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        mode = getPreferences(MODE_PRIVATE).getString("tema", "oto");
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
         Window w = getWindow();
         w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         if (Build.VERSION.SDK_INT < 35) {
-            // Koyu ikon çizemeyen sürümlerde çubukların arkası hafif koyu kalır
-            w.setStatusBarColor(Build.VERSION.SDK_INT >= 23 ? Color.TRANSPARENT : 0x66000000);
-            w.setNavigationBarColor(Build.VERSION.SDK_INT >= 26 ? Color.TRANSPARENT : 0x66000000);
+            // 23 öncesinde ikonlar hep beyaz olduğundan hafif koyu şerit gerekir
+            int c = Build.VERSION.SDK_INT >= 26 ? Color.TRANSPARENT : 0x66000000;
+            w.setStatusBarColor(Build.VERSION.SDK_INT >= 23 ? Color.TRANSPARENT : c);
+            w.setNavigationBarColor(c);
         }
         if (Build.VERSION.SDK_INT >= 29) {
             w.setNavigationBarContrastEnforced(false);
@@ -52,144 +55,230 @@ public final class MainActivity extends Activity {
             w.setAttributes(p);
         }
 
-        root = new FrameLayout(this);
-        root.setOnApplyWindowInsetsListener((v, i) -> {
-            if (Build.VERSION.SDK_INT >= 30) {
-                Insets s = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-                v.setPadding(s.left, s.top, s.right, s.bottom);
-            } else {
-                v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(),
-                    i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom());
-            }
-            return i;
-        });
-
-        web = new WebView(this);
-        web.setBackgroundColor(Color.TRANSPARENT);
-        WebSettings s = web.getSettings();
-        s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);
-        s.setAllowFileAccess(false); // assets bundan etkilenmez
-        s.setAllowContentAccess(false);
-        // Köprü yalnızca kendi sayfamızda kalsın: hiçbir bağlantı bu pencerede açılmaz
-        web.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView v, String url) {
-                return true;
-            }
-
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                return true;
-            }
-        });
-        bridge = new Bridge(this, web);
-        web.addJavascriptInterface(bridge, "Android");
-        root.addView(web);
-        setContentView(root);
-        applyTheme();
-        web.loadUrl("file:///android_asset/index.html");
+        installs = new Installs(this);
+        GameView view = new GameView();
+        setContentView(view);
+        setDark(isDark(getResources().getConfiguration()));
+        view.requestFocus();
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, new OnBackInvokedCallback() {
+                    @Override
+                    public void onBackInvoked() {
+                        back();
+                    }
+                });
+        }
+        send();
+        QuadNative.activityOnCreate(this);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        web.onResume();
-        bridge.resumed(true);
+        resumed = true;
+        send();
+        QuadNative.activityOnResume();
+        installs.resumed(true);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        bridge.resumed(false);
-        web.onPause();
+        installs.resumed(false);
+        resumed = false;
+        QuadNative.activityOnPause();
     }
 
     @Override
     protected void onDestroy() {
-        bridge.close();
-        root.removeAllViews();
-        web.destroy();
+        installs.close();
         super.onDestroy();
+        QuadNative.activityOnDestroy();
     }
 
     @Override
     public void onConfigurationChanged(Configuration c) {
         super.onConfigurationChanged(c);
-        themeChanged();
-    }
-
-    String theme() {
-        return mode;
-    }
-
-    void setThemeMode(String m) {
-        mode = m;
-        getPreferences(MODE_PRIVATE).edit().putString("tema", m).apply();
-        themeChanged();
-    }
-
-    private void themeChanged() {
-        applyTheme();
-        bridge.emit("tema", String.valueOf(isDark()));
-    }
-
-    void setPanel(boolean open) {
-        if (panel == open) {
-            return;
-        }
-        panel = open;
-        if (Build.VERSION.SDK_INT >= 33) {
-            OnBackInvokedDispatcher d = getOnBackInvokedDispatcher();
-            if (open) {
-                OnBackInvokedCallback c = () -> bridge.emit("geri", "null");
-                back = c;
-                d.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, c);
-            } else {
-                d.unregisterOnBackInvokedCallback((OnBackInvokedCallback) back);
-            }
-        }
+        changed();
     }
 
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (panel) {
-            bridge.emit("geri", "null");
-        } else {
-            super.onBackPressed();
-        }
+        back();
     }
 
-    boolean isDark() {
-        if (!"oto".equals(mode)) {
-            return "koyu".equals(mode);
-        }
-        int m = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        return m == Configuration.UI_MODE_NIGHT_YES;
+    private static void back() {
+        QuadNative.surfaceOnKeyDown(KeyEvent.KEYCODE_BACK);
+    }
+
+    private static boolean isDark(Configuration c) {
+        return (c.uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
 
     @SuppressWarnings("deprecation")
-    private void applyTheme() {
-        root.setBackgroundColor(isDark() ? 0xFF111214 : 0xFFF6F4F2);
-        int f = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
-        if (!isDark() && Build.VERSION.SDK_INT >= 23) {
-            f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-        }
-        if (!isDark() && Build.VERSION.SDK_INT >= 26) {
-            f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-        }
-        getWindow().getDecorView().setSystemUiVisibility(f);
+    private void send() {
+        Configuration c = getResources().getConfiguration();
+        Locale l = Build.VERSION.SDK_INT >= 24 ? c.getLocales().get(0) : c.locale;
+        Bridge.system(getFilesDir().getPath(), l.toLanguageTag(), isDark(c),
+            getResources().getDisplayMetrics().density, left, top, right, bottom);
     }
 
-    /** Ekranda değilken pencere açılamaz; Bridge bunu dönüşte yeniden dener. */
+    private void changed() {
+        send();
+        if (resumed) {
+            QuadNative.activityOnResume();
+        }
+    }
+
+    // ---- Rust'ın çağırdıkları ----
+
+    /** src/sistem.rs `cagir` */
+    public String call(String op, String a, String b) {
+        return installs.call(op, a, b);
+    }
+
+    /** Ekranda değilken pencere açılamaz. */
     boolean show(Intent i) {
         try {
             startActivity(i);
             return true;
         } catch (RuntimeException e) {
             return false;
+        }
+    }
+
+    /** Durum çubuğu ikonlarını oyunun temasına uydurur. */
+    @SuppressWarnings("deprecation")
+    public void setDark(final boolean dark) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                int f = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+                if (!dark && Build.VERSION.SDK_INT >= 23) {
+                    f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                }
+                if (!dark && Build.VERSION.SDK_INT >= 26) {
+                    f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                }
+                getWindow().getDecorView().setSystemUiVisibility(f);
+            }
+        });
+    }
+
+    /** miniquad açılışta çağırır; ekran zaten kenardan kenara, yapacak bir şey yok. */
+    public void setFullScreen(boolean on) {}
+
+    /** miniquad arayüzü; oyunlarda yazı girişi yok. */
+    public void showKeyboard(boolean show) {}
+
+    /** Ana ekranda geri tuşu: uygulama arka plana geçer. */
+    public void leave() {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                moveTaskToBack(true);
+            }
+        });
+    }
+
+    private final class GameView extends SurfaceView implements SurfaceHolder.Callback {
+        GameView() {
+            super(MainActivity.this);
+            getHolder().addCallback(this);
+            setFocusable(true);
+            setFocusableInTouchMode(true);
+        }
+
+        @Override
+        public void surfaceCreated(SurfaceHolder h) {
+            QuadNative.surfaceOnSurfaceCreated(h.getSurface());
+        }
+
+        @Override
+        public void surfaceDestroyed(SurfaceHolder h) {
+            QuadNative.surfaceOnSurfaceDestroyed(h.getSurface());
+        }
+
+        @Override
+        public void surfaceChanged(SurfaceHolder h, int format, int width, int height) {
+            QuadNative.surfaceOnSurfaceChanged(h.getSurface(), width, height);
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public WindowInsets onApplyWindowInsets(WindowInsets i) {
+            int l, t, r, b;
+            if (Build.VERSION.SDK_INT >= 30) {
+                Insets s = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                l = s.left; t = s.top; r = s.right; b = s.bottom;
+            } else {
+                l = i.getSystemWindowInsetLeft();
+                t = i.getSystemWindowInsetTop();
+                r = i.getSystemWindowInsetRight();
+                b = i.getSystemWindowInsetBottom();
+            }
+            if (l != left || t != top || r != right || b != bottom) {
+                left = l; top = t; right = r; bottom = b;
+                changed();
+            }
+            return i;
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent e) {
+            // Tek parmak yeter
+            if (e.getPointerId(e.getActionIndex()) != 0 && e.getActionMasked() != MotionEvent.ACTION_MOVE) {
+                return true;
+            }
+            int phase;
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                case MotionEvent.ACTION_POINTER_DOWN: phase = 2; break;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_POINTER_UP: phase = 1; break;
+                case MotionEvent.ACTION_MOVE: phase = 0; break;
+                case MotionEvent.ACTION_CANCEL: phase = 3; break;
+                default: return true;
+            }
+            int k = e.findPointerIndex(0);
+            if (k >= 0) {
+                QuadNative.surfaceOnTouch(0, phase, e.getX(k), e.getY(k));
+            }
+            return true;
+        }
+
+        @Override
+        public boolean onGenericMotionEvent(MotionEvent e) {
+            // Chromebook ve fareli tabletlerde tekerlek
+            if (e.getActionMasked() == MotionEvent.ACTION_SCROLL) {
+                boolean up = e.getAxisValue(MotionEvent.AXIS_VSCROLL) > 0;
+                QuadNative.surfaceOnKeyDown(up ? KeyEvent.KEYCODE_PAGE_UP : KeyEvent.KEYCODE_PAGE_DOWN);
+                return true;
+            }
+            return super.onGenericMotionEvent(e);
+        }
+
+        @Override
+        public boolean onKeyDown(int code, KeyEvent e) {
+            // Ses tuşu gibi sistem tuşları sistemde kalsın
+            if (code == KeyEvent.KEYCODE_BACK || e.isSystem()) {
+                return super.onKeyDown(code, e);
+            }
+            QuadNative.surfaceOnKeyDown(code);
+            return true;
+        }
+
+        @Override
+        public boolean onKeyUp(int code, KeyEvent e) {
+            if (code == KeyEvent.KEYCODE_BACK || e.isSystem()) {
+                return super.onKeyUp(code, e);
+            }
+            QuadNative.surfaceOnKeyUp(code);
+            return true;
         }
     }
 }

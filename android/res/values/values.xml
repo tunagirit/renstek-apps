@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Renstek Games</string>
-    <!-- style.css içindeki arka planla aynı: açılışta renk sıçramaz -->
+    <!-- app.rs içindeki LIGHT/DARK arka planlarıyla aynı: açılışta renk sıçramaz -->
     <color name="bg">#F6F4F2</color>
     <color name="icon_bg">#F26B1F</color>
     <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">

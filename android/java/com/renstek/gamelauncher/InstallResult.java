@@ -8,7 +8,7 @@ import android.content.Intent;
 public final class InstallResult extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
-        Bridge b = Bridge.current;
+        Installs b = Installs.current;
         if (b != null) {
             b.installResult(i);
         }

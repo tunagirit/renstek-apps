@@ -23,17 +23,24 @@ iOS sürümü henüz yok.
 
 - paket adı `com.renstek.` ile başlar,
 - yayın etiketi `v0.1.0`, dosyası `<repo adı>-0.1.0.apk` biçimindedir,
-- APK'sı kalıcı Renstek anahtarıyla imzalıdır.
+- APK'sı kalıcı Renstek anahtarıyla imzalıdır,
+- ikonu yalnızca `rect`, `circle` ve düz çizgili `path` içeren bir SVG'dir,
+- adı ve açıklaması Latin harfleriyle yazılır.
 
 ## Geliştirme
 
+Rust ile yazıldı; çizim, yazı ve kayıt için [renstek-sudoku](https://github.com/tunagirit/renstek-sudoku) içindeki `cekirdek` kullanılır. İndirme ve kurulum Android'in Java arayüzleriyle yapılır.
+
 ```
-node --test            # kurallar ve oyun listesi
+cargo test             # kurallar, oyun listesi, yazılar
+cargo run              # bilgisayarda hızlı deneme (kurulum taklit edilir)
 cargo run -p apk       # imzalı APK → dist/
 ```
 
-APK için JDK 17+, Android SDK (platform 37) gerekir; NDK gerekmez. Varsayılan yerleri `~/Android/jdk17` ve `~/Android/Sdk`; `JAVA_HOME` ve `ANDROID_HOME` ile değiştirilebilir.
+APK için JDK 17+, Android SDK (platform 37) ve NDK 29 gerekir. Varsayılan yerleri `~/Android/jdk17` ve `~/Android/Sdk`; `JAVA_HOME` ve `ANDROID_HOME` ile değiştirilebilir.
 
 ---
 
-© 2026 Renstek. Tüm hakları saklıdır: [LICENSE](LICENSE). Başlık yazı tipi Space Grotesk, SIL OFL 1.1: [lisans](ui/fonts/space-grotesk-OFL.txt).
+© 2026 Renstek. Tüm hakları saklıdır: [LICENSE](LICENSE).
+
+Üçüncü taraf: [miniquad](https://github.com/not-fl3/miniquad) (MIT ya da Apache-2.0; `QuadNative.java` oradan alınmıştır, lisans metni renstek-sudoku içindeki [UCUNCU-TARAF.md](https://github.com/tunagirit/renstek-sudoku/blob/main/UCUNCU-TARAF.md) dosyasında), Noto Sans (SIL OFL 1.1, [lisans](assets/NOTO-LISANS.txt)); diğer Rust bağımlılıkları `Cargo.lock` içinde.
