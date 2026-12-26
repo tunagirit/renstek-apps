@@ -22,6 +22,8 @@ import java.security.MessageDigest;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLSocketFactory;
 
 /**
  * Rust tarafının (src/sistem.rs) istediği sistem işleri: ağ, imza denetimi, kurulum. Hangi düğmenin
@@ -40,6 +42,8 @@ final class Installs {
 
     private final MainActivity act;
     private final PackageManager pm;
+    /** Yalnızca eski Android'de dolu (Roots). */
+    private final SSLSocketFactory tls;
     private final ExecutorService net = Executors.newFixedThreadPool(4);
     private final ExecutorService installs = Executors.newSingleThreadExecutor();
 
@@ -54,6 +58,7 @@ final class Installs {
     Installs(MainActivity act) {
         this.act = act;
         pm = act.getPackageManager();
+        tls = Roots.factory(act);
         // Önceki açılıştan yarım kalan kurulumlar yer kaplamasın
         PackageInstaller pi = pm.getPackageInstaller();
         for (PackageInstaller.SessionInfo s : pi.getMySessions()) {
@@ -449,8 +454,11 @@ final class Installs {
 
     // ---- Yardımcılar ----
 
-    private static HttpURLConnection connect(String url) throws IOException {
+    private HttpURLConnection connect(String url) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        if (tls != null && c instanceof HttpsURLConnection) {
+            ((HttpsURLConnection) c).setSSLSocketFactory(tls);
+        }
         c.setConnectTimeout(15_000);
         c.setReadTimeout(20_000);
         c.setUseCaches(false);

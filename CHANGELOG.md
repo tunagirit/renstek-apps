@@ -1,5 +1,9 @@
 # Değişiklik Günlüğü
 
+## [0.1.1] – 2026-12-26
+
+- Android 5.0–7.1 telefonlarda internete bağlanamama sorunu giderildi
+
 ## [0.1.0] – 2026-12-26
 
 İlk sürüm (Android).

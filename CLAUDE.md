@@ -19,6 +19,7 @@ Renstek oyunlarını yükleyip güncelleyen Android uygulaması. iOS sonra: Appl
 - Ekran yalnızca bir şey değişince çizilir. OpenGL ES 2 dışına çıkma.
 - İndirilecek adres, paket adı ve imza denetimi `Installs.java`'da kalır; uzaktan gelen listeye güvenilmez.
 - Kurulum izni indirmeden önce istenir: izin değişince Android launcher'ı kapatır, bekleyen oyun `izin.txt`'den sürer.
+- Android 5.0–7.1 GitHub'ın kök sertifikalarını tanımaz; `Roots.java` eksikleri `android/res/raw/kokler.txt`'ten ekler. GitHub sertifika sağlayıcısını değiştirirse bu dosya güncellenir. Ağ değişikliği Android 5'te de denenir.
 - Sürüm bilgisi GitHub API'sinden değil `/releases/latest` yönlendirmesinden okunur (API sınırı saatte 60 istek).
 - Yayınlar `~/Renstek-imza` içindeki kalıcı anahtarla imzalanır (repoya girmez). Yayından önce `apksigner verify --print-certs` ile bak; özet `Installs.java` içindeki `CERT` ile aynı olmalı.
 - Yayın etiketi `v0.1.0`, dosya adı `renstek-game-launcher-0.1.0.apk`; launcher kendini buradan günceller.
