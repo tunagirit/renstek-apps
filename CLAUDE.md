@@ -15,7 +15,9 @@ Renstek oyunlarını yükleyip güncelleyen Android uygulaması. iOS sonra: Appl
 - `assets/harfler.txt` değişince renstek-sudoku'daki `yazi` aracıyla `assets/yazi.bin` yeniden üretilir (sütunlar tek tek harfler, ilki boşluk ölçüsü için "A A")
 
 ## Kurallar
-- Tasarım Renstek oyunlarıyla birebir aynı kalır: renkler, dişli ve geri ikonu (yeri, boyu, rengi), köşeler, yazı boyları, `olcek`, ayarlar ve dil ekranı renstek-sudoku `app.rs` ile eştir. Birinde değişen ötekinde de değişir.
+- Tasarım Renstek oyunlarıyla birebir aynı kalır: renkler, dişli ve geri ikonunun yeri, köşeler, yazı boyları, `olcek`, ayarlar ve dil ekranı renstek-sudoku `app.rs` ile eştir. Birinde değişen ötekinde de değişir.
+- **renstek-app-launcher ile eş görünür:** kart, ayarlar, ölçek ve üstteki simgeler birlikte değişir. Dişli, yenile ve geri çizimleri oradaki `i_settings`, `i_refresh`, `i_arrow_back` dosyalarından üretilen `assets/simgeler.bin` içindedir (üç simge, 256x256, piksel başına bir bit).
+- Launcher simgesi oyunlarla aynı takımdadır: turuncu zemin, beyaz çizim. App Launcher ve Dialer beyaz zeminlidir.
 - Ekran yalnızca bir şey değişince çizilir. OpenGL ES 2 dışına çıkma.
 - İndirilecek adres, paket adı ve imza denetimi `Installs.java`'da kalır; uzaktan gelen listeye güvenilmez.
 - Kurulum izni indirmeden önce istenir: izin değişince Android launcher'ı kapatır, bekleyen oyun `izin.txt`'den sürer.

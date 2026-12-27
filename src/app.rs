@@ -165,6 +165,44 @@ pub struct App {
     /// Ayrıntısı açık oyunun paketi
     secili: String,
     resimler: HashMap<String, Resim>,
+    /// Hazırlanmış simgeler: hangisi, kaç piksel, rengi ve zemini
+    simgeler: HashMap<(usize, u16, [u32; 3], [u32; 3]), TextureId>,
+}
+
+/// Dişli, yenile, geri: renstek-app-launcher'daki çizimler, 256x256, piksel başına bir bit
+const SIMGELER: &[u8; 3 * 8192] = include_bytes!("../assets/simgeler.bin");
+
+/// Simgeyi istenen boya indirir; resimler saydam olmadığından zemin de boyanır
+fn simge(hangi: usize, px: usize, renk: [f32; 3], zemin: [f32; 3]) -> Vec<u8> {
+    let bit = &SIMGELER[hangi * 8192..][..8192];
+    let mut out = Vec::with_capacity(px * px * 4);
+    for i in 0..px * px {
+        let ara = |k: usize| k * 256 / px..((k + 1) * 256 / px).max(k * 256 / px + 1);
+        let (mut dolu, mut hepsi) = (0u32, 0u32);
+        for y in ara(i / px) {
+            for x in ara(i % px) {
+                dolu += (bit[y * 32 + x / 8] >> (7 - x % 8) & 1) as u32;
+                hepsi += 1;
+            }
+        }
+        let a = dolu as f32 / hepsi as f32;
+        out.extend((0..3).map(|c| ((zemin[c] + (renk[c] - zemin[c]) * a) * 255.0).round() as u8));
+        out.push(255);
+    }
+    out
+}
+
+#[test]
+fn icons_fit_every_size() {
+    for px in [20, 26, 52, 117, 300] {
+        for i in 0..3 {
+            let v = simge(i, px, [1.0; 3], [0.0; 3]);
+            assert_eq!(v.len(), px * px * 4);
+            // Köşe boş, içinde dolu yer var
+            assert_eq!(v[0], 0);
+            assert!(v.chunks(4).any(|p| p[0] == 255));
+        }
+    }
 }
 
 fn simdi() -> u64 {
@@ -204,7 +242,7 @@ impl App {
             dragging: false, tap: None, dokunma: None, durduran: false, yatay: false,
             dikey: Kaydirma::default(), yan: Kaydirma::default(), ana_konum: 0.0, serit: None, serit_konum: 0.0, sayfa_eni: 0.0,
             ilk_sayfa: 0, baslangic: Instant::now(), onceki_kare: None, canli: false, basildi: 0.0,
-            secili: String::new(), resimler: HashMap::new(),
+            secili: String::new(), resimler: HashMap::new(), simgeler: HashMap::new(),
         };
         sistem::hazir();
         sistem::bekletme();
@@ -624,45 +662,41 @@ impl App {
     }
 
     fn icon(&mut self, icon: Icon, c: (f32, f32), u: f32, color: Color) {
-        let at = |x: f32, y: f32| (c.0 + x * u, c.1 + y * u);
-        let w = 2.0 * u;
-        let g = &mut self.g;
-        let mut path = |pts: &[(f32, f32)]| {
-            for s in pts.windows(2) {
-                g.line(at(s[0].0, s[0].1), at(s[1].0, s[1].1), w, color);
+        let hangi = match icon {
+            Icon::Gear => 0,
+            Icon::Refresh => 1,
+            Icon::Back => 2,
+            Icon::More => {
+                let at = |x: f32, y: f32| (c.0 + x * u, c.1 + y * u);
+                for (a, b) in [(at(-2.5, -5.0), at(2.5, 0.0)), (at(2.5, 0.0), at(-2.5, 5.0))] {
+                    self.g.line(a, b, 2.0 * u, color);
+                }
+                return;
             }
         };
-        match icon {
-            Icon::Back => {
-                path(&[(0.0, -7.0), (-7.0, 0.0), (0.0, 7.0)]);
-                path(&[(-7.0, 0.0), (8.0, 0.0)]);
+        let px = (if hangi == 2 { 24.0 } else { 26.0 } * u).round().clamp(8.0, 512.0) as u16;
+        let r = Rect::new((c.0 - px as f32 / 2.0).round(), (c.1 - px as f32 / 2.0).round(), px as f32, px as f32);
+        let p = self.p();
+        let dugme = Rect::new(c.0 - 24.0 * u, c.1 - 24.0 * u, 48.0 * u, 48.0 * u);
+        let zemin = if self.pressed(dugme) { p.press } else { p.bg };
+        let uc = |c: Color| [c[0], c[1], c[2]];
+        let key = (hangi, px, uc(color).map(f32::to_bits), uc(zemin).map(f32::to_bits));
+        // Tema ya da ekran boyu değişince eskiler birikmesin
+        if self.simgeler.len() > 24 {
+            for (_, id) in self.simgeler.drain() {
+                self.g.drop_image(id);
             }
-            Icon::Gear => {
-                for i in 0..8 {
-                    let (s, k) = (i as f32 * std::f32::consts::FRAC_PI_4).sin_cos();
-                    path(&[(6.5 * k, 6.5 * s), (9.0 * k, 9.0 * s)]);
-                }
-                let ring = |r: f32| Rect::new(c.0 - r * u, c.1 - r * u, 2.0 * r * u, 2.0 * r * u);
-                self.g.frame(ring(7.0), 7.0 * u, w, color);
-                self.g.frame(ring(3.4), 3.4 * u, w, color);
-            }
-            Icon::Refresh => {
-                let yay: Vec<_> = (0..=20).map(|i| {
-                    let (s, k) = (-0.7 - i as f32 * 0.255).sin_cos();
-                    (8.0 * k, 8.0 * s)
-                }).collect();
-                path(&yay);
-                path(&[(7.6, -9.6), (6.6, -4.6), (1.6, -5.4)]);
-            }
-            Icon::More => path(&[(-2.5, -5.0), (2.5, 0.0), (-2.5, 5.0)]),
         }
+        let g = &mut self.g;
+        let id = *self.simgeler.entry(key).or_insert_with(|| g.load_image(px, px, &simge(hangi, px as usize, uc(color), uc(zemin))));
+        self.g.image(id, r, 0.0);
     }
 
     fn icon_button(&mut self, icon: Icon, r: Rect, u: f32, color: Color) -> bool {
         if self.pressed(r) {
             self.g.rect(r, 24.0 * u, self.p().press);
         }
-        self.icon(icon, r.center(), 1.1 * u, color);
+        self.icon(icon, r.center(), u, color);
         self.hit(r)
     }
 
@@ -871,13 +905,13 @@ impl App {
         self.label(m.oyunlar, a.x + w, cy, 0.0, 26.0 * u, a.w - w - 92.0 * u, p.accent);
         // Dişli bütün Renstek oyunlarında bu köşede, bu boyda ve bu renkte
         let gear = Rect::new(a.x + a.w - 40.0 * u, a.y, 48.0 * u, 48.0 * u);
-        if self.icon_button(Icon::Gear, gear, u, p.soft) {
+        if self.icon_button(Icon::Gear, gear, u, p.ink) {
             self.git(Screen::Settings);
             return a.y;
         }
         let bos = !self.denetleniyor && self.kurulum.is_none();
         let yenile = Rect { x: gear.x - gear.w, ..gear };
-        if self.icon_button(Icon::Refresh, yenile, u, if bos { p.soft } else { p.faint }) && bos {
+        if self.icon_button(Icon::Refresh, yenile, u, if bos { p.ink } else { p.faint }) && bos {
             self.denetle(true);
         }
         let mut y = a.y + 60.0 * u;

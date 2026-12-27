@@ -1,5 +1,9 @@
 # Değişiklik Günlüğü
 
+## [0.4.1] – 2026-12-27
+
+- Dişli, yenile ve geri simgeleri App Launcher ile aynı
+
 ## [0.4.0] – 2026-12-27
 
 - "Tümünü güncelle": birden çok güncelleme varsa hepsi sırayla kurulur
