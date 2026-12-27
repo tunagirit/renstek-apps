@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.Surface;
@@ -165,6 +166,23 @@ public final class MainActivity extends Activity {
                     f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
                 }
                 getWindow().getDecorView().setSystemUiVisibility(f);
+            }
+        });
+    }
+
+    /**
+     * Dokunma titreşimi; izin istemez, sistemde kapalıysa çalışmaz.
+     * 0 geçiş, 1 dokunma, 2 güçlü, 3 kazanma
+     */
+    public void haptic(final int kind) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                getWindow().getDecorView().performHapticFeedback(
+                    kind == 0 ? HapticFeedbackConstants.CLOCK_TICK
+                    : kind == 1 ? HapticFeedbackConstants.VIRTUAL_KEY
+                    : kind == 3 && Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.CONFIRM
+                    : HapticFeedbackConstants.LONG_PRESS);
             }
         });
     }

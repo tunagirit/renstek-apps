@@ -1,5 +1,10 @@
 # Değişiklik Günlüğü
 
+## [0.3.0] – 2026-12-27
+
+- Dokunma titreşimi; ayarlardan kapatılabilir
+- Ayarların altında renstek yazısı
+
 ## [0.2.0] – 2026-12-26
 
 - Oyuna dokununca ayrıntıları açılır: ekran görüntüleri ve özellikler; görüntüye dokununca tam ekran olur

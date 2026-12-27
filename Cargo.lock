@@ -16,7 +16,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
 name = "apk"
-version = "0.2.0"
+version = "0.3.0"
 
 [[package]]
 name = "bitflags"
@@ -27,7 +27,7 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 [[package]]
 name = "cekirdek"
 version = "0.1.3"
-source = "git+https://github.com/tunagirit/renstek-sudoku?rev=cc435bd75bd63af2b5114d0fbdbd64e0497c113a#cc435bd75bd63af2b5114d0fbdbd64e0497c113a"
+source = "git+https://github.com/tunagirit/renstek-sudoku?rev=7111a807a587ebf38b0894397e01e148ab86836a#7111a807a587ebf38b0894397e01e148ab86836a"
 dependencies = [
  "ab_glyph_rasterizer",
  "miniquad",
@@ -76,7 +76,7 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "launcher"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cekirdek",
  "png",

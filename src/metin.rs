@@ -28,6 +28,7 @@ pub struct Metin {
     pub temalar: [&'static str; 3],
     pub dil: &'static str,
     pub oto: &'static str,
+    pub titresim: &'static str,
     pub resim_yok: &'static str,
 }
 
@@ -42,7 +43,7 @@ pub const METIN: [Metin; 2] = [
         izin: "Telefonun, oyun yükleyebilmesi için launcher’a izin vermeni istiyor. Açılan ekranda izni aç ve geri dön; yükleme kendiliğinden başlar.",
         izin_ver: "İzin ver", kendi: "Launcher güncellemesi hazır",
         kendi_not: "Kurulunca uygulama kapanır, yeniden aç.", guncel: "Her şey güncel.", hazir: "hazır.",
-        ayarlar: "Ayarlar", tema: "Tema", temalar: ["Otomatik", "Açık", "Koyu"], dil: "Dil", oto: "Otomatik",
+        ayarlar: "Ayarlar", tema: "Tema", temalar: ["Otomatik", "Açık", "Koyu"], dil: "Dil", oto: "Otomatik", titresim: "Titreşim",
         resim_yok: "Görsel açılamadı",
     },
     Metin {
@@ -53,7 +54,7 @@ pub const METIN: [Metin; 2] = [
         izin: "Your phone needs you to allow this launcher to install games. Turn it on in the next screen and come back; the install starts by itself.",
         izin_ver: "Allow", kendi: "Launcher update available",
         kendi_not: "The app closes when it’s installed. Open it again.", guncel: "Everything is up to date.", hazir: "is ready.",
-        ayarlar: "Settings", tema: "Theme", temalar: ["Automatic", "Light", "Dark"], dil: "Language", oto: "Automatic",
+        ayarlar: "Settings", tema: "Theme", temalar: ["Automatic", "Light", "Dark"], dil: "Language", oto: "Automatic", titresim: "Vibration",
         resim_yok: "Couldn’t load image",
     },
 ];
@@ -170,7 +171,7 @@ mod tests {
             l.extend([
                 m.oyunlar, m.yukle, m.guncelle, m.oyna, m.kaldir, m.vazgec, m.iniyor, m.kuruluyor, m.tekrar,
                 m.soruluyor, m.yakinda, m.yeni, m.surum, m.yabanci, m.izin, m.izin_ver, m.kendi, m.kendi_not,
-                m.guncel, m.hazir, m.ayarlar, m.tema, m.dil, m.oto,
+                m.guncel, m.hazir, m.ayarlar, m.tema, m.dil, m.oto, m.titresim,
             ].map(String::from));
             l.extend(m.temalar.map(String::from));
             l.extend(["baglanti", "yok", "guvenlik", "uyumsuz", "yer", "cakisma", "kurulum"].map(|k| hata(i, k).into()));

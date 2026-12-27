@@ -2,7 +2,7 @@
 members = ["tools/apk"]
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 
 [package]
@@ -17,7 +17,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 # Oyunlarla ortak çizim, yazı ve kayıt
-cekirdek = { git = "https://github.com/tunagirit/renstek-sudoku", rev = "cc435bd75bd63af2b5114d0fbdbd64e0497c113a" }
+cekirdek = { git = "https://github.com/tunagirit/renstek-sudoku", rev = "7111a807a587ebf38b0894397e01e148ab86836a" }
 serde_json = "1"
 
 # Yalnızca bilgisayarda deneme; Android resmi kendisi açar

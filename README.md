@@ -45,7 +45,7 @@
 | 🙅 **No ads, no account** | Nothing to sign up for, and no tracking. |
 | 🔄 **Updates itself** | The launcher keeps itself up to date too. |
 | 🔓 **Games stay independent** | They also open without the launcher. |
-| 🌗 **Your way** | English and Turkish, light and dark. Both follow your phone at first. |
+| 🌗 **Your way** | English and Turkish, light and dark. Both follow your phone at first. Vibration can be turned off. |
 
 ### 📲 Install
 Requires Android 5.0 or later. There is no iOS version yet.
@@ -71,7 +71,7 @@ Requires Android 5.0 or later. There is no iOS version yet.
 | 🙅 **Reklam ve hesap yok** | Üye olmak gerekmez, izleme yapılmaz. |
 | 🔄 **Kendini günceller** | Launcher kendi yeni sürümünü de kurar. |
 | 🔓 **Oyunlar bağımsız** | Launcher olmadan da açılırlar. |
-| 🌗 **Sana göre** | Türkçe ve İngilizce, açık ve koyu tema; ikisi de baştan telefona uyar. |
+| 🌗 **Sana göre** | Türkçe ve İngilizce, açık ve koyu tema; ikisi de baştan telefona uyar. Titreşim kapatılabilir. |
 
 ### 📲 Kurulum
 Android 5.0 ve üstü gerekir. iOS sürümü henüz yok.

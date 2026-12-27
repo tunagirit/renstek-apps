@@ -5,7 +5,7 @@ use crate::metin::{hata, Dizgi, Metin, DIL_ADI, METIN};
 use crate::sistem::{self, Olay};
 use cekirdek::gfx::{rgb, Color, Gfx, Rect};
 use cekirdek::miniquad::{window, EventHandler, KeyCode, KeyMods, MouseButton, TextureId, TouchPhase};
-use cekirdek::platform;
+use cekirdek::platform::{self, Haptic};
 use cekirdek::store::Store;
 use cekirdek::text::Texts;
 use std::collections::{HashMap, HashSet};
@@ -127,6 +127,10 @@ pub struct App {
     theme: usize,
     dil_secimi: Option<usize>,
     dil: usize,
+    /// Titreşim baştan açıktır, ayarlardan kapatılır
+    titresim: bool,
+    /// Kare bitince titreşecek
+    titre: bool,
     dark: bool,
     active: bool,
     // dokunma
@@ -165,10 +169,11 @@ impl App {
         let g = Gfx::new(Texts::load(include_bytes!("../assets/yazi.bin")));
         let dizgi = Dizgi::new(&g.texts);
         let store = Store::open("launcher");
-        let (mut theme, mut dil_secimi) = (0, None);
+        let (mut theme, mut dil_secimi, mut titresim) = (0, None, true);
         for l in store.read("ayarlar.txt").unwrap_or_default().lines() {
             match l.split_once('=') {
                 Some(("tema", v)) => theme = v.parse().ok().filter(|&t| t < 3).unwrap_or(0),
+                Some(("titresim", v)) => titresim = v != "0",
                 Some(("dil", "tr")) => dil_secimi = Some(0),
                 Some(("dil", "en")) => dil_secimi = Some(1),
                 _ => {}
@@ -188,7 +193,7 @@ impl App {
             g, dizgi, store, screen: Screen::Home, oyunlar, kurulu: HashMap::new(),
             surum_biliniyor: !son.is_empty(), son, bekleyen: HashSet::new(), denetleniyor: false,
             elle: false, ulasilan: 0, denendi: None, kurulum: None, izin_isteyen: None, mesaj: None,
-            theme, dil_secimi, dil: 1, dark: false, active: true, mouse: (0.0, 0.0), down: None,
+            theme, dil_secimi, dil: 1, titresim, titre: false, dark: false, active: true, mouse: (0.0, 0.0), down: None,
             dragging: false, tap: None, parmak: 0, durduran: false, yatay: false,
             dikey: Kaydirma::default(), yan: Kaydirma::default(), ana_konum: 0.0, serit: None, serit_konum: 0.0, sayfa_eni: 0.0,
             ilk_sayfa: 0, baslangic: Instant::now(), onceki_kare: 0.0, basildi: 0.0,
@@ -225,7 +230,7 @@ impl App {
 
     fn save_settings(&mut self) {
         let dil = self.dil_secimi.map_or("auto", |d| ["tr", "en"][d]);
-        self.store.write("ayarlar.txt", &format!("tema={}\ndil={dil}\n", self.theme));
+        self.store.write("ayarlar.txt", &format!("tema={}\ndil={dil}\ntitresim={}\n", self.theme, self.titresim as u8));
         self.refresh_system();
     }
 
@@ -498,6 +503,7 @@ impl App {
         let hit = self.tap.is_some_and(|p| r.has(p));
         if hit {
             self.tap = None;
+            self.titre = true;
         }
         hit
     }
@@ -908,7 +914,8 @@ impl App {
         }
     }
 
-    fn settings(&mut self, a: Rect, u: f32) -> f32 {
+    /// `alt`: ekranın içerik için alt sınırı
+    fn settings(&mut self, a: Rect, alt: f32, u: f32) -> f32 {
         let (p, m) = (self.p(), self.m());
         let mut y = self.header(a, m.ayarlar, u) + 12.0 * u;
         if self.screen != Screen::Settings {
@@ -936,17 +943,37 @@ impl App {
         y += 80.0 * u;
         self.label(m.dil, a.x + 4.0 * u, y + 10.0 * u, 0.0, 15.0 * u, a.w, p.soft);
         y += 28.0 * u;
-        let r = Rect::new(a.x, y, a.w, 56.0 * u);
+        // Yatayda dil ile titreşim yan yana durur
+        let wide = self.g.w > self.g.h * 1.1;
+        let w = if wide { (a.w - 12.0 * u) / 2.0 } else { a.w };
+        let r = Rect::new(a.x, y, w, 56.0 * u);
         self.g.rect(r, 14.0 * u, if self.pressed(r) { p.press } else { p.card });
         let cy = r.center().1;
-        self.label(DIL_ADI[self.dil], r.x + 18.0 * u, cy, 0.0, 17.0 * u, a.w * 0.55, p.ink);
+        self.label(DIL_ADI[self.dil], r.x + 18.0 * u, cy, 0.0, 17.0 * u, w * 0.5, p.ink);
         if self.dil_secimi.is_none() {
-            self.label(m.oto, r.x + r.w - 18.0 * u, cy, 1.0, 14.0 * u, a.w * 0.35, p.soft);
+            self.label(m.oto, r.x + r.w - 18.0 * u, cy, 1.0, 14.0 * u, w * 0.35, p.soft);
         }
         if self.hit(r) {
             self.git(Screen::Languages);
         }
-        y + r.h
+        let r = if wide { Rect::new(a.x + a.w - w, y, w, r.h) } else { Rect::new(a.x, y + 68.0 * u, w, r.h) };
+        self.g.rect(r, 14.0 * u, if self.pressed(r) { p.press } else { p.card });
+        let cy = r.center().1;
+        self.label(m.titresim, r.x + 18.0 * u, cy, 0.0, 17.0 * u, r.w - 100.0 * u, p.ink);
+        // Aç-kapa düğmesi (44x26)
+        let (cx, on) = (r.x + r.w - 40.0 * u, self.titresim);
+        self.g.rect(Rect::new(cx - 22.0 * u, cy - 13.0 * u, 44.0 * u, 26.0 * u), 13.0 * u, if on { p.accent } else { p.faint });
+        let x = cx + if on { 9.0 } else { -9.0 } * u;
+        let top = Rect::new(x - 10.0 * u, cy - 10.0 * u, 20.0 * u, 20.0 * u);
+        self.g.rect(top, 10.0 * u, if on { p.on_accent } else { p.card });
+        if self.hit(r) {
+            self.titresim = !on;
+            self.save_settings();
+        }
+        // Marka yazısı altta durur, sığmazsa listenin sonuna iner
+        let foot = (alt - 10.0 * u).max(r.y + r.h + 22.0 * u);
+        self.label("renstek", a.x + a.w / 2.0, foot, 0.5, 15.0 * u, a.w, p.soft);
+        foot + 10.0 * u
     }
 
     fn languages(&mut self, a: Rect, u: f32) -> f32 {
@@ -992,13 +1019,14 @@ impl App {
             let cw = (full.w - 32.0 * u).min(en * u);
             Rect::new(full.x + (full.w - cw) / 2.0, full.y + 12.0 * u - bas, cw, full.h)
         };
-        let (ana, ayar, dil) = (alan(if full.w > full.h * 1.1 { 520.0 } else { 380.0 }), alan(420.0), alan(520.0));
+        let wide = full.w > full.h * 1.1;
+        let (ana, ayar, dil) = (alan(if wide { 520.0 } else { 380.0 }), alan(if wide { 560.0 } else { 420.0 }), alan(520.0));
         // Durum çubuğunun altına kayan düğmelere dokunulmasın
         self.tap = self.tap.filter(|t| t.1 >= it);
         let ekran = self.screen;
         let son = match ekran {
             Screen::Home => self.home(ana, u),
-            Screen::Settings => self.settings(ayar, u),
+            Screen::Settings => self.settings(ayar, full.y + full.h - 12.0 * u - bas, u),
             Screen::Languages => self.languages(dil, u),
             Screen::Detail => self.detail(ana, full, u),
             Screen::Shot => {
@@ -1016,6 +1044,9 @@ impl App {
         self.g.rect(Rect::new(0.0, 0.0, w, it), 0.0, p.bg);
         self.tap = None;
         self.g.end();
+        if std::mem::take(&mut self.titre) && self.titresim {
+            platform::haptic(Haptic::Tap);
+        }
     }
 
     /// O anda parmağın kaydırdığı
