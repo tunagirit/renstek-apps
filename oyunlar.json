@@ -321,6 +321,44 @@
           ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
         ]
       }
+    },
+    {
+      "id": "chess",
+      "paket": "com.renstek.chess",
+      "repo": "tunagirit/renstek-chess",
+      "ad": {
+        "en": "Chess",
+        "tr": "Satranç"
+      },
+      "aciklama": {
+        "en": "Play the computer on four levels, or a friend on the same phone. No ads, works offline.",
+        "tr": "Dört zorlukta bilgisayara karşı ya da aynı telefonda arkadaşınla oyna. Reklamsız, internetsiz oynanır."
+      },
+      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"18.15\" y=\"18.15\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"27.48\" y=\"18.15\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"36.82\" y=\"18.15\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"18.15\" y=\"27.48\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"27.48\" y=\"27.48\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"36.82\" y=\"27.48\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"18.15\" y=\"36.82\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"27.48\" y=\"36.82\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"36.82\" y=\"36.82\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"31.52\" y=\"28.15\" width=\"0.96\" height=\"2.73\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"30.64\" y=\"28.79\" width=\"2.73\" height=\"0.88\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"29.59\" y=\"30.56\" width=\"2.89\" height=\"2.89\" rx=\"1.44\" fill=\"#F26B1F\"/><rect x=\"31.52\" y=\"30.56\" width=\"2.89\" height=\"2.89\" rx=\"1.44\" fill=\"#F26B1F\"/><rect x=\"30.31\" y=\"32\" width=\"3.37\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"29.35\" y=\"34.01\" width=\"5.3\" height=\"1.61\" rx=\"0.56\" fill=\"#F26B1F\"/><rect x=\"20.02\" y=\"19.3\" width=\"1.36\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"21.98\" y=\"19.3\" width=\"1.36\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"23.95\" y=\"19.3\" width=\"1.36\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"20.02\" y=\"20.66\" width=\"5.3\" height=\"1.36\" rx=\"0.32\" fill=\"#F26B1F\"/><rect x=\"20.9\" y=\"21.7\" width=\"3.53\" height=\"3.21\" rx=\"0.16\" fill=\"#F26B1F\"/><rect x=\"19.86\" y=\"24.67\" width=\"5.62\" height=\"1.61\" rx=\"0.56\" fill=\"#F26B1F\"/><rect x=\"30.39\" y=\"19.13\" width=\"3.21\" height=\"3.21\" rx=\"1.61\" fill=\"#fff\"/><rect x=\"30.07\" y=\"21.94\" width=\"3.85\" height=\"0.96\" rx=\"0.48\" fill=\"#fff\"/><rect x=\"31.12\" y=\"22.19\" width=\"1.77\" height=\"2.89\" rx=\"0.24\" fill=\"#fff\"/><rect x=\"29.51\" y=\"24.67\" width=\"4.98\" height=\"1.61\" rx=\"0.56\" fill=\"#fff\"/><rect x=\"39.73\" y=\"37.8\" width=\"3.21\" height=\"3.21\" rx=\"1.61\" fill=\"#F26B1F\"/><rect x=\"39.41\" y=\"40.61\" width=\"3.85\" height=\"0.96\" rx=\"0.48\" fill=\"#F26B1F\"/><rect x=\"40.45\" y=\"40.85\" width=\"1.77\" height=\"2.89\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"38.85\" y=\"43.34\" width=\"4.98\" height=\"1.61\" rx=\"0.56\" fill=\"#F26B1F\"/><rect x=\"21.06\" y=\"28.47\" width=\"3.21\" height=\"3.21\" rx=\"1.61\" fill=\"#fff\"/><rect x=\"20.74\" y=\"31.28\" width=\"3.85\" height=\"0.96\" rx=\"0.48\" fill=\"#fff\"/><rect x=\"21.78\" y=\"31.52\" width=\"1.77\" height=\"2.89\" rx=\"0.24\" fill=\"#fff\"/><rect x=\"20.18\" y=\"34.01\" width=\"4.98\" height=\"1.61\" rx=\"0.56\" fill=\"#fff\"/></svg>",
+      "gorseller": [
+        "docs/oyun.png",
+        "docs/koyu.png",
+        "docs/ana-ekran.png",
+        "docs/tablet.png"
+      ],
+      "ozellikler": {
+        "en": [
+          ["Four levels", "Play the computer on easy, medium, hard or expert, without internet."],
+          ["Two players", "Or play a friend on the same phone."],
+          ["Pick your side", "White, black or random. The board turns to face you."],
+          ["Hint and undo", "Ask for a good move, or take yours back."],
+          ["82 languages", "Opens in your phone's language; change it in the settings."],
+          ["Every screen", "Phone, tablet, foldable and landscape."]
+        ],
+        "tr": [
+          ["Dört zorluk", "Bilgisayara karşı kolay, orta, zor ya da uzman; internet gerekmez."],
+          ["İki kişilik", "Aynı telefonda bir arkadaşınla da oynayabilirsin."],
+          ["Tarafını seç", "Beyaz, siyah ya da rastgele. Tahta sana göre döner."],
+          ["İpucu ve geri al", "İyi bir hamle iste ya da hamleni geri al."],
+          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
+          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
+        ]
+      }
     }
   ]
 }
