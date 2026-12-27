@@ -283,6 +283,44 @@
           ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
         ]
       }
+    },
+    {
+      "id": "2048",
+      "paket": "com.renstek.game2048",
+      "repo": "tunagirit/renstek-2048",
+      "ad": {
+        "en": "2048",
+        "tr": "2048"
+      },
+      "aciklama": {
+        "en": "Swipe, merge equal numbers and reach 2048; three board sizes and undo. No ads, works offline.",
+        "tr": "Kaydır, aynı sayıları birleştir, 2048'e ulaş; üç tablo boyutu ve geri alma. Reklamsız, internetsiz oynanır."
+      },
+      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"18\" y=\"18\" width=\"13.3\" height=\"13.3\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"21.35\" y=\"20.35\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"25.95\" y=\"20.35\" width=\"2\" height=\"5.3\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"21.35\" y=\"23.65\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"21.35\" y=\"23.65\" width=\"2\" height=\"5.3\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"21.35\" y=\"26.95\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"32.7\" y=\"18\" width=\"13.3\" height=\"13.3\" rx=\"2.4\" fill=\"#F79F6D\"/><rect x=\"36.05\" y=\"20.35\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"36.05\" y=\"20.35\" width=\"2\" height=\"8.6\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"40.65\" y=\"20.35\" width=\"2\" height=\"8.6\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"36.05\" y=\"26.95\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"18\" y=\"32.7\" width=\"13.3\" height=\"13.3\" rx=\"2.4\" fill=\"#F79F6D\"/><rect x=\"21.35\" y=\"35.05\" width=\"2\" height=\"5.3\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"21.35\" y=\"38.35\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"25.95\" y=\"35.05\" width=\"2\" height=\"8.6\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"32.7\" y=\"32.7\" width=\"13.3\" height=\"13.3\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"36.05\" y=\"35.05\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"36.05\" y=\"35.05\" width=\"2\" height=\"8.6\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"40.65\" y=\"35.05\" width=\"2\" height=\"8.6\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"36.05\" y=\"38.35\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"36.05\" y=\"41.65\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/></svg>",
+      "gorseller": [
+        "docs/oyun.png",
+        "docs/koyu.png",
+        "docs/ana-ekran.png",
+        "docs/tablet.png"
+      ],
+      "ozellikler": {
+        "en": [
+          ["Swipe and merge", "Tiles move as soon as you swipe, and equal numbers become one."],
+          ["Three boards", "4 × 4, 5 × 5 and 6 × 6, each with its own best score."],
+          ["Keep going", "Reaching 2048 is not the end: go on for 4096, 8192 and more."],
+          ["Undo", "Take back your last moves, even when no moves are left."],
+          ["82 languages", "Opens in your phone's language; change it in the settings."],
+          ["Every screen", "Phone, tablet, foldable and landscape."]
+        ],
+        "tr": [
+          ["Kaydır, birleştir", "Taşlar kaydırdığın anda hareket eder, aynı sayılar tek taş olur."],
+          ["Üç tablo", "4 × 4, 5 × 5 ve 6 × 6; her birinin en iyi puanı ayrıdır."],
+          ["Devam et", "2048'e ulaşınca bitmez: 4096, 8192 ve ötesine devam edebilirsin."],
+          ["Geri al", "Son hamlelerini geri al, hamle kalmadığında bile."],
+          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
+          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
+        ]
+      }
     }
   ]
 }
