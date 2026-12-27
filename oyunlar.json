@@ -359,6 +359,44 @@
           ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
         ]
       }
+    },
+    {
+      "id": "block-fit",
+      "paket": "com.renstek.blockfit",
+      "repo": "tunagirit/renstek-block-fit",
+      "ad": {
+        "en": "Block Fit",
+        "tr": "Bloklar"
+      },
+      "aciklama": {
+        "en": "Place the pieces, fill rows and columns to clear them; three board sizes and undo. No ads, works offline.",
+        "tr": "Parçaları yerleştir, satır ve sütunları doldurup sil; üç tahta boyutu ve geri alma. Reklamsız, internetsiz oynanır."
+      },
+      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"32.4\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"39.6\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"18\" y=\"25.2\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"32.4\" y=\"25.2\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"39.6\" y=\"25.2\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"18\" y=\"32.4\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"25.2\" y=\"32.4\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"32.4\" y=\"32.4\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"39.6\" y=\"32.4\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"25.2\" y=\"39.6\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"18\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/><rect x=\"25.2\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/><rect x=\"25.2\" y=\"25.2\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/><rect x=\"18\" y=\"39.6\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/><rect x=\"32.4\" y=\"39.6\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/><rect x=\"39.6\" y=\"39.6\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/></svg>",
+      "gorseller": [
+        "docs/oyun.png",
+        "docs/koyu.png",
+        "docs/ana-ekran.png",
+        "docs/tablet.png"
+      ],
+      "ozellikler": {
+        "en": [
+          ["Fill and clear", "Drag the pieces onto the board. Full rows and columns disappear."],
+          ["Fair pieces", "There is always a way to place all three pieces you are given."],
+          ["Three boards", "8 × 8, 9 × 9 and 10 × 10, each with its own best score."],
+          ["Undo", "Take back your last moves, even when no moves are left."],
+          ["82 languages", "Opens in your phone's language; change it in the settings."],
+          ["Every screen", "Phone, tablet, foldable and landscape."]
+        ],
+        "tr": [
+          ["Doldur, sil", "Parçaları tahtaya sürükle, dolan satır ve sütunlar silinir."],
+          ["Adil parçalar", "Verilen üç parçanın üçünü de yerleştirmenin her zaman bir yolu vardır."],
+          ["Üç tahta", "8 × 8, 9 × 9 ve 10 × 10; her birinin en iyi puanı ayrıdır."],
+          ["Geri al", "Son hamlelerini geri al, hamle kalmadığında bile."],
+          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
+          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
+        ]
+      }
     }
   ]
 }
