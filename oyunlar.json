@@ -397,6 +397,44 @@
           ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
         ]
       }
+    },
+    {
+      "id": "snake",
+      "paket": "com.renstek.snake",
+      "repo": "tunagirit/renstek-snake",
+      "ad": {
+        "en": "Snake",
+        "tr": "Yılan"
+      },
+      "aciklama": {
+        "en": "The classic snake, now smooth: swipe to turn, eat and grow; four levels. No ads, works offline.",
+        "tr": "Klasik yılan, şimdi akıcı: kaydırarak dön, ye ve uza; dört zorluk. Reklamsız, internetsiz oynanır."
+      },
+      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"18\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"25.2\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"32.4\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"39.6\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"18.8\" y=\"40.4\" width=\"26.4\" height=\"4.8\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"40.4\" y=\"33.2\" width=\"4.8\" height=\"12\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"18.8\" y=\"33.2\" width=\"26.4\" height=\"4.8\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"18.8\" y=\"26\" width=\"4.8\" height=\"12\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"18.8\" y=\"26\" width=\"19.2\" height=\"4.8\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"31\" y=\"24.6\" width=\"8\" height=\"7.6\" rx=\"3.6\" fill=\"#fff\"/><rect x=\"41.8\" y=\"26.4\" width=\"4\" height=\"4\" rx=\"2\" fill=\"#fff\"/><rect x=\"35\" y=\"26.1\" width=\"1.8\" height=\"1.8\" rx=\"0.9\" fill=\"#F26B1F\"/><rect x=\"35\" y=\"28.9\" width=\"1.8\" height=\"1.8\" rx=\"0.9\" fill=\"#F26B1F\"/></svg>",
+      "gorseller": [
+        "docs/oyun.png",
+        "docs/koyu.png",
+        "docs/ana-ekran.png",
+        "docs/tablet.png"
+      ],
+      "ozellikler": {
+        "en": [
+          ["Swipe to turn", "Swipe anywhere on the screen, several turns in one go."],
+          ["Four levels", "From no walls at all to walls inside the board."],
+          ["Growing speed", "The longer the snake, the faster it gets."],
+          ["Bonus", "Every fifth apple brings a golden bonus that fades with time."],
+          ["82 languages", "Opens in your phone's language; change it in the settings."],
+          ["Every screen", "Phone, tablet, foldable and landscape."]
+        ],
+        "tr": [
+          ["Kaydır, dön", "Ekranın herhangi bir yerinde kaydır, tek seferde art arda dön."],
+          ["Dört zorluk", "Duvarsız tahtadan içinde duvarlar olan tahtaya."],
+          ["Artan hız", "Yılan uzadıkça hızlanır."],
+          ["Ödül", "Her beşinci elma, süreyle azalan altın bir ödül getirir."],
+          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
+          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
+        ]
+      }
     }
   ]
 }
