@@ -7,6 +7,8 @@ import android.graphics.Color;
 import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Choreographer;
+import android.view.Display;
 import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -29,7 +31,7 @@ public final class MainActivity extends Activity {
         System.loadLibrary("oyun");
     }
 
-    private boolean resumed;
+    private boolean resumed, animating, posted;
     private Installs installs;
     private int left, top, right, bottom;
 
@@ -55,6 +57,8 @@ public final class MainActivity extends Activity {
                 : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             w.setAttributes(p);
         }
+
+        fastestMode();
 
         installs = new Installs(this);
         GameView view = new GameView();
@@ -137,7 +141,52 @@ public final class MainActivity extends Activity {
 
     /** src/sistem.rs `cagir` */
     public String call(String op, String a, String b) {
+        if ("canli".equals(op)) {
+            final boolean on = !a.isEmpty();
+            runOnUiThread(() -> {
+                animating = on;
+                nextFrame();
+            });
+            return null;
+        }
         return installs.call(op, a, b);
+    }
+
+    /** Ekran yenilendi; `nanos` o an. src/sistem.rs */
+    private static native void frame(long nanos);
+
+    private void nextFrame() {
+        if (!animating || posted) {
+            return;
+        }
+        posted = true;
+        Choreographer.getInstance().postFrameCallback(nanos -> {
+            posted = false;
+            if (animating) {
+                frame(nanos);
+                nextFrame();
+            }
+        });
+    }
+
+    /** Aynı çözünürlükteki en hızlı ekran kipi: 90/120 Hz ekranda kaydırma 60'ta kalmasın. */
+    @SuppressWarnings("deprecation")
+    private void fastestMode() {
+        if (Build.VERSION.SDK_INT < 23) {
+            return;
+        }
+        Display d = getWindowManager().getDefaultDisplay();
+        Display.Mode best = d.getMode();
+        for (Display.Mode m : d.getSupportedModes()) {
+            if (m.getPhysicalWidth() == best.getPhysicalWidth()
+                    && m.getPhysicalHeight() == best.getPhysicalHeight()
+                    && m.getRefreshRate() > best.getRefreshRate()) {
+                best = m;
+            }
+        }
+        WindowManager.LayoutParams p = getWindow().getAttributes();
+        p.preferredDisplayModeId = best.getModeId();
+        getWindow().setAttributes(p);
     }
 
     /** Ekranda değilken pencere açılamaz. */
@@ -264,7 +313,9 @@ public final class MainActivity extends Activity {
             }
             int k = e.findPointerIndex(0);
             if (k >= 0) {
-                QuadNative.surfaceOnTouch(0, phase, e.getX(k), e.getY(k));
+                // Numara yerine basıştan beri geçen süre (ms) gider: tek parmak var, hız ise
+                // olayın işlendiği andan değil gerçek anından ölçülmeli
+                QuadNative.surfaceOnTouch((int) (e.getEventTime() - e.getDownTime()), phase, e.getX(k), e.getY(k));
             }
             return true;
         }

@@ -39,7 +39,7 @@
 ### ✨ Highlights
 | | |
 |---|---|
-| 🎮 **All games in one place** | Install, play and update with one tap. New games show up in the list by themselves. |
+| 🎮 **All games in one place** | Install, play and update with one tap, or update everything at once. New games show up in the list by themselves. |
 | 🖼️ **Look before you install** | Tap a game to see its screenshots and features. |
 | 🛡️ **Safe installs** | Only files signed by Renstek are installed. |
 | 🙅 **No ads, no account** | Nothing to sign up for, and no tracking. |
@@ -65,7 +65,7 @@ Requires Android 5.0 or later. There is no iOS version yet.
 ### ✨ Öne çıkanlar
 | | |
 |---|---|
-| 🎮 **Bütün oyunlar tek yerde** | Tek dokunuşla yükle, oyna, güncelle. Yeni oyunlar listeye kendiliğinden gelir. |
+| 🎮 **Bütün oyunlar tek yerde** | Tek dokunuşla yükle, oyna, güncelle; istersen hepsini birden güncelle. Yeni oyunlar listeye kendiliğinden gelir. |
 | 🖼️ **Yüklemeden önce gör** | Oyuna dokun; ekran görüntülerine ve özelliklerine bak. |
 | 🛡️ **Güvenli kurulum** | Yalnızca Renstek imzası taşıyan dosyalar kurulur. |
 | 🙅 **Reklam ve hesap yok** | Üye olmak gerekmez, izleme yapılmaz. |

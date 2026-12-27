@@ -1,5 +1,10 @@
 # Değişiklik Günlüğü
 
+## [0.4.0] – 2026-12-27
+
+- "Tümünü güncelle": birden çok güncelleme varsa hepsi sırayla kurulur
+- Kaydırma gecikmesi azaltıldı; 90 ve 120 Hz ekranlarda tam hızda kayar
+
 ## [0.3.0] – 2026-12-27
 
 - Dokunma titreşimi; ayarlardan kapatılabilir

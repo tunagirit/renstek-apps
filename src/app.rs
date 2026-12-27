@@ -65,6 +65,8 @@ enum Icon {
 #[derive(Clone)]
 enum Is {
     Kur(String),
+    /// Güncellemesi olan her şey, sırayla
+    Tumu,
     Ac(String),
     Kaldir(String),
     Vazgec,
@@ -122,6 +124,10 @@ pub struct App {
     denendi: Option<Instant>,
     surum_biliniyor: bool,
     kurulum: Option<Kurulum>,
+    /// "Tümünü güncelle" ile bekleyenler ve baştaki sayıları (0: toplu güncelleme yok)
+    sira: Vec<String>,
+    toplam: usize,
+    toplu_hata: Option<String>,
     izin_isteyen: Option<String>,
     mesaj: Option<(String, bool)>,
     theme: usize,
@@ -138,8 +144,8 @@ pub struct App {
     down: Option<(f32, f32)>,
     dragging: bool,
     tap: Option<(f32, f32)>,
-    /// İzlenen parmak; ötekiler sayılmaz
-    parmak: u64,
+    /// Son dokunma olayının anı; farede yok
+    dokunma: Option<f64>,
     /// Kayan listeyi durduran dokunuş düğmeye basmaz
     durduran: bool,
     yatay: bool,
@@ -153,7 +159,8 @@ pub struct App {
     sayfa_eni: f32,
     ilk_sayfa: usize,
     baslangic: Instant,
-    onceki_kare: f64,
+    onceki_kare: Option<f64>,
+    canli: bool,
     basildi: f64,
     /// Ayrıntısı açık oyunun paketi
     secili: String,
@@ -192,14 +199,15 @@ impl App {
         let mut app = App {
             g, dizgi, store, screen: Screen::Home, oyunlar, kurulu: HashMap::new(),
             surum_biliniyor: !son.is_empty(), son, bekleyen: HashSet::new(), denetleniyor: false,
-            elle: false, ulasilan: 0, denendi: None, kurulum: None, izin_isteyen: None, mesaj: None,
+            elle: false, ulasilan: 0, denendi: None, kurulum: None, sira: vec![], toplam: 0, toplu_hata: None, izin_isteyen: None, mesaj: None,
             theme, dil_secimi, dil: 1, titresim, titre: false, dark: false, active: true, mouse: (0.0, 0.0), down: None,
-            dragging: false, tap: None, parmak: 0, durduran: false, yatay: false,
+            dragging: false, tap: None, dokunma: None, durduran: false, yatay: false,
             dikey: Kaydirma::default(), yan: Kaydirma::default(), ana_konum: 0.0, serit: None, serit_konum: 0.0, sayfa_eni: 0.0,
-            ilk_sayfa: 0, baslangic: Instant::now(), onceki_kare: 0.0, basildi: 0.0,
+            ilk_sayfa: 0, baslangic: Instant::now(), onceki_kare: None, canli: false, basildi: 0.0,
             secili: String::new(), resimler: HashMap::new(),
         };
         sistem::hazir();
+        sistem::bekletme();
         #[cfg(not(target_os = "android"))]
         match std::env::var("LAUNCHER_EKRAN").as_deref() {
             Ok("ayarlar") => app.screen = Screen::Settings,
@@ -283,8 +291,60 @@ impl App {
     }
 
     fn yeni_var(&self) -> bool {
-        kurallar::yeni_var(SURUM, self.son(KENDI.1)) || self.oyunlar.iter()
-            .any(|o| kurallar::durum(self.kurulu.get(&o.paket), self.son(&o.repo)) == Durum::Guncelle)
+        !self.guncellenecek().is_empty()
+    }
+
+    /// Launcher en sonda: kendini güncelleyince kapanır.
+    fn guncellenecek(&self) -> Vec<String> {
+        let kendi = kurallar::yeni_var(SURUM, self.son(KENDI.1)).then(|| KENDI.0.to_string());
+        self.oyunlar.iter()
+            .filter(|o| kurallar::durum(self.kurulu.get(&o.paket), self.son(&o.repo)) == Durum::Guncelle)
+            .map(|o| o.paket.clone()).chain(kendi).collect()
+    }
+
+    fn ad(&self, paket: &str) -> String {
+        self.oyunlar.iter().find(|o| o.paket == paket)
+            .map_or_else(|| "Renstek Game Launcher".into(), |o| o.ad[self.dil].clone())
+    }
+
+    fn toplu(&mut self, paketler: Vec<String>) {
+        self.toplam = paketler.len();
+        self.sira = paketler;
+        self.toplu_hata = None;
+        self.siradaki();
+    }
+
+    fn siradaki(&mut self) {
+        while self.kurulum.is_none() && self.izin_isteyen.is_none() && !self.sira.is_empty() {
+            let p = self.sira.remove(0);
+            self.kur(&p);
+        }
+        if self.kurulum.is_none() && self.izin_isteyen.is_none() {
+            self.toplam = 0;
+        }
+    }
+
+    fn topluyu_birak(&mut self) {
+        self.sira.clear();
+        self.toplam = 0;
+    }
+
+    /// Toplu güncellemede biri bitti; bir oyunun hatası ötekileri durdurmaz.
+    fn toplu_adim(&mut self, paket: &str, son: &str, kod: &str) {
+        if son != "bitti" && kod != "vazgecildi" {
+            let h = format!("{}: {}", self.ad(paket), hata(self.dil, kod));
+            self.toplu_hata.get_or_insert(h);
+            if matches!(kod, "baglanti" | "yer") {
+                self.sira.clear();
+            }
+        }
+        self.siradaki();
+        if self.toplam == 0 {
+            self.mesaj = match self.toplu_hata.take() {
+                Some(h) => Some((h, true)),
+                None => (!self.yeni_var()).then(|| (self.m().guncel.into(), false)),
+            };
+        }
     }
 
     fn kur(&mut self, paket: &str) {
@@ -308,7 +368,7 @@ impl App {
     /// İzin ekranındayken Android launcher'ı kapatabilir; hangi oyunun beklediği bu yüzden saklanır.
     fn izin_bekle(&mut self, paket: Option<String>) {
         match &paket {
-            Some(p) => self.store.write("izin.txt", &format!("{} {p}", simdi())),
+            Some(p) => self.store.write("izin.txt", &format!("{} {p} {}", simdi(), self.sira.join(" "))),
             None => self.store.remove("izin.txt"),
         }
         self.izin_isteyen = paket;
@@ -320,12 +380,18 @@ impl App {
             .filter(|(an, _)| an.parse().is_ok_and(|a: u64| simdi().saturating_sub(a) < YENILEME.as_secs()));
         match bekleyen {
             None => self.izin_bekle(None),
-            Some((_, p)) => {
+            Some((_, l)) => {
+                let mut l = l.split_whitespace().map(String::from);
+                let Some(p) = l.next() else { return self.izin_bekle(None) };
+                self.sira = l.collect();
+                if !self.sira.is_empty() {
+                    self.toplam = self.toplam.max(self.sira.len() + 1);
+                }
                 if sistem::izinli() {
                     self.izin_bekle(None);
-                    self.kur(p);
+                    self.kur(&p);
                 } else {
-                    self.izin_isteyen = Some(p.into());
+                    self.izin_isteyen = Some(p);
                 }
             }
         }
@@ -334,16 +400,21 @@ impl App {
     fn yap(&mut self, is: Is) {
         match is {
             Is::Kur(p) => self.kur(&p),
+            Is::Tumu => self.toplu(self.guncellenecek()),
             Is::Ac(p) => sistem::ac(&p),
             Is::Kaldir(p) => sistem::kaldir(&p),
             Is::Vazgec => {
                 sistem::vazgec();
                 self.kurulum = None;
+                self.topluyu_birak();
                 self.kurulular();
             }
             Is::Denetle => self.denetle(true),
             Is::IzinVer => sistem::izin_iste(),
-            Is::IzinVazgec => self.izin_bekle(None),
+            Is::IzinVazgec => {
+                self.topluyu_birak();
+                self.izin_bekle(None);
+            }
         }
     }
 
@@ -391,6 +462,9 @@ impl App {
                     (son, kod) => {
                         self.kurulum = None;
                         self.kurulular();
+                        if self.toplam > 0 {
+                            return self.toplu_adim(&paket, son, kod);
+                        }
                         let ad = self.oyunlar.iter().find(|o| o.paket == paket).map(|o| &o.ad[self.dil]);
                         self.mesaj = match (son, kod, ad) {
                             ("bitti", _, Some(ad)) => Some((format!("{ad} {}", self.m().hazir), false)),
@@ -593,6 +667,10 @@ impl App {
     }
 
     fn oyun_ikonu(&mut self, l: &[Sekil], r: Rect) {
+        // Ekranda olmayan ikonun yüzlerce parçası her karede yeniden çizilmesin
+        if r.y > self.g.h || r.y + r.h < 0.0 {
+            return;
+        }
         let k = r.w / 64.0;
         for s in l {
             if !s.yazi.is_empty() {
@@ -624,6 +702,8 @@ impl App {
         } else if self.izin_isteyen.as_deref() == Some(paket) {
             k.not = m.izin;
             k.dugmeler = vec![self.dugme(m.vazgec, false, Is::IzinVazgec), self.dugme(m.izin_ver, true, Is::IzinVer)];
+        } else if self.sira.iter().any(|s| s == paket) {
+            k.dugmeler = vec![Dugme { yazi: m.sirada, ana: false, is: None }];
         } else {
             return false;
         }
@@ -650,21 +730,47 @@ impl App {
             return k;
         }
         let kapali = |yazi| Dugme { yazi, ana: false, is: None };
+        // Başka bir oyun kurulurken de oynanabilir
+        let oyna = |ana| Dugme { yazi: m.oyna, ana, is: Some(Is::Ac(p())) };
         k.dugmeler = match durum {
-            Durum::Ac => vec![self.dugme(m.oyna, true, Is::Ac(p()))],
+            Durum::Ac => vec![oyna(true)],
             Durum::Guncelle => vec![
-                self.dugme(m.oyna, false, Is::Ac(p())), self.dugme(m.guncelle, true, Is::Kur(p())),
+                oyna(false), self.dugme(m.guncelle, true, Is::Kur(p())),
             ],
             Durum::Yukle => vec![self.dugme(m.yukle, true, Is::Kur(p()))],
             Durum::Yabanci => {
                 k.not = m.yabanci;
-                vec![self.dugme(m.oyna, false, Is::Ac(p())), self.dugme(m.kaldir, true, Is::Kaldir(p()))]
+                vec![oyna(false), self.dugme(m.kaldir, true, Is::Kaldir(p()))]
             }
             Durum::Baglanti => vec![self.dugme(m.tekrar, false, Is::Denetle)],
             Durum::Soruluyor => vec![kapali(m.soruluyor)],
             Durum::Yakinda => vec![kapali(m.yakinda)],
         };
         k
+    }
+
+    /// Birden çok güncelleme varsa ya da toplu güncelleme sürüyorsa
+    fn toplu_kutu(&self) -> Option<Kutu> {
+        let m = self.m();
+        let mut k = Kutu {
+            ikon: vec![], baslik: String::new(), aciklama: String::new(), surum: String::new(),
+            not: "", ilerleme: None, dugmeler: vec![], ayrinti: None,
+        };
+        let suren = self.kurulum.as_ref().map(|x| &x.paket).or(self.izin_isteyen.as_ref());
+        if let (Some(p), true) = (suren, self.toplam > 0) {
+            k.baslik = format!("{} {}/{}", m.guncelleniyor, self.toplam - self.sira.len(), self.toplam);
+            k.aciklama = self.ad(p);
+            self.surec(&mut k, p);
+            return Some(k);
+        }
+        let l = self.guncellenecek();
+        if l.len() < 2 || suren.is_some() {
+            return None;
+        }
+        k.baslik = format!("{} {}", l.len(), m.guncelleme_var);
+        k.aciklama = l.iter().map(|p| self.ad(p)).collect::<Vec<_>>().join(", ");
+        k.dugmeler = vec![self.dugme(m.tumunu, true, Is::Tumu)];
+        Some(k)
     }
 
     fn kendi_kutusu(&self) -> Option<Kutu> {
@@ -778,7 +884,7 @@ impl App {
         y += self.mesaj_kutusu(a, y, u);
         // Kutular çizimden önce hazırlanır: basılan düğme durumu değiştirebilir
         let oyunlar: Vec<Kutu> = self.oyunlar.iter().map(|o| self.oyun_kutusu(o)).collect();
-        for k in self.kendi_kutusu().into_iter().chain(oyunlar) {
+        for k in self.toplu_kutu().into_iter().chain(self.kendi_kutusu()).chain(oyunlar) {
             y += self.kutu(a.x, y, a.w, &k, u) + 12.0 * u;
         }
         self.label(&format!("Renstek Game Launcher {SURUM}"), a.x + a.w / 2.0, y + 18.0 * u, 0.5, 13.0 * u, a.w, p.soft);
@@ -1061,8 +1167,12 @@ impl App {
         self.touched();
     }
 
+    fn an(&self) -> f64 {
+        self.dokunma.unwrap_or_else(|| self.saat())
+    }
+
     fn birak(&mut self) {
-        let (t, w, ilk) = (self.saat(), self.g.w, self.ilk_sayfa);
+        let (t, w, ilk) = (self.an(), self.g.w, self.ilk_sayfa);
         if self.screen == Screen::Shot {
             self.yan.sayfaya_birak(t, w, ilk);
         } else {
@@ -1096,15 +1206,21 @@ impl EventHandler for App {
             // miniquad yüzey yokken boşuna dönebiliyor; arka planda pil harcatma
             std::thread::sleep(Duration::from_millis(50));
         }
-        let t = self.saat();
-        let dt = (t - self.onceki_kare).min(0.05) as f32;
+        let t = sistem::kare_ani();
+        // Kayma yeni başladıysa ölçülecek önceki kare yoktur
+        let dt = t.zip(self.onceki_kare).map_or(0.008, |(t, o)| (t - o).clamp(0.0, 0.05) as f32);
         self.onceki_kare = t;
         for k in [&mut self.dikey, &mut self.yan] {
             if k.kayiyor() {
                 k.ilerle(dt);
-                window::schedule_update();
             }
         }
+        // Çizimi ekranın kendi ritmi ister; art arda istenirse kareler birikip gecikir
+        let kayiyor = self.dikey.kayiyor() || self.yan.kayiyor();
+        if kayiyor || self.canli {
+            sistem::canlandir(kayiyor);
+        }
+        self.canli = kayiyor;
     }
 
     fn draw(&mut self) {
@@ -1117,6 +1233,8 @@ impl EventHandler for App {
     }
 
     fn resize_event(&mut self, _: f32, _: f32) {
+        // Yüzey yenilenince ayar sıfırlanır
+        sistem::bekletme();
         window::schedule_update();
     }
 
@@ -1126,7 +1244,7 @@ impl EventHandler for App {
             self.dragging = false;
             self.durduran = self.dikey.kayiyor() || self.yan.kayiyor();
             self.down = Some((x, y));
-            self.basildi = self.saat();
+            self.basildi = self.an();
             self.dikey.dur();
             self.yan.dur();
             self.ilk_sayfa = (self.yan.konum / self.g.w).round() as usize;
@@ -1143,7 +1261,7 @@ impl EventHandler for App {
             if self.dragging {
                 // Son hareketler yalnızca kalkış yeriyle bildirilmiş olabilir
                 if (x - once.0).abs().max((y - once.1).abs()) > 1.0 {
-                    let (t, p) = (self.saat(), if self.yatay { x } else { y });
+                    let (t, p) = (self.an(), if self.yatay { x } else { y });
                     self.kayan().oynat(t, p);
                 }
                 self.birak();
@@ -1159,7 +1277,7 @@ impl EventHandler for App {
     fn mouse_motion_event(&mut self, x: f32, y: f32) {
         self.mouse = (x, y);
         let Some(d) = self.down else { return };
-        let (t, limit) = (self.saat(), 8.0 * platform::scale());
+        let (t, limit) = (self.an(), 8.0 * platform::scale());
         let (dx, dy) = ((x - d.0).abs(), (y - d.1).abs());
         if !self.dragging && dx.max(dy) > limit {
             self.dragging = true;
@@ -1179,13 +1297,9 @@ impl EventHandler for App {
         }
         self.touched();
     }
-    fn touch_event(&mut self, phase: TouchPhase, id: u64, x: f32, y: f32) {
-        if phase == TouchPhase::Started && self.down.is_none() {
-            self.parmak = id;
-        }
-        if id != self.parmak {
-            return;
-        }
+    /// `ms`: basıştan beri geçen süre (MainActivity.java)
+    fn touch_event(&mut self, phase: TouchPhase, ms: u64, x: f32, y: f32) {
+        self.dokunma = Some(ms as f64 / 1000.0);
         match phase {
             TouchPhase::Started => self.mouse_button_down_event(MouseButton::Left, x, y),
             TouchPhase::Moved => self.mouse_motion_event(x, y),

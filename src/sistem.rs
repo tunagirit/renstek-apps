@@ -76,9 +76,24 @@ pub fn kaldir(paket: &str) {
     imp::cagir("kaldir", paket, "");
 }
 
+/// Açıkken her ekran yenilenişinde bir kare çizilir.
+pub fn canlandir(acik: bool) {
+    imp::canlandir(acik);
+}
+/// Ekranın son yenilendiği an (saniye); `canlandir` açılıp ilk kare gelene dek None
+pub fn kare_ani() -> Option<f64> {
+    imp::kare_ani()
+}
+/// Kareler sırada beklemesin, ekrana hep en yenisi çıksın. Çizim iş parçacığında çağrılır.
+pub fn bekletme() {
+    imp::bekletme();
+}
+
 #[cfg(target_os = "android")]
 mod imp {
     use super::*;
+    use std::ffi::c_void;
+    use std::sync::atomic::{AtomicBool, AtomicI64, Ordering::Relaxed};
     use cekirdek::miniquad::native::android::{attach_jni_env, ndk_sys, ACTIVITY};
     use cekirdek::miniquad::call_object_method;
     use std::ffi::{CStr, CString};
@@ -110,6 +125,39 @@ mod imp {
             (**env).GetJavaVM.unwrap()(env, &mut vm);
             (**vm).DetachCurrentThread.unwrap()(vm);
             out
+        }
+    }
+
+    static KARE: AtomicI64 = AtomicI64::new(0);
+    static CANLI: AtomicBool = AtomicBool::new(false);
+
+    #[link(name = "EGL")]
+    extern "C" {
+        fn eglGetCurrentDisplay() -> *mut c_void;
+        fn eglSwapInterval(d: *mut c_void, n: i32) -> u32;
+    }
+
+    pub fn bekletme() {
+        unsafe { eglSwapInterval(eglGetCurrentDisplay(), 0) };
+    }
+    pub fn canlandir(acik: bool) {
+        if CANLI.swap(acik, Relaxed) != acik {
+            KARE.store(0, Relaxed);
+            cagir("canli", if acik { "1" } else { "" }, "");
+        }
+    }
+    pub fn kare_ani() -> Option<f64> {
+        Some(KARE.load(Relaxed)).filter(|&n| n > 0 && CANLI.load(Relaxed)).map(|n| n as f64 / 1e9)
+    }
+
+    /// MainActivity.java `frame`
+    #[no_mangle]
+    unsafe extern "C" fn Java_com_renstek_gamelauncher_MainActivity_frame(
+        _: *mut ndk_sys::JNIEnv, _: ndk_sys::jobject, nanos: i64,
+    ) {
+        KARE.store(nanos, Relaxed);
+        if let Some(w) = PENCERE.get() {
+            w.wake();
         }
     }
 
@@ -152,7 +200,21 @@ mod imp {
     use super::*;
     use std::{thread, time::Duration};
 
-    static KURULU: Mutex<Option<String>> = Mutex::new(None);
+    static CANLI: Mutex<Option<std::time::Instant>> = Mutex::new(None);
+    static KURULU: Mutex<Vec<String>> = Mutex::new(vec![]);
+
+    pub fn canlandir(acik: bool) {
+        let mut c = CANLI.lock().unwrap();
+        *c = acik.then(|| c.unwrap_or_else(std::time::Instant::now));
+        if acik {
+            cekirdek::miniquad::window::schedule_update();
+        }
+    }
+    pub fn kare_ani() -> Option<f64> {
+        CANLI.lock().unwrap().map(|c| c.elapsed().as_secs_f64())
+    }
+    pub fn bekletme() {}
+
     static IS: Mutex<u32> = Mutex::new(0);
 
     fn resim(adres: &str) -> Option<Resim> {
@@ -182,7 +244,7 @@ mod imp {
                     "yabanci" => Some("0.1.0 0".to_string()),
                     _ => None,
                 };
-                return KURULU.lock().unwrap().clone().or(ilk);
+                return if KURULU.lock().unwrap().iter().any(|p| p == a) { Some("0.1.1 1".into()) } else { ilk };
             }
             "liste" => sonra(100, Olay::Liste(None)),
             "son" => {
@@ -201,13 +263,13 @@ mod imp {
                 let a = a.to_string();
                 thread::spawn(move || {
                     for i in 0..=100 {
-                        thread::sleep(Duration::from_millis(40));
+                        thread::sleep(Duration::from_millis(15));
                         if *IS.lock().unwrap() != no {
                             return;
                         }
                         ekle(Olay::Kurulum(a.clone(), format!("iniyor {i}")));
                     }
-                    *KURULU.lock().unwrap() = Some("0.1.1 1".into());
+                    KURULU.lock().unwrap().push(a.clone());
                     ekle(Olay::Kurulum(a, "bitti".into()));
                 });
             }

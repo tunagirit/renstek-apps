@@ -30,6 +30,11 @@ pub struct Metin {
     pub oto: &'static str,
     pub titresim: &'static str,
     pub resim_yok: &'static str,
+    pub tumunu: &'static str,
+    /// Önüne sayı gelir
+    pub guncelleme_var: &'static str,
+    pub guncelleniyor: &'static str,
+    pub sirada: &'static str,
 }
 
 pub const DIL_ADI: [&str; 2] = ["Türkçe", "English"];
@@ -44,7 +49,8 @@ pub const METIN: [Metin; 2] = [
         izin_ver: "İzin ver", kendi: "Launcher güncellemesi hazır",
         kendi_not: "Kurulunca uygulama kapanır, yeniden aç.", guncel: "Her şey güncel.", hazir: "hazır.",
         ayarlar: "Ayarlar", tema: "Tema", temalar: ["Otomatik", "Açık", "Koyu"], dil: "Dil", oto: "Otomatik", titresim: "Titreşim",
-        resim_yok: "Görsel açılamadı",
+        resim_yok: "Görsel açılamadı", tumunu: "Tümünü güncelle", guncelleme_var: "güncelleme var",
+        guncelleniyor: "Güncelleniyor", sirada: "Sırada",
     },
     Metin {
         oyunlar: "games", yukle: "Install", guncelle: "Update", oyna: "Play", kaldir: "Uninstall",
@@ -55,7 +61,8 @@ pub const METIN: [Metin; 2] = [
         izin_ver: "Allow", kendi: "Launcher update available",
         kendi_not: "The app closes when it’s installed. Open it again.", guncel: "Everything is up to date.", hazir: "is ready.",
         ayarlar: "Settings", tema: "Theme", temalar: ["Automatic", "Light", "Dark"], dil: "Language", oto: "Automatic", titresim: "Vibration",
-        resim_yok: "Couldn’t load image",
+        resim_yok: "Couldn’t load image", tumunu: "Update all", guncelleme_var: "updates available",
+        guncelleniyor: "Updating", sirada: "Waiting",
     },
 ];
 
