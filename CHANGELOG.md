@@ -1,5 +1,9 @@
 # Değişiklik Günlüğü
 
+## [0.1.3] – 2027-01-01
+
+- Telefon bütün uygulamaları zorla karartırken "Açık" tema artık siyah açılmaz
+
 ## [0.1.2] – 2027-01-01
 
 - Açılışta donmaya yol açabilecek işler kaldırıldı
