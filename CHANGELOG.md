@@ -1,5 +1,10 @@
 # Değişiklik Günlüğü
 
+## [0.1.2] – 2027-01-01
+
+- Açılışta donmaya yol açabilecek işler kaldırıldı
+- Android 8 öncesinde düğme titreşimi artık hissedilir
+
 ## [0.1.1] – 2027-01-01
 
 - Sudoku ile aynı yeni sesler: düğme, kurulum bitti ve kurulum hatası için ayrı, yumuşak ahşap vuruşlar
