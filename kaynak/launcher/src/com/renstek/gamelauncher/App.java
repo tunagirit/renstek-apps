@@ -23,7 +23,7 @@ import renstek.core.Ui;
 
 /** Bütün ekranlar. Görünüm renstek-sudoku App.java ile aynıdır; birinde değişen ötekinde de değişir. */
 final class App extends Ui implements Installs.Listener {
-    static final String VERSION = "0.1.0";
+    static final String VERSION = "0.1.1";
     private static final String SELF = "com.renstek.gamelauncher", SELF_REPO = "tunagirit/renstek-apps";
     /** Bu süreden eski sürüm bilgisi ekrana dönünce yenilenir; izin ekranından dönüş de bu süre beklenir (ms). */
     private static final long FRESH = 10 * 60 * 1000;
@@ -106,7 +106,7 @@ final class App extends Ui implements Installs.Listener {
         this.installs = installs;
         store = a.getSharedPreferences("launcher", Context.MODE_PRIVATE);
         speak();
-        feel = new Feel(a, R.raw.tok);
+        feel = new Feel(a, new int[] {R.raw.dugme, R.raw.dugme, R.raw.dugme, R.raw.hata, R.raw.tamam, R.raw.tamam});
         for (int i = 0; i < set.length; i++) set[i] = store.getInt(SETTING[i], SETTING_DEFAULT[i]);
         style();
         again.addArc(new RectF(4, 4, 20, 20), 0, 328);
@@ -381,7 +381,10 @@ final class App extends Ui implements Installs.Listener {
             if (total > 0) return;
             if (failed == null && old().isEmpty()) say(t("current"));
         }
-        if (failed != null && busy == null) open(ERROR);
+        if (failed != null && busy == null) {
+            feel.play(Feel.ERROR);
+            open(ERROR);
+        }
         else if (error == null) feel.play(Feel.DONE);
     }
 

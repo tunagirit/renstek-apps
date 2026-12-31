@@ -4,7 +4,6 @@
 |---|---|---|---|
 | Manrope | `kaynak/cekirdek/assets/yazi.ttf`, `yazi-kalin.ttf` | Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope) | SIL OFL 1.1 |
 | Space Grotesk | `kaynak/cekirdek/assets/ad.ttf` | Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk) | SIL OFL 1.1 |
-| [Kenney](https://kenney.nl) Impact Sounds | `kaynak/launcher/res/raw/tok.wav` | Kenney | CC0 1.0 |
 
 ## SIL Open Font License 1.1
 

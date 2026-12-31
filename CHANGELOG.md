@@ -1,5 +1,9 @@
 # Değişiklik Günlüğü
 
+## [0.1.1] – 2027-01-01
+
+- Sudoku ile aynı yeni sesler: düğme, kurulum bitti ve kurulum hatası için ayrı, yumuşak ahşap vuruşlar
+
 ## [0.1.0] – 2026-12-31
 
 **Renstek Apps**'in ilk sürümü. Renstek Game Launcher ve Renstek App Launcher'ın yerini alır; baştan yazıldı.
