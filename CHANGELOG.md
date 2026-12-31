@@ -1,5 +1,19 @@
 # Değişiklik Günlüğü
 
+## [0.5.0] – 2026-12-31
+
+Baştan yazıldı; adı artık **Renstek Apps**. Renstek App Launcher bununla birleşti.
+
+- Üstte iki sekme: Oyunlar ve Uygulamalar
+- Yeni Sudoku ile aynı tasarım: karolar, simgeler, yazı tipi, ayarlar
+- Kaydırma artık Android'in kendi kaydırma hareketini kullanır
+- 82 dil, sağdan sola dillerde ters düzen; AMOLED siyah tema
+- Ses ve titreşim, ayrı ayrı kapatılabilir
+- Tablet ve yatay ekranda iki sütun
+- Baştan yazılan oyunlar, sürüm numarası küçülse de güncelleme olarak görünür
+- Uygulama küçüldü
+- Repo adı değiştiği için 0.4.1 ve öncesi bu sürümü kendiliğinden göremez; bir kez elle kurulur
+
 ## [0.4.1] – 2026-12-27
 
 - Dişli, yenile ve geri simgeleri App Launcher ile aynı

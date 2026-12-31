@@ -1,0 +1,54 @@
+package com.renstek.gamelauncher;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.res.Configuration;
+import android.os.Bundle;
+import android.view.Window;
+
+public class MainActivity extends Activity {
+    private Installs installs;
+    private App app;
+
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
+        installs = new Installs(this);
+        app = new App(this, installs);
+        installs.listener = app;
+        setContentView(app);
+        app.requestFocus();
+        app.start();
+    }
+
+    protected void onResume() {
+        super.onResume();
+        installs.resumed(true);
+    }
+
+    protected void onPause() {
+        super.onPause();
+        installs.resumed(false);
+        app.pause();
+    }
+
+    protected void onDestroy() {
+        installs.close();
+        super.onDestroy();
+    }
+
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        app.configured();
+    }
+
+    /** Ekranda değilken pencere açılamaz. */
+    boolean show(Intent i) {
+        try {
+            startActivity(i);
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+}

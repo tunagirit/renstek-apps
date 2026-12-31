@@ -4,437 +4,48 @@
       "id": "sudoku",
       "paket": "com.renstek.sudoku",
       "repo": "tunagirit/renstek-sudoku",
+      "enAz": 1000000,
       "ad": {
         "en": "Sudoku",
         "tr": "Sudoku"
       },
       "aciklama": {
-        "en": "Four levels, always one solution. No ads, works offline.",
-        "tr": "Dört seviye, hep tek çözüm. Reklamsız, internetsiz oynanır."
+        "en": "Eight kinds of sudoku, up to five levels, hints that explain. No ads, works offline.",
+        "tr": "Sekiz sudoku türü, beşe kadar seviye, nedenini anlatan ipucu. Reklamsız, internetsiz oynanır."
       },
       "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"17\" y=\"17\" width=\"9.2\" height=\"9.2\" rx=\"2\" fill=\"#fff\"/><text x=\"21.6\" y=\"24.6\" font-size=\"8.4\" text-anchor=\"middle\" fill=\"#F26B1F\">5</text><rect x=\"27.4\" y=\"17\" width=\"9.2\" height=\"9.2\" rx=\"2\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"37.8\" y=\"17\" width=\"9.2\" height=\"9.2\" rx=\"2\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"17\" y=\"27.4\" width=\"9.2\" height=\"9.2\" rx=\"2\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"27.4\" y=\"27.4\" width=\"9.2\" height=\"9.2\" rx=\"2\" fill=\"#fff\"/><text x=\"32\" y=\"35\" font-size=\"8.4\" text-anchor=\"middle\" fill=\"#F26B1F\">7</text><rect x=\"37.8\" y=\"27.4\" width=\"9.2\" height=\"9.2\" rx=\"2\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"17\" y=\"37.8\" width=\"9.2\" height=\"9.2\" rx=\"2\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"27.4\" y=\"37.8\" width=\"9.2\" height=\"9.2\" rx=\"2\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"37.8\" y=\"37.8\" width=\"9.2\" height=\"9.2\" rx=\"2\" fill=\"#fff\"/><text x=\"42.4\" y=\"45.4\" font-size=\"8.4\" text-anchor=\"middle\" fill=\"#F26B1F\">2</text></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
+      "gorseller": ["docs/ana-ekran.png", "docs/oyun.png", "docs/ozellik.png", "docs/koyu.png", "docs/tablet.png"],
       "ozellikler": {
         "en": [
-          ["Four levels", "Easy, Medium, Hard and Expert. A new puzzle on every tap, always with exactly one solution."],
+          ["Eight kinds", "Classic, Killer, X, Mini 4x4, Mini 6x6, Big 12x12, Jigsaw and Hyper."],
+          ["Up to five levels", "Easy, Medium, Hard, Expert and Master. Nothing is locked, and every puzzle has exactly one solution."],
+          ["Hints that explain", "A hint shows the next logical step and why it works, not just the number."],
+          ["Notes, undo, redo", "Notes can fill themselves in. Mistakes and clashing numbers are marked."],
+          ["Daily puzzle", "A Classic and a Killer every day, with badges and detailed statistics."],
           ["Picks up where you left off", "Your game waits for you, even after the app is closed."],
-          ["Notes, undo, erase", "Clashing numbers are marked and your best times are kept."],
-          ["Themes", "Light, dark or automatic."],
+          ["RensPoint shop", "Earn points by playing and spend them on 12 colours, 6 board shapes and 12 digit styles. Never sold for money."],
+          ["Themes", "Light, dark, AMOLED black or automatic, plus colour-blind modes."],
+          ["Sound and vibration", "One soft sound and light touches. Turn either off in the settings."],
           ["82 languages", "Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
+          ["Every screen", "Phone, tablet, foldable, split screen and landscape."],
+          ["Tiny", "About 400 KB. The screen is redrawn only when something changes."]
         ],
         "tr": [
-          ["Dört seviye", "Kolay, Orta, Zor, Uzman. Her basışta yeni bir bulmaca, her bulmacanın tek çözümü var."],
+          ["Sekiz tür", "Klasik, Killer, X, Mini 4x4, Mini 6x6, Büyük 12x12, Düzensiz ve Hyper."],
+          ["Beşe kadar seviye", "Kolay, Orta, Zor, Uzman ve Usta. Kilitli bölüm yok, her bulmacanın tek çözümü var."],
+          ["Anlatan ipucu", "İpucu yalnızca sayıyı vermez, sonraki mantıklı adımı ve nedenini gösterir."],
+          ["Notlar, geri al, ileri al", "Notlar istersen kendiliğinden dolar. Hatalar ve çakışan sayılar işaretlenir."],
+          ["Günlük bulmaca", "Her gün bir Klasik, bir Killer; ayrıca rozetler ve ayrıntılı istatistik."],
           ["Kaldığın yerden devam", "Uygulama kapansa da yarım kalan oyun durur."],
-          ["Notlar, geri alma, silme", "Çakışan sayılar işaretlenir, en iyi süren saklanır."],
-          ["Tema", "Açık, koyu ya da otomatik."],
+          ["RensPoint mağazası", "Oynadıkça puan kazan; 12 renk, 6 tahta biçimi ve 12 rakam stiline harca. Parayla satılmaz."],
+          ["Tema", "Açık, koyu, AMOLED siyah ya da otomatik; ayrıca renk körü modları."],
+          ["Ses ve titreşim", "Tek, yumuşak bir ses ve hafif dokunuşlar. İkisi de ayarlardan kapanır."],
           ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
-        ]
-      }
-    },
-    {
-      "id": "solitaire",
-      "paket": "com.renstek.solitaire",
-      "repo": "tunagirit/renstek-solitaire",
-      "ad": {
-        "en": "Solitaire",
-        "tr": "Solitaire"
-      },
-      "aciklama": {
-        "en": "Draw one or three, every deal can be won. No ads, works offline.",
-        "tr": "Tek ya da üç kart, her el kazanılabilir. Reklamsız, internetsiz oynanır."
-      },
-      "ikon": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"27.4\" y=\"19.9\" width=\"9.2\" height=\"3.4\" rx=\"1.4\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"37.8\" y=\"19.9\" width=\"9.2\" height=\"3.4\" rx=\"1.4\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"37.8\" y=\"24.5\" width=\"9.2\" height=\"3.4\" rx=\"1.4\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"17\" y=\"19.9\" width=\"9.2\" height=\"15\" rx=\"2\" fill=\"#fff\"/><circle cx=\"20.15\" cy=\"26.3\" r=\"1.62\" fill=\"#F26B1F\"/><circle cx=\"23.05\" cy=\"26.3\" r=\"1.62\" fill=\"#F26B1F\"/><rect x=\"20.6\" y=\"26\" width=\"2\" height=\"1.6\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"18.85\" y=\"26.95\" width=\"5.51\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"19.13\" y=\"27.25\" width=\"4.94\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"19.42\" y=\"27.55\" width=\"4.37\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"19.7\" y=\"27.85\" width=\"3.8\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"19.99\" y=\"28.15\" width=\"3.23\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"20.27\" y=\"28.45\" width=\"2.66\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"20.55\" y=\"28.75\" width=\"2.09\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"20.84\" y=\"29.05\" width=\"1.52\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"21.13\" y=\"29.35\" width=\"0.95\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"21.41\" y=\"29.65\" width=\"0.38\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"27.4\" y=\"24.5\" width=\"9.2\" height=\"15\" rx=\"2\" fill=\"#fff\"/><rect x=\"29.4\" y=\"31.7\" width=\"5.2\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"29.4\" y=\"31.55\" width=\"5.2\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"29.64\" y=\"31.4\" width=\"4.73\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"29.64\" y=\"31.85\" width=\"4.73\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"29.87\" y=\"31.1\" width=\"4.25\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"29.87\" y=\"32.15\" width=\"4.25\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"30.11\" y=\"30.8\" width=\"3.78\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"30.11\" y=\"32.45\" width=\"3.78\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"30.35\" y=\"30.5\" width=\"3.31\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"30.35\" y=\"32.75\" width=\"3.31\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"30.58\" y=\"30.2\" width=\"2.84\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"30.58\" y=\"33.05\" width=\"2.84\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"30.82\" y=\"29.9\" width=\"2.36\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"30.82\" y=\"33.35\" width=\"2.36\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"31.05\" y=\"29.6\" width=\"1.89\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"31.05\" y=\"33.65\" width=\"1.89\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"31.29\" y=\"29.3\" width=\"1.42\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"31.29\" y=\"33.95\" width=\"1.42\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"31.53\" y=\"29\" width=\"0.95\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"31.53\" y=\"34.25\" width=\"0.95\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"31.76\" y=\"28.7\" width=\"0.47\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"31.76\" y=\"34.55\" width=\"0.47\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"37.8\" y=\"29.1\" width=\"9.2\" height=\"15\" rx=\"2\" fill=\"#fff\"/><circle cx=\"40.95\" cy=\"35.5\" r=\"1.62\" fill=\"#F26B1F\"/><circle cx=\"43.85\" cy=\"35.5\" r=\"1.62\" fill=\"#F26B1F\"/><rect x=\"41.4\" y=\"35.2\" width=\"2\" height=\"1.6\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"39.64\" y=\"36.15\" width=\"5.51\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"39.93\" y=\"36.45\" width=\"4.94\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"40.21\" y=\"36.75\" width=\"4.37\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"40.5\" y=\"37.05\" width=\"3.8\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"40.78\" y=\"37.35\" width=\"3.23\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"41.07\" y=\"37.65\" width=\"2.66\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"41.35\" y=\"37.95\" width=\"2.09\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"41.64\" y=\"38.25\" width=\"1.52\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"41.92\" y=\"38.55\" width=\"0.95\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/><rect x=\"42.21\" y=\"38.85\" width=\"0.38\" height=\"0.75\" rx=\"0\" fill=\"#F26B1F\"/></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
-      "ozellikler": {
-        "en": [
-          ["Draw 1 or draw 3", "A new deal on every tap, always checked to be winnable."],
-          ["Tap or drag", "A tapped card moves to a fitting place, or you can move cards yourself."],
-          ["Picks up where you left off", "Your game waits for you, even after the app is closed."],
-          ["Hints, unlimited undo", "When only sorting is left, the game finishes by itself. Your best times are kept."],
-          ["Themes", "Light, dark or automatic."],
-          ["82 languages", "Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
-        ],
-        "tr": [
-          ["Tek kart ya da üç kart", "Her basışta yeni bir el; her elin kazanılabildiği önceden denenir."],
-          ["Dokun ya da sürükle", "Dokunduğun kart uygun yere gider; istersen kartları kendin taşırsın."],
-          ["Kaldığın yerden devam", "Uygulama kapansa da yarım kalan oyun durur."],
-          ["İpucu, sınırsız geri alma", "Geriye yalnızca dizmek kalınca oyun kendisi bitirir. En iyi süren saklanır."],
-          ["Tema", "Açık, koyu ya da otomatik."],
-          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
-        ]
-      }
-    },
-    {
-      "id": "mahjong",
-      "paket": "com.renstek.mahjong",
-      "repo": "tunagirit/renstek-mahjong",
-      "ad": {
-        "en": "Mahjong",
-        "tr": "Mahjong"
-      },
-      "aciklama": {
-        "en": "Match the tiles; four levels, always solvable. No ads, works offline.",
-        "tr": "Taşları eşleştir; dört seviye, hep çözülebilir. Reklamsız, internetsiz oynanır."
-      },
-      "ikon": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"27.6\" y=\"18.3\" width=\"8.8\" height=\"13.4\" rx=\"2\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"37.2\" y=\"32.3\" width=\"8.8\" height=\"13.4\" rx=\"2\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"18\" y=\"32.3\" width=\"8.8\" height=\"13.4\" rx=\"2\" fill=\"#fff\" opacity=\"0.35\"/><rect x=\"18\" y=\"18.3\" width=\"8.8\" height=\"13.4\" rx=\"2\" fill=\"#fff\"/><rect x=\"27.6\" y=\"32.3\" width=\"8.8\" height=\"13.4\" rx=\"2\" fill=\"#fff\"/><rect x=\"37.2\" y=\"18.3\" width=\"8.8\" height=\"13.4\" rx=\"2\" fill=\"#fff\"/><rect x=\"19.4\" y=\"22.4\" width=\"6\" height=\"4.8\" rx=\"0.5\" fill=\"#F26B1F\"/><rect x=\"20.6\" y=\"23.6\" width=\"3.6\" height=\"2.4\" rx=\"0.1\" fill=\"#fff\"/><rect x=\"21.8\" y=\"20.2\" width=\"1.2\" height=\"9.6\" rx=\"0.5\" fill=\"#F26B1F\"/><rect x=\"29.3\" y=\"36.3\" width=\"5.4\" height=\"5.4\" rx=\"2.7\" fill=\"#F26B1F\"/><rect x=\"31\" y=\"38\" width=\"2\" height=\"2\" rx=\"1\" fill=\"#fff\"/><rect x=\"40.85\" y=\"20.2\" width=\"1.5\" height=\"4.3\" rx=\"0.7\" fill=\"#F26B1F\"/><rect x=\"39.1\" y=\"25.5\" width=\"1.5\" height=\"4.3\" rx=\"0.7\" fill=\"#F26B1F\"/><rect x=\"42.6\" y=\"25.5\" width=\"1.5\" height=\"4.3\" rx=\"0.7\" fill=\"#F26B1F\"/></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
-      "ozellikler": {
-        "en": [
-          ["Four levels", "Easy, Medium, Hard and Expert, with 72 to 144 tiles and eight layouts. A new deal on every tap, always solvable."],
-          ["Easy to read", "Tiles you cannot take yet stay in shade. All flowers match each other, and so do all suns."],
-          ["Picks up where you left off", "Your game waits for you, even after the app is closed."],
-          ["Hint, shuffle, unlimited undo", "When no move is left, shuffle the remaining tiles. Your best times are kept."],
-          ["Themes", "Light, dark or automatic."],
-          ["82 languages", "Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
-        ],
-        "tr": [
-          ["Dört seviye", "Kolay, Orta, Zor, Uzman; 72 ile 144 arası taş, sekiz diziliş. Her basışta yeni bir dağıtım, hep çözülebilir."],
-          ["Kolay okunur", "Henüz alınamayan taşlar gölgede durur. Çiçekler kendi arasında, güneşler kendi arasında eşleşir."],
-          ["Kaldığın yerden devam", "Uygulama kapansa da yarım kalan oyun durur."],
-          ["İpucu, karıştırma, sınırsız geri alma", "Hamle kalmayınca kalan taşları karıştırırsın. En iyi süren saklanır."],
-          ["Tema", "Açık, koyu ya da otomatik."],
-          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
-        ]
-      }
-    },
-    {
-      "id": "gem-match",
-      "paket": "com.renstek.gemmatch",
-      "repo": "tunagirit/renstek-gem-match",
-      "ad": {
-        "en": "Gem Match",
-        "tr": "Taş Eşleştirme"
-      },
-      "aciklama": {
-        "en": "Match three gems; endless levels and a relaxed mode. No ads, works offline.",
-        "tr": "Üç taşı yan yana getir; bitmeyen bölümler ve rahat mod. Reklamsız, internetsiz oynanır."
-      },
-      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"21.97\" y=\"18.44\" width=\"0.87\" height=\"2.5\" fill=\"#F79F6D\"/><rect x=\"21.1\" y=\"18.94\" width=\"2.6\" height=\"2\" fill=\"#F79F6D\"/><rect x=\"20.23\" y=\"19.44\" width=\"4.33\" height=\"1.5\" fill=\"#F79F6D\"/><rect x=\"19.37\" y=\"19.94\" width=\"6.06\" height=\"1\" fill=\"#F79F6D\"/><rect x=\"18.97\" y=\"20.44\" width=\"6.86\" height=\"0.5\" fill=\"#F79F6D\"/><rect x=\"18.97\" y=\"20.44\" width=\"6.86\" height=\"1\" fill=\"#F79F6D\"/><rect x=\"18.97\" y=\"20.44\" width=\"6.86\" height=\"1.5\" fill=\"#F79F6D\"/><rect x=\"18.97\" y=\"20.44\" width=\"6.86\" height=\"2\" fill=\"#F79F6D\"/><rect x=\"18.97\" y=\"20.44\" width=\"6.86\" height=\"2.5\" fill=\"#F79F6D\"/><rect x=\"18.97\" y=\"20.44\" width=\"6.86\" height=\"3\" fill=\"#F79F6D\"/><rect x=\"18.97\" y=\"20.44\" width=\"6.86\" height=\"3.5\" fill=\"#F79F6D\"/><rect x=\"18.97\" y=\"20.44\" width=\"6.86\" height=\"4\" fill=\"#F79F6D\"/><rect x=\"19.5\" y=\"20.44\" width=\"5.8\" height=\"4.5\" fill=\"#F79F6D\"/><rect x=\"20.37\" y=\"20.44\" width=\"4.07\" height=\"5\" fill=\"#F79F6D\"/><rect x=\"21.23\" y=\"20.44\" width=\"2.33\" height=\"5.5\" fill=\"#F79F6D\"/><rect x=\"22.1\" y=\"20.44\" width=\"0.6\" height=\"5.92\" fill=\"#F79F6D\"/><rect x=\"31.85\" y=\"18.41\" width=\"0.3\" height=\"7.19\" fill=\"#F79F6D\"/><rect x=\"31.55\" y=\"18.91\" width=\"0.91\" height=\"6.69\" fill=\"#F79F6D\"/><rect x=\"31.24\" y=\"19.41\" width=\"1.51\" height=\"6.19\" fill=\"#F79F6D\"/><rect x=\"30.94\" y=\"19.91\" width=\"2.12\" height=\"5.69\" fill=\"#F79F6D\"/><rect x=\"30.64\" y=\"20.41\" width=\"2.72\" height=\"5.19\" fill=\"#F79F6D\"/><rect x=\"30.34\" y=\"20.91\" width=\"3.33\" height=\"4.69\" fill=\"#F79F6D\"/><rect x=\"30.03\" y=\"21.41\" width=\"3.93\" height=\"4.19\" fill=\"#F79F6D\"/><rect x=\"29.73\" y=\"21.91\" width=\"4.53\" height=\"3.69\" fill=\"#F79F6D\"/><rect x=\"29.43\" y=\"22.41\" width=\"5.14\" height=\"3.19\" fill=\"#F79F6D\"/><rect x=\"29.13\" y=\"22.91\" width=\"5.74\" height=\"2.69\" fill=\"#F79F6D\"/><rect x=\"28.83\" y=\"23.41\" width=\"6.35\" height=\"2.19\" fill=\"#F79F6D\"/><rect x=\"28.52\" y=\"23.91\" width=\"6.95\" height=\"1.69\" fill=\"#F79F6D\"/><rect x=\"28.22\" y=\"24.41\" width=\"7.56\" height=\"1.19\" fill=\"#F79F6D\"/><rect x=\"27.92\" y=\"24.91\" width=\"8.16\" height=\"0.69\" fill=\"#F79F6D\"/><rect x=\"27.68\" y=\"25.41\" width=\"8.64\" height=\"0.19\" fill=\"#F79F6D\"/><rect x=\"41.35\" y=\"18.33\" width=\"0.5\" height=\"4.5\" fill=\"#F79F6D\"/><rect x=\"40.85\" y=\"18.83\" width=\"1.5\" height=\"4\" fill=\"#F79F6D\"/><rect x=\"40.35\" y=\"19.33\" width=\"2.5\" height=\"3.5\" fill=\"#F79F6D\"/><rect x=\"39.85\" y=\"19.83\" width=\"3.5\" height=\"3\" fill=\"#F79F6D\"/><rect x=\"39.35\" y=\"20.33\" width=\"4.5\" height=\"2.5\" fill=\"#F79F6D\"/><rect x=\"38.85\" y=\"20.83\" width=\"5.5\" height=\"2\" fill=\"#F79F6D\"/><rect x=\"38.35\" y=\"21.33\" width=\"6.5\" height=\"1.5\" fill=\"#F79F6D\"/><rect x=\"37.85\" y=\"21.83\" width=\"7.5\" height=\"1\" fill=\"#F79F6D\"/><rect x=\"37.72\" y=\"22.33\" width=\"7.76\" height=\"0.5\" fill=\"#F79F6D\"/><rect x=\"38.22\" y=\"22.33\" width=\"6.76\" height=\"1\" fill=\"#F79F6D\"/><rect x=\"38.72\" y=\"22.33\" width=\"5.76\" height=\"1.5\" fill=\"#F79F6D\"/><rect x=\"39.22\" y=\"22.33\" width=\"4.76\" height=\"2\" fill=\"#F79F6D\"/><rect x=\"39.72\" y=\"22.33\" width=\"3.76\" height=\"2.5\" fill=\"#F79F6D\"/><rect x=\"40.22\" y=\"22.33\" width=\"2.76\" height=\"3\" fill=\"#F79F6D\"/><rect x=\"40.72\" y=\"22.33\" width=\"1.76\" height=\"3.5\" fill=\"#F79F6D\"/><rect x=\"41.22\" y=\"22.33\" width=\"0.76\" height=\"4\" fill=\"#F79F6D\"/><rect x=\"41.55\" y=\"22.33\" width=\"0.1\" height=\"4.13\" fill=\"#F79F6D\"/><rect x=\"22.15\" y=\"37.53\" width=\"0.5\" height=\"4.5\" fill=\"#F79F6D\"/><rect x=\"21.65\" y=\"38.03\" width=\"1.5\" height=\"4\" fill=\"#F79F6D\"/><rect x=\"21.15\" y=\"38.53\" width=\"2.5\" height=\"3.5\" fill=\"#F79F6D\"/><rect x=\"20.65\" y=\"39.03\" width=\"3.5\" height=\"3\" fill=\"#F79F6D\"/><rect x=\"20.15\" y=\"39.53\" width=\"4.5\" height=\"2.5\" fill=\"#F79F6D\"/><rect x=\"19.65\" y=\"40.03\" width=\"5.5\" height=\"2\" fill=\"#F79F6D\"/><rect x=\"19.15\" y=\"40.53\" width=\"6.5\" height=\"1.5\" fill=\"#F79F6D\"/><rect x=\"18.65\" y=\"41.03\" width=\"7.5\" height=\"1\" fill=\"#F79F6D\"/><rect x=\"18.52\" y=\"41.53\" width=\"7.76\" height=\"0.5\" fill=\"#F79F6D\"/><rect x=\"19.02\" y=\"41.53\" width=\"6.76\" height=\"1\" fill=\"#F79F6D\"/><rect x=\"19.52\" y=\"41.53\" width=\"5.76\" height=\"1.5\" fill=\"#F79F6D\"/><rect x=\"20.02\" y=\"41.53\" width=\"4.76\" height=\"2\" fill=\"#F79F6D\"/><rect x=\"20.52\" y=\"41.53\" width=\"3.76\" height=\"2.5\" fill=\"#F79F6D\"/><rect x=\"21.02\" y=\"41.53\" width=\"2.76\" height=\"3\" fill=\"#F79F6D\"/><rect x=\"21.52\" y=\"41.53\" width=\"1.76\" height=\"3.5\" fill=\"#F79F6D\"/><rect x=\"22.02\" y=\"41.53\" width=\"0.76\" height=\"4\" fill=\"#F79F6D\"/><rect x=\"22.35\" y=\"41.53\" width=\"0.1\" height=\"4.13\" fill=\"#F79F6D\"/><rect x=\"31.57\" y=\"37.64\" width=\"0.87\" height=\"2.5\" fill=\"#F79F6D\"/><rect x=\"30.7\" y=\"38.14\" width=\"2.6\" height=\"2\" fill=\"#F79F6D\"/><rect x=\"29.83\" y=\"38.64\" width=\"4.33\" height=\"1.5\" fill=\"#F79F6D\"/><rect x=\"28.97\" y=\"39.14\" width=\"6.06\" height=\"1\" fill=\"#F79F6D\"/><rect x=\"28.57\" y=\"39.64\" width=\"6.86\" height=\"0.5\" fill=\"#F79F6D\"/><rect x=\"28.57\" y=\"39.64\" width=\"6.86\" height=\"1\" fill=\"#F79F6D\"/><rect x=\"28.57\" y=\"39.64\" width=\"6.86\" height=\"1.5\" fill=\"#F79F6D\"/><rect x=\"28.57\" y=\"39.64\" width=\"6.86\" height=\"2\" fill=\"#F79F6D\"/><rect x=\"28.57\" y=\"39.64\" width=\"6.86\" height=\"2.5\" fill=\"#F79F6D\"/><rect x=\"28.57\" y=\"39.64\" width=\"6.86\" height=\"3\" fill=\"#F79F6D\"/><rect x=\"28.57\" y=\"39.64\" width=\"6.86\" height=\"3.5\" fill=\"#F79F6D\"/><rect x=\"28.57\" y=\"39.64\" width=\"6.86\" height=\"4\" fill=\"#F79F6D\"/><rect x=\"29.1\" y=\"39.64\" width=\"5.8\" height=\"4.5\" fill=\"#F79F6D\"/><rect x=\"29.97\" y=\"39.64\" width=\"4.07\" height=\"5\" fill=\"#F79F6D\"/><rect x=\"30.83\" y=\"39.64\" width=\"2.33\" height=\"5.5\" fill=\"#F79F6D\"/><rect x=\"31.7\" y=\"39.64\" width=\"0.6\" height=\"5.92\" fill=\"#F79F6D\"/><rect x=\"41.45\" y=\"37.61\" width=\"0.3\" height=\"7.19\" fill=\"#F79F6D\"/><rect x=\"41.15\" y=\"38.11\" width=\"0.91\" height=\"6.69\" fill=\"#F79F6D\"/><rect x=\"40.84\" y=\"38.61\" width=\"1.51\" height=\"6.19\" fill=\"#F79F6D\"/><rect x=\"40.54\" y=\"39.11\" width=\"2.12\" height=\"5.69\" fill=\"#F79F6D\"/><rect x=\"40.24\" y=\"39.61\" width=\"2.72\" height=\"5.19\" fill=\"#F79F6D\"/><rect x=\"39.94\" y=\"40.11\" width=\"3.33\" height=\"4.69\" fill=\"#F79F6D\"/><rect x=\"39.63\" y=\"40.61\" width=\"3.93\" height=\"4.19\" fill=\"#F79F6D\"/><rect x=\"39.33\" y=\"41.11\" width=\"4.53\" height=\"3.69\" fill=\"#F79F6D\"/><rect x=\"39.03\" y=\"41.61\" width=\"5.14\" height=\"3.19\" fill=\"#F79F6D\"/><rect x=\"38.73\" y=\"42.11\" width=\"5.74\" height=\"2.69\" fill=\"#F79F6D\"/><rect x=\"38.43\" y=\"42.61\" width=\"6.35\" height=\"2.19\" fill=\"#F79F6D\"/><rect x=\"38.12\" y=\"43.11\" width=\"6.95\" height=\"1.69\" fill=\"#F79F6D\"/><rect x=\"37.82\" y=\"43.61\" width=\"7.56\" height=\"1.19\" fill=\"#F79F6D\"/><rect x=\"37.52\" y=\"44.11\" width=\"8.16\" height=\"0.69\" fill=\"#F79F6D\"/><rect x=\"37.28\" y=\"44.61\" width=\"8.64\" height=\"0.19\" fill=\"#F79F6D\"/><rect x=\"19.77\" y=\"28.4\" width=\"5.26\" height=\"3\" fill=\"#fff\"/><rect x=\"19.38\" y=\"28.9\" width=\"6.05\" height=\"2.5\" fill=\"#fff\"/><rect x=\"18.98\" y=\"29.4\" width=\"6.83\" height=\"2\" fill=\"#fff\"/><rect x=\"18.59\" y=\"29.9\" width=\"7.62\" height=\"1.5\" fill=\"#fff\"/><rect x=\"18.2\" y=\"30.4\" width=\"8.4\" height=\"1\" fill=\"#fff\"/><rect x=\"17.96\" y=\"30.9\" width=\"8.87\" height=\"0.5\" fill=\"#fff\"/><rect x=\"18.4\" y=\"30.9\" width=\"7.99\" height=\"1\" fill=\"#fff\"/><rect x=\"18.84\" y=\"30.9\" width=\"7.12\" height=\"1.5\" fill=\"#fff\"/><rect x=\"19.28\" y=\"30.9\" width=\"6.24\" height=\"2\" fill=\"#fff\"/><rect x=\"19.72\" y=\"30.9\" width=\"5.36\" height=\"2.5\" fill=\"#fff\"/><rect x=\"20.16\" y=\"30.9\" width=\"4.49\" height=\"3\" fill=\"#fff\"/><rect x=\"20.6\" y=\"30.9\" width=\"3.61\" height=\"3.5\" fill=\"#fff\"/><rect x=\"21.03\" y=\"30.9\" width=\"2.73\" height=\"4\" fill=\"#fff\"/><rect x=\"21.47\" y=\"30.9\" width=\"1.85\" height=\"4.5\" fill=\"#fff\"/><rect x=\"21.91\" y=\"30.9\" width=\"0.98\" height=\"5\" fill=\"#fff\"/><rect x=\"22.35\" y=\"30.9\" width=\"0.1\" height=\"5.31\" fill=\"#fff\"/><rect x=\"17.7\" y=\"30.64\" width=\"9.4\" height=\"0.8\" fill=\"#F26B1F\"/><rect x=\"20.54\" y=\"31.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"23.42\" y=\"31.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"20.71\" y=\"31.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"23.25\" y=\"31.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"20.88\" y=\"32.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"23.08\" y=\"32.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"21.04\" y=\"32.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"22.92\" y=\"32.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"21.21\" y=\"33.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"22.75\" y=\"33.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"21.38\" y=\"33.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"22.58\" y=\"33.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"21.54\" y=\"34.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"22.42\" y=\"34.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"21.71\" y=\"34.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"22.25\" y=\"34.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"21.88\" y=\"35.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"22.08\" y=\"35.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"21.98\" y=\"35.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"21.98\" y=\"35.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"29.37\" y=\"28.4\" width=\"5.26\" height=\"3\" fill=\"#fff\"/><rect x=\"28.98\" y=\"28.9\" width=\"6.05\" height=\"2.5\" fill=\"#fff\"/><rect x=\"28.58\" y=\"29.4\" width=\"6.83\" height=\"2\" fill=\"#fff\"/><rect x=\"28.19\" y=\"29.9\" width=\"7.62\" height=\"1.5\" fill=\"#fff\"/><rect x=\"27.8\" y=\"30.4\" width=\"8.4\" height=\"1\" fill=\"#fff\"/><rect x=\"27.56\" y=\"30.9\" width=\"8.87\" height=\"0.5\" fill=\"#fff\"/><rect x=\"28\" y=\"30.9\" width=\"7.99\" height=\"1\" fill=\"#fff\"/><rect x=\"28.44\" y=\"30.9\" width=\"7.12\" height=\"1.5\" fill=\"#fff\"/><rect x=\"28.88\" y=\"30.9\" width=\"6.24\" height=\"2\" fill=\"#fff\"/><rect x=\"29.32\" y=\"30.9\" width=\"5.36\" height=\"2.5\" fill=\"#fff\"/><rect x=\"29.76\" y=\"30.9\" width=\"4.49\" height=\"3\" fill=\"#fff\"/><rect x=\"30.2\" y=\"30.9\" width=\"3.61\" height=\"3.5\" fill=\"#fff\"/><rect x=\"30.63\" y=\"30.9\" width=\"2.73\" height=\"4\" fill=\"#fff\"/><rect x=\"31.07\" y=\"30.9\" width=\"1.85\" height=\"4.5\" fill=\"#fff\"/><rect x=\"31.51\" y=\"30.9\" width=\"0.98\" height=\"5\" fill=\"#fff\"/><rect x=\"31.95\" y=\"30.9\" width=\"0.1\" height=\"5.31\" fill=\"#fff\"/><rect x=\"27.3\" y=\"30.64\" width=\"9.4\" height=\"0.8\" fill=\"#F26B1F\"/><rect x=\"30.14\" y=\"31.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"33.02\" y=\"31.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"30.31\" y=\"31.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"32.85\" y=\"31.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"30.48\" y=\"32.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"32.68\" y=\"32.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"30.64\" y=\"32.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"32.52\" y=\"32.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"30.81\" y=\"33.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"32.35\" y=\"33.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"30.98\" y=\"33.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"32.18\" y=\"33.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"31.14\" y=\"34.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"32.02\" y=\"34.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"31.31\" y=\"34.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"31.85\" y=\"34.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"31.48\" y=\"35.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"31.68\" y=\"35.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"31.58\" y=\"35.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"31.58\" y=\"35.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"38.97\" y=\"28.4\" width=\"5.26\" height=\"3\" fill=\"#fff\"/><rect x=\"38.58\" y=\"28.9\" width=\"6.05\" height=\"2.5\" fill=\"#fff\"/><rect x=\"38.18\" y=\"29.4\" width=\"6.83\" height=\"2\" fill=\"#fff\"/><rect x=\"37.79\" y=\"29.9\" width=\"7.62\" height=\"1.5\" fill=\"#fff\"/><rect x=\"37.4\" y=\"30.4\" width=\"8.4\" height=\"1\" fill=\"#fff\"/><rect x=\"37.16\" y=\"30.9\" width=\"8.87\" height=\"0.5\" fill=\"#fff\"/><rect x=\"37.6\" y=\"30.9\" width=\"7.99\" height=\"1\" fill=\"#fff\"/><rect x=\"38.04\" y=\"30.9\" width=\"7.12\" height=\"1.5\" fill=\"#fff\"/><rect x=\"38.48\" y=\"30.9\" width=\"6.24\" height=\"2\" fill=\"#fff\"/><rect x=\"38.92\" y=\"30.9\" width=\"5.36\" height=\"2.5\" fill=\"#fff\"/><rect x=\"39.36\" y=\"30.9\" width=\"4.49\" height=\"3\" fill=\"#fff\"/><rect x=\"39.8\" y=\"30.9\" width=\"3.61\" height=\"3.5\" fill=\"#fff\"/><rect x=\"40.23\" y=\"30.9\" width=\"2.73\" height=\"4\" fill=\"#fff\"/><rect x=\"40.67\" y=\"30.9\" width=\"1.85\" height=\"4.5\" fill=\"#fff\"/><rect x=\"41.11\" y=\"30.9\" width=\"0.98\" height=\"5\" fill=\"#fff\"/><rect x=\"41.55\" y=\"30.9\" width=\"0.1\" height=\"5.31\" fill=\"#fff\"/><rect x=\"36.9\" y=\"30.64\" width=\"9.4\" height=\"0.8\" fill=\"#F26B1F\"/><rect x=\"39.74\" y=\"31.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"42.62\" y=\"31.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"39.91\" y=\"31.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"42.45\" y=\"31.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"40.08\" y=\"32.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"42.28\" y=\"32.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"40.24\" y=\"32.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"42.12\" y=\"32.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"40.41\" y=\"33.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"41.95\" y=\"33.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"40.58\" y=\"33.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"41.78\" y=\"33.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"40.74\" y=\"34.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"41.62\" y=\"34.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"40.91\" y=\"34.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"41.45\" y=\"34.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"41.08\" y=\"35.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"41.28\" y=\"35.04\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"41.18\" y=\"35.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/><rect x=\"41.18\" y=\"35.54\" width=\"0.84\" height=\"1\" fill=\"#F26B1F\"/></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
-      "ozellikler": {
-        "en": [
-          ["Endless levels", "Collect gems and break the ice before your moves run out. Boards and goals keep changing."],
-          ["Easy to tell apart", "Every gem differs in shape as well as colour, so it also works for colour-blind players."],
-          ["Picks up where you left off", "Your game waits for you, even after the app is closed."],
-          ["Special gems", "Match four, five or an L shape to clear a row, a column, an area or a whole kind. Swap two of them for more."],
-          ["Relaxed mode", "No move limit, no goal. Only your best score is kept."],
-          ["Themes", "Light, dark or automatic."],
-          ["82 languages", "Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
-        ],
-        "tr": [
-          ["Bitmeyen bölümler", "Hamlen bitmeden taşları topla, buzları kır. Tahta ve hedefler sürekli değişir."],
-          ["Kolay ayırt edilir", "Her taşın rengi de biçimi de farklıdır; renk körü olanlar da rahat oynar."],
-          ["Kaldığın yerden devam", "Uygulama kapansa da yarım kalan oyun durur."],
-          ["Özel taşlar", "Dört, beş ya da L biçiminde eşleştir; satırı, sütunu, çevresini ya da bir türün tamamını temizle. İkisini birleştirirsen etkisi artar."],
-          ["Rahat mod", "Hamle sınırı ve hedef yok, yalnızca en iyi puanın saklanır."],
-          ["Tema", "Açık, koyu ya da otomatik."],
-          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
-        ]
-      }
-    },
-    {
-      "id": "word-search",
-      "paket": "com.renstek.wordsearch",
-      "repo": "tunagirit/renstek-word-search",
-      "ad": {
-        "en": "Word Search",
-        "tr": "Kelime Avı"
-      },
-      "aciklama": {
-        "en": "Find words that bend around corners; four levels, words in 82 languages. No ads, works offline.",
-        "tr": "Köşeleri dönen kelimeleri bul; dört seviye, 82 dilde kelimeler. Reklamsız, internetsiz oynanır."
-      },
-      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"18\" y=\"18\" width=\"18.3\" height=\"8.6\" rx=\"4.3\" fill=\"#fff\"/><rect x=\"27.7\" y=\"18\" width=\"8.6\" height=\"28\" rx=\"4.3\" fill=\"#fff\"/><rect x=\"27.7\" y=\"37.4\" width=\"18.3\" height=\"8.6\" rx=\"4.3\" fill=\"#fff\"/><rect x=\"20.1\" y=\"19.4\" width=\"1.35\" height=\"5.8\" fill=\"#F26B1F\"/><rect x=\"21.45\" y=\"19.4\" width=\"3.05\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"21.45\" y=\"21.63\" width=\"2.55\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"31.32\" y=\"19.4\" width=\"1.35\" height=\"5.8\" fill=\"#F26B1F\"/><rect x=\"29.8\" y=\"29.1\" width=\"1.35\" height=\"4.45\" fill=\"#F26B1F\"/><rect x=\"29.8\" y=\"33.55\" width=\"4.4\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"29.8\" y=\"38.8\" width=\"1.35\" height=\"5.8\" fill=\"#F26B1F\"/><rect x=\"31.15\" y=\"38.8\" width=\"3.05\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"31.15\" y=\"41.03\" width=\"2.55\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"31.15\" y=\"43.25\" width=\"3.05\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"39.5\" y=\"38.8\" width=\"4.4\" height=\"1.35\" fill=\"#F26B1F\"/><rect x=\"41.02\" y=\"40.15\" width=\"1.35\" height=\"4.45\" fill=\"#F26B1F\"/><rect x=\"39.5\" y=\"19.4\" width=\"1.35\" height=\"5.8\" fill=\"#F79F6D\"/><rect x=\"42.55\" y=\"19.4\" width=\"1.35\" height=\"5.8\" fill=\"#F79F6D\"/><rect x=\"40.85\" y=\"21.63\" width=\"1.7\" height=\"1.35\" fill=\"#F79F6D\"/><rect x=\"20.1\" y=\"29.1\" width=\"4.4\" height=\"1.35\" fill=\"#F79F6D\"/><rect x=\"21.63\" y=\"30.45\" width=\"1.35\" height=\"4.45\" fill=\"#F79F6D\"/><rect x=\"39.5\" y=\"29.1\" width=\"1.35\" height=\"5.8\" fill=\"#F79F6D\"/><rect x=\"40.85\" y=\"29.1\" width=\"3.05\" height=\"1.35\" fill=\"#F79F6D\"/><rect x=\"40.85\" y=\"31.33\" width=\"2.55\" height=\"1.35\" fill=\"#F79F6D\"/><rect x=\"20.1\" y=\"38.8\" width=\"1.35\" height=\"5.8\" fill=\"#F79F6D\"/><rect x=\"23.15\" y=\"38.8\" width=\"1.35\" height=\"5.8\" fill=\"#F79F6D\"/><rect x=\"21.45\" y=\"41.03\" width=\"1.7\" height=\"1.35\" fill=\"#F79F6D\"/></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
-      "ozellikler": {
-        "en": [
-          ["Bending words", "Words turn corners instead of running straight. Slide your finger, or tap the letters one by one."],
-          ["Four levels", "Easy, Medium, Hard and Expert. Boards grow, words go diagonal, and Expert shows only first letters."],
-          ["Picks up where you left off", "Your game waits for you, even after the app is closed."],
-          ["Always new", "Every board is made on the spot, so there is always another one."],
-          ["Hints and best times", "Stuck? A hint draws one word. Your best time is kept for each level."],
-          ["Themes", "Light, dark or automatic."],
-          ["82 languages", "Not just the menus: every language has its own words. Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
-        ],
-        "tr": [
-          ["Kıvrılan kelimeler", "Kelimeler dümdüz gitmez, köşeleri döner. Parmağını kaydır ya da harflere tek tek dokun."],
-          ["Dört seviye", "Kolay, Orta, Zor ve Uzman. Tablo büyür, kelimeler çapraz ilerler; Uzman'da yalnızca ilk harfler görünür."],
-          ["Kaldığın yerden devam", "Uygulama kapansa da yarım kalan oyun durur."],
-          ["Hep yeni", "Her tablo o anda üretilir, oyun bitmez."],
-          ["İpucu ve en iyi süre", "Takılınca ipucu bir kelimeyi çizer. Her seviyenin en iyi süresi saklanır."],
-          ["Tema", "Açık, koyu ya da otomatik."],
-          ["82 dil", "Yalnızca menüler değil, kelimeler de her dilin kendisinden. Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
-        ]
-      }
-    },
-    {
-      "id": "color-connect",
-      "paket": "com.renstek.colorconnect",
-      "repo": "tunagirit/renstek-color-connect",
-      "ad": {
-        "en": "Color Connect",
-        "tr": "Renk Bağlama"
-      },
-      "aciklama": {
-        "en": "Connect the matching colours and fill the board; endless boards, four levels. No ads, works offline.",
-        "tr": "Aynı renkleri bağla, bütün kareleri doldur; sınırsız tablo, dört seviye. Reklamsız, internetsiz oynanır."
-      },
-      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"30\" y=\"20.6\" width=\"4\" height=\"13.4\" rx=\"2\" fill=\"#F79F6D\"/><rect x=\"30\" y=\"30\" width=\"13.4\" height=\"4\" rx=\"2\" fill=\"#F79F6D\"/><circle cx=\"32\" cy=\"22.6\" r=\"4.5\" fill=\"#F79F6D\"/><circle cx=\"32\" cy=\"22.6\" r=\"1.8\" fill=\"#F26B1F\"/><circle cx=\"41.4\" cy=\"32\" r=\"4.5\" fill=\"#F79F6D\"/><circle cx=\"41.4\" cy=\"32\" r=\"1.8\" fill=\"#F26B1F\"/><rect x=\"20.6\" y=\"20.6\" width=\"4\" height=\"22.8\" rx=\"2\" fill=\"#fff\"/><rect x=\"20.6\" y=\"39.4\" width=\"22.8\" height=\"4\" rx=\"2\" fill=\"#fff\"/><circle cx=\"22.6\" cy=\"22.6\" r=\"4.5\" fill=\"#fff\"/><circle cx=\"22.6\" cy=\"22.6\" r=\"1.8\" fill=\"#F26B1F\"/><circle cx=\"41.4\" cy=\"41.4\" r=\"4.5\" fill=\"#fff\"/><circle cx=\"41.4\" cy=\"41.4\" r=\"1.8\" fill=\"#F26B1F\"/></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
-      "ozellikler": {
-        "en": [
-          ["Connect and fill", "Slide from one dot to its twin. Paths may not cross, and every square must be filled."],
-          ["Four levels", "Easy 5×5, Medium 6×6, Hard 8×8 and Expert 10×10."],
-          ["Picks up where you left off", "Your game waits for you, even after the app is closed."],
-          ["Endless", "No level list: every board is made on the spot and has exactly one solution."],
-          ["Hint, undo and best times", "Stuck? A hint draws one colour. Your best time is kept for each level."],
-          ["Easy to tell apart", "Every colour has its own symbol, so it also works for colour-blind players."],
-          ["Themes", "Light, dark or automatic."],
-          ["82 languages", "Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
-        ],
-        "tr": [
-          ["Bağla ve doldur", "Bir toptan eşine kaydır. Yollar kesişmez, bütün kareler dolmalıdır."],
-          ["Dört seviye", "Kolay 5×5, Orta 6×6, Zor 8×8 ve Uzman 10×10."],
-          ["Kaldığın yerden devam", "Uygulama kapansa da yarım kalan oyun durur."],
-          ["Sınırsız", "Bölüm listesi yok: her tablo o anda üretilir ve tek çözümü vardır."],
-          ["İpucu, geri alma ve en iyi süre", "Takılınca ipucu bir rengi çizer. Her seviyenin en iyi süresi saklanır."],
-          ["Kolay ayırt edilir", "Her rengin kendi simgesi vardır; renk körü olanlar da rahat oynar."],
-          ["Tema", "Açık, koyu ya da otomatik."],
-          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
-        ]
-      }
-    },
-    {
-      "id": "minesweeper",
-      "paket": "com.renstek.minesweeper",
-      "repo": "tunagirit/renstek-minesweeper",
-      "ad": {
-        "en": "Minesweeper",
-        "tr": "Mayın Tarlası"
-      },
-      "aciklama": {
-        "en": "Clear the board without a single guess; endless boards, four levels. No ads, works offline.",
-        "tr": "Hiç tahmin etmeden tabloyu temizle; sınırsız tablo, dört seviye. Reklamsız, internetsiz oynanır."
-      },
-      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"18\" y=\"18\" width=\"8.4\" height=\"8.4\" rx=\"1.6\" fill=\"#F79F6D\"/><rect x=\"27.8\" y=\"18\" width=\"8.4\" height=\"8.4\" rx=\"1.6\" fill=\"#F79F6D\"/><rect x=\"37.6\" y=\"18\" width=\"8.4\" height=\"8.4\" rx=\"1.6\" fill=\"#fff\"/><rect x=\"37.6\" y=\"27.8\" width=\"8.4\" height=\"8.4\" rx=\"1.6\" fill=\"#F79F6D\"/><rect x=\"37.6\" y=\"37.6\" width=\"8.4\" height=\"8.4\" rx=\"1.6\" fill=\"#F79F6D\"/><circle cx=\"27.1\" cy=\"36.9\" r=\"5.6\" fill=\"#fff\"/><rect x=\"17.4\" y=\"35.8\" width=\"19.4\" height=\"2.2\" rx=\"1.1\" fill=\"#fff\"/><rect x=\"26\" y=\"27.2\" width=\"2.2\" height=\"19.4\" rx=\"1.1\" fill=\"#fff\"/><circle cx=\"31.7\" cy=\"41.5\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"32.3\" cy=\"42.1\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"32.9\" cy=\"42.7\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"31.7\" cy=\"32.3\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"32.3\" cy=\"31.7\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"32.9\" cy=\"31.1\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"22.5\" cy=\"41.5\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"21.9\" cy=\"42.1\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"21.3\" cy=\"42.7\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"22.5\" cy=\"32.3\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"21.9\" cy=\"31.7\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"21.3\" cy=\"31.1\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"25.2\" cy=\"35\" r=\"1.5\" fill=\"#F26B1F\"/><rect x=\"40.1\" y=\"19.6\" width=\"1.3\" height=\"5.4\" rx=\"0.4\" fill=\"#F26B1F\"/><rect x=\"40.1\" y=\"19.6\" width=\"3.9\" height=\"3\" rx=\"0.5\" fill=\"#F26B1F\"/></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
-      "ozellikler": {
-        "en": [
-          ["Never a guess", "Every board can be solved by thinking alone, and the first tap is always safe."],
-          ["Four levels", "Easy, Medium, Hard and Expert, from 10 to 40 mines. Every game is a new board."],
-          ["Easy flags", "Hold a square to flag it, or switch on flag mode. Tap a finished number to open around it."],
-          ["Hint and try again", "A hint clears a wrong flag or opens a safe square. After a mine, try the same board again."],
-          ["82 languages", "Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
-        ],
-        "tr": [
-          ["Tahmin yok", "Her tablo yalnızca düşünerek çözülür, ilk dokunuş hep güvenlidir."],
-          ["Dört seviye", "Kolay, Orta, Zor, Uzman; 10 mayından 40 mayına. Her oyun yeni bir tablo."],
-          ["Kolay bayrak", "Kareye basılı tut ya da bayrak modunu aç. Bayrakları tamam olan sayıya dokununca çevresi açılır."],
-          ["İpucu ve yeniden deneme", "İpucu yanlış bayrağı kaldırır ya da güvenli kare açar. Mayına basınca aynı tablo yeniden denenebilir."],
-          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
-        ]
-      }
-    },
-    {
-      "id": "2048",
-      "paket": "com.renstek.game2048",
-      "repo": "tunagirit/renstek-2048",
-      "ad": {
-        "en": "2048",
-        "tr": "2048"
-      },
-      "aciklama": {
-        "en": "Swipe, merge equal numbers and reach 2048; three board sizes and undo. No ads, works offline.",
-        "tr": "Kaydır, aynı sayıları birleştir, 2048'e ulaş; üç tablo boyutu ve geri alma. Reklamsız, internetsiz oynanır."
-      },
-      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"18\" y=\"18\" width=\"13.3\" height=\"13.3\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"21.35\" y=\"20.35\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"25.95\" y=\"20.35\" width=\"2\" height=\"5.3\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"21.35\" y=\"23.65\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"21.35\" y=\"23.65\" width=\"2\" height=\"5.3\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"21.35\" y=\"26.95\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"32.7\" y=\"18\" width=\"13.3\" height=\"13.3\" rx=\"2.4\" fill=\"#F79F6D\"/><rect x=\"36.05\" y=\"20.35\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"36.05\" y=\"20.35\" width=\"2\" height=\"8.6\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"40.65\" y=\"20.35\" width=\"2\" height=\"8.6\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"36.05\" y=\"26.95\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"18\" y=\"32.7\" width=\"13.3\" height=\"13.3\" rx=\"2.4\" fill=\"#F79F6D\"/><rect x=\"21.35\" y=\"35.05\" width=\"2\" height=\"5.3\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"21.35\" y=\"38.35\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"25.95\" y=\"35.05\" width=\"2\" height=\"8.6\" rx=\"0.55\" fill=\"#fff\"/><rect x=\"32.7\" y=\"32.7\" width=\"13.3\" height=\"13.3\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"36.05\" y=\"35.05\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"36.05\" y=\"35.05\" width=\"2\" height=\"8.6\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"40.65\" y=\"35.05\" width=\"2\" height=\"8.6\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"36.05\" y=\"38.35\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/><rect x=\"36.05\" y=\"41.65\" width=\"6.6\" height=\"2\" rx=\"0.55\" fill=\"#F26B1F\"/></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
-      "ozellikler": {
-        "en": [
-          ["Swipe and merge", "Tiles move as soon as you swipe, and equal numbers become one."],
-          ["Three boards", "4 × 4, 5 × 5 and 6 × 6, each with its own best score."],
-          ["Keep going", "Reaching 2048 is not the end: go on for 4096, 8192 and more."],
-          ["Undo", "Take back your last moves, even when no moves are left."],
-          ["82 languages", "Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
-        ],
-        "tr": [
-          ["Kaydır, birleştir", "Taşlar kaydırdığın anda hareket eder, aynı sayılar tek taş olur."],
-          ["Üç tablo", "4 × 4, 5 × 5 ve 6 × 6; her birinin en iyi puanı ayrıdır."],
-          ["Devam et", "2048'e ulaşınca bitmez: 4096, 8192 ve ötesine devam edebilirsin."],
-          ["Geri al", "Son hamlelerini geri al, hamle kalmadığında bile."],
-          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
-        ]
-      }
-    },
-    {
-      "id": "chess",
-      "paket": "com.renstek.chess",
-      "repo": "tunagirit/renstek-chess",
-      "ad": {
-        "en": "Chess",
-        "tr": "Satranç"
-      },
-      "aciklama": {
-        "en": "Play the computer on four levels, or a friend on the same phone. No ads, works offline.",
-        "tr": "Dört zorlukta bilgisayara karşı ya da aynı telefonda arkadaşınla oyna. Reklamsız, internetsiz oynanır."
-      },
-      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"18.15\" y=\"18.15\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"27.48\" y=\"18.15\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"36.82\" y=\"18.15\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"18.15\" y=\"27.48\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"27.48\" y=\"27.48\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"36.82\" y=\"27.48\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"18.15\" y=\"36.82\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"27.48\" y=\"36.82\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"36.82\" y=\"36.82\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"31.52\" y=\"28.15\" width=\"0.96\" height=\"2.73\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"30.64\" y=\"28.79\" width=\"2.73\" height=\"0.88\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"29.59\" y=\"30.56\" width=\"2.89\" height=\"2.89\" rx=\"1.44\" fill=\"#F26B1F\"/><rect x=\"31.52\" y=\"30.56\" width=\"2.89\" height=\"2.89\" rx=\"1.44\" fill=\"#F26B1F\"/><rect x=\"30.31\" y=\"32\" width=\"3.37\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"29.35\" y=\"34.01\" width=\"5.3\" height=\"1.61\" rx=\"0.56\" fill=\"#F26B1F\"/><rect x=\"20.02\" y=\"19.3\" width=\"1.36\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"21.98\" y=\"19.3\" width=\"1.36\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"23.95\" y=\"19.3\" width=\"1.36\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"20.02\" y=\"20.66\" width=\"5.3\" height=\"1.36\" rx=\"0.32\" fill=\"#F26B1F\"/><rect x=\"20.9\" y=\"21.7\" width=\"3.53\" height=\"3.21\" rx=\"0.16\" fill=\"#F26B1F\"/><rect x=\"19.86\" y=\"24.67\" width=\"5.62\" height=\"1.61\" rx=\"0.56\" fill=\"#F26B1F\"/><rect x=\"30.39\" y=\"19.13\" width=\"3.21\" height=\"3.21\" rx=\"1.61\" fill=\"#fff\"/><rect x=\"30.07\" y=\"21.94\" width=\"3.85\" height=\"0.96\" rx=\"0.48\" fill=\"#fff\"/><rect x=\"31.12\" y=\"22.19\" width=\"1.77\" height=\"2.89\" rx=\"0.24\" fill=\"#fff\"/><rect x=\"29.51\" y=\"24.67\" width=\"4.98\" height=\"1.61\" rx=\"0.56\" fill=\"#fff\"/><rect x=\"39.73\" y=\"37.8\" width=\"3.21\" height=\"3.21\" rx=\"1.61\" fill=\"#F26B1F\"/><rect x=\"39.41\" y=\"40.61\" width=\"3.85\" height=\"0.96\" rx=\"0.48\" fill=\"#F26B1F\"/><rect x=\"40.45\" y=\"40.85\" width=\"1.77\" height=\"2.89\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"38.85\" y=\"43.34\" width=\"4.98\" height=\"1.61\" rx=\"0.56\" fill=\"#F26B1F\"/><rect x=\"21.06\" y=\"28.47\" width=\"3.21\" height=\"3.21\" rx=\"1.61\" fill=\"#fff\"/><rect x=\"20.74\" y=\"31.28\" width=\"3.85\" height=\"0.96\" rx=\"0.48\" fill=\"#fff\"/><rect x=\"21.78\" y=\"31.52\" width=\"1.77\" height=\"2.89\" rx=\"0.24\" fill=\"#fff\"/><rect x=\"20.18\" y=\"34.01\" width=\"4.98\" height=\"1.61\" rx=\"0.56\" fill=\"#fff\"/></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
-      "ozellikler": {
-        "en": [
-          ["Four levels", "Play the computer on easy, medium, hard or expert, without internet."],
-          ["Two players", "Or play a friend on the same phone."],
-          ["Pick your side", "White, black or random. The board turns to face you."],
-          ["Hint and undo", "Ask for a good move, or take yours back."],
-          ["82 languages", "Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
-        ],
-        "tr": [
-          ["Dört zorluk", "Bilgisayara karşı kolay, orta, zor ya da uzman; internet gerekmez."],
-          ["İki kişilik", "Aynı telefonda bir arkadaşınla da oynayabilirsin."],
-          ["Tarafını seç", "Beyaz, siyah ya da rastgele. Tahta sana göre döner."],
-          ["İpucu ve geri al", "İyi bir hamle iste ya da hamleni geri al."],
-          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
-        ]
-      }
-    },
-    {
-      "id": "block-fit",
-      "paket": "com.renstek.blockfit",
-      "repo": "tunagirit/renstek-block-fit",
-      "ad": {
-        "en": "Block Fit",
-        "tr": "Bloklar"
-      },
-      "aciklama": {
-        "en": "Place the pieces, fill rows and columns to clear them; three board sizes and undo. No ads, works offline.",
-        "tr": "Parçaları yerleştir, satır ve sütunları doldurup sil; üç tahta boyutu ve geri alma. Reklamsız, internetsiz oynanır."
-      },
-      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"32.4\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"39.6\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"18\" y=\"25.2\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"32.4\" y=\"25.2\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"39.6\" y=\"25.2\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"18\" y=\"32.4\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"25.2\" y=\"32.4\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"32.4\" y=\"32.4\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"39.6\" y=\"32.4\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"25.2\" y=\"39.6\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"18\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/><rect x=\"25.2\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/><rect x=\"25.2\" y=\"25.2\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/><rect x=\"18\" y=\"39.6\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/><rect x=\"32.4\" y=\"39.6\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/><rect x=\"39.6\" y=\"39.6\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#fff\"/></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
-      "ozellikler": {
-        "en": [
-          ["Fill and clear", "Drag the pieces onto the board. Full rows and columns disappear."],
-          ["Fair pieces", "There is always a way to place all three pieces you are given."],
-          ["Three boards", "8 × 8, 9 × 9 and 10 × 10, each with its own best score."],
-          ["Undo", "Take back your last moves, even when no moves are left."],
-          ["82 languages", "Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
-        ],
-        "tr": [
-          ["Doldur, sil", "Parçaları tahtaya sürükle, dolan satır ve sütunlar silinir."],
-          ["Adil parçalar", "Verilen üç parçanın üçünü de yerleştirmenin her zaman bir yolu vardır."],
-          ["Üç tahta", "8 × 8, 9 × 9 ve 10 × 10; her birinin en iyi puanı ayrıdır."],
-          ["Geri al", "Son hamlelerini geri al, hamle kalmadığında bile."],
-          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
-        ]
-      }
-    },
-    {
-      "id": "snake",
-      "paket": "com.renstek.snake",
-      "repo": "tunagirit/renstek-snake",
-      "ad": {
-        "en": "Snake",
-        "tr": "Yılan"
-      },
-      "aciklama": {
-        "en": "The classic snake, now smooth: swipe to turn, eat and grow; four levels. No ads, works offline.",
-        "tr": "Klasik yılan, şimdi akıcı: kaydırarak dön, ye ve uza; dört zorluk. Reklamsız, internetsiz oynanır."
-      },
-      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"18\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"25.2\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"32.4\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"39.6\" y=\"18\" width=\"6.4\" height=\"6.4\" rx=\"1.5\" fill=\"#F79F6D\"/><rect x=\"18.8\" y=\"40.4\" width=\"26.4\" height=\"4.8\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"40.4\" y=\"33.2\" width=\"4.8\" height=\"12\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"18.8\" y=\"33.2\" width=\"26.4\" height=\"4.8\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"18.8\" y=\"26\" width=\"4.8\" height=\"12\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"18.8\" y=\"26\" width=\"19.2\" height=\"4.8\" rx=\"2.4\" fill=\"#fff\"/><rect x=\"31\" y=\"24.6\" width=\"8\" height=\"7.6\" rx=\"3.6\" fill=\"#fff\"/><rect x=\"41.8\" y=\"26.4\" width=\"4\" height=\"4\" rx=\"2\" fill=\"#fff\"/><rect x=\"35\" y=\"26.1\" width=\"1.8\" height=\"1.8\" rx=\"0.9\" fill=\"#F26B1F\"/><rect x=\"35\" y=\"28.9\" width=\"1.8\" height=\"1.8\" rx=\"0.9\" fill=\"#F26B1F\"/></svg>",
-      "gorseller": [
-        "docs/oyun.png",
-        "docs/koyu.png",
-        "docs/ana-ekran.png",
-        "docs/tablet.png"
-      ],
-      "ozellikler": {
-        "en": [
-          ["Swipe to turn", "Swipe anywhere on the screen, several turns in one go."],
-          ["Four levels", "From no walls at all to walls inside the board."],
-          ["Growing speed", "The longer the snake, the faster it gets."],
-          ["Bonus", "Every fifth apple brings a golden bonus that fades with time."],
-          ["82 languages", "Opens in your phone's language; change it in the settings."],
-          ["Every screen", "Phone, tablet, foldable and landscape."]
-        ],
-        "tr": [
-          ["Kaydır, dön", "Ekranın herhangi bir yerinde kaydır, tek seferde art arda dön."],
-          ["Dört zorluk", "Duvarsız tahtadan içinde duvarlar olan tahtaya."],
-          ["Artan hız", "Yılan uzadıkça hızlanır."],
-          ["Ödül", "Her beşinci elma, süreyle azalan altın bir ödül getirir."],
-          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
-          ["Her ekran", "Telefon, tablet, katlanabilir ve yatay ekran."]
+          ["Her ekran", "Telefon, tablet, katlanabilir, bölünmüş ve yatay ekran."],
+          ["Minicik", "Yaklaşık 400 KB. Bir şey değişmedikçe ekran yeniden çizilmez."]
         ]
       }
     }
-  ]
+  ],
+  "uygulamalar": []
 }
