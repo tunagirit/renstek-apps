@@ -7,6 +7,7 @@ sound=ಧ್ವನಿ
 haptic=ಕಂಪನ
 noHaptic=ಈ ಸಾಧನದಲ್ಲಿ ಇಲ್ಲ
 close=ಮುಚ್ಚಿ
+changes=ಬದಲಾವಣೆಗಳು
 version=ಆವೃತ್ತಿ
 mode=ಥೀಮ್
 mode0=ಸ್ವಯಂಚಾಲಿತ

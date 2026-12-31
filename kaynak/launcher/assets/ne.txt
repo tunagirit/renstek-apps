@@ -7,6 +7,7 @@ sound=ध्वनि
 haptic=कम्पन
 noHaptic=यो यन्त्रमा छैन
 close=बन्द गर्नुहोस्
+changes=परिवर्तनहरू
 version=संस्करण
 mode=थिम
 mode0=स्वचालित

@@ -7,6 +7,7 @@ sound=Ääni
 haptic=Värinä
 noHaptic=Ei tässä laitteessa
 close=Sulje
+changes=Muutokset
 version=Versio
 mode=Teema
 mode0=Automaattinen

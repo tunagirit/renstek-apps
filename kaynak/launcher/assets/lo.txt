@@ -7,6 +7,7 @@ sound=ສຽງ
 haptic=ການສັ່ນ
 noHaptic=ບໍ່ມີໃນອຸປະກອນນີ້
 close=ປິດ
+changes=ການປ່ຽນແປງ
 version=ເວີຊັນ
 mode=ຮູບແບບ
 mode0=ອັດຕະໂນມັດ

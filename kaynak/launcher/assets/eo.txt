@@ -7,6 +7,7 @@ sound=Sono
 haptic=Vibrado
 noHaptic=Ne en ĉi tiu aparato
 close=Fermi
+changes=Ŝanĝoj
 version=Versio
 mode=Etoso
 mode0=Aŭtomata

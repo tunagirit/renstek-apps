@@ -7,6 +7,7 @@ sound=ધ્વનિ
 haptic=વાઇબ્રેશન
 noHaptic=આ ઉપકરણમાં નથી
 close=બંધ કરો
+changes=ફેરફારો
 version=આવૃત્તિ
 mode=થીમ
 mode0=આપોઆપ

@@ -7,6 +7,7 @@ sound=শব্দ
 haptic=কম্পন
 noHaptic=এই ডিভাইসে নেই
 close=বন্ধ করুন
+changes=পরিবর্তনসমূহ
 version=সংস্করণ
 mode=থিম
 mode0=স্বয়ংক্রিয়

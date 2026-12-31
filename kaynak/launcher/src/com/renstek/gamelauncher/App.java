@@ -12,8 +12,10 @@ import android.view.MotionEvent;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
@@ -23,18 +25,18 @@ import renstek.core.Ui;
 
 /** Bütün ekranlar. Görünüm renstek-sudoku App.java ile aynıdır; birinde değişen ötekinde de değişir. */
 final class App extends Ui implements Installs.Listener {
-    static final String VERSION = "0.1.3";
+    static final String VERSION = "0.1.4";
     private static final String SELF = "com.renstek.gamelauncher", SELF_REPO = "tunagirit/renstek-apps";
     /** Bu süreden eski sürüm bilgisi ekrana dönünce yenilenir; izin ekranından dönüş de bu süre beklenir (ms). */
     private static final long FRESH = 10 * 60 * 1000;
 
     // Ekranlar
-    private static final int HOME = 0, DETAIL = 1, SETTINGS = 2, LANGUAGES = 3, SHOT = 4;
+    private static final int HOME = 0, DETAIL = 1, SETTINGS = 2, LANGUAGES = 3, SHOT = 4, CHANGES = 5;
     // Alttan açılan paneller
     private static final int NONE = 0, PICK = 1, ASK = 2, FOREIGN = 3, ERROR = 4;
     // Dokunma kimlikleri
     private static final int GO = 1, CLOSE = 2, BACK = 3, SWALLOW = 4, OPEN = 5, ACT = 6, CANCEL = 7, ALL = 8, REFRESH = 9, SHOW = 10,
-            REMOVE = 11, ROW = 12, CHOOSE = 13, TONGUE = 14, ALLOW = 15, RETRY = 16, TAB = 17;
+            REMOVE = 11, ROW = 12, CHOOSE = 13, TONGUE = 14, ALLOW = 15, RETRY = 16, TAB = 17, NEWS = 18;
     private static final int MODE = 0, DARK = 1, LANG = 2, SOUND = 3, HAPTIC = 4;
     private static final String[] SETTING = {"mode", "dark", "language", "sound", "haptic"};
     private static final int[] SETTING_DEFAULT = {0, 0, 0, 1, 1}, GROUP = {3, 2};
@@ -75,6 +77,10 @@ final class App extends Ui implements Installs.Listener {
     private Game game;
     private final HashMap<String, Bitmap> shots = new HashMap<String, Bitmap>();
     private final HashSet<String> asked = new HashSet<String>();
+
+    /** Değişiklik günlükleri: repo + dil → sürümler; boş dizi ulaşılamadı demek. */
+    private final HashMap<String, String[][]> news = new HashMap<String, String[][]>();
+    private String newsRepo;
 
     // Denetim
     private final HashSet<String> waiting = new HashSet<String>();
@@ -240,7 +246,7 @@ final class App extends Ui implements Installs.Listener {
             icons.clear();
             if (game != null) {
                 game = find(game.id);
-                if (game == null && (screen == DETAIL || screen == SHOT)) show(HOME, false);
+                if (game == null && (screen == DETAIL || screen == SHOT || screen == CHANGES && !SELF_REPO.equals(newsRepo))) show(HOME, false);
             }
             look();
         }
@@ -403,6 +409,74 @@ final class App extends Ui implements Installs.Listener {
         invalidate();
     }
 
+    // --- değişiklikler ---
+
+    private String newsKey(String repo) {
+        return repo + (turkish() ? ".tr" : ".en");
+    }
+
+    private void openNews(boolean self) {
+        newsRepo = self ? SELF_REPO : game.repo;
+        String k = newsKey(newsRepo);
+        // Launcher'ın kendi günlüğü pakettedir, internetsiz de açılır
+        if (self && news.get(k) == null) news.put(k, Rules.changes(asset(turkish() ? "CHANGELOG.md" : "CHANGELOG.en.md")));
+        if (news.get(k) != null && news.get(k).length == 0) news.remove(k);
+        show(CHANGES, true);
+        installs.changes(newsRepo, turkish());
+    }
+
+    public void changes(String repo, boolean tr, String md) {
+        String k = repo + (tr ? ".tr" : ".en");
+        String[][] c = md == null ? new String[0][] : Rules.changes(md);
+        String[][] was = news.get(k);
+        // Yeni yayının hemen ardından eski kopya gelebilir; bilinen daha yeniyse kalır
+        if (was != null && was.length > 0 && (c.length == 0 || Rules.version(c[0][0]) < Rules.version(was[0][0]))) return;
+        news.put(k, c);
+        invalidate();
+    }
+
+    private String date(String iso) {
+        try {
+            int y = Integer.parseInt(iso.substring(0, 4)), m = Integer.parseInt(iso.substring(5, 7)), d = Integer.parseInt(iso.substring(8));
+            return DateFormat.getDateInstance(DateFormat.LONG, Locale.forLanguageTag(Text.LANGS[text.lang][0])).format(new GregorianCalendar(y, m - 1, d).getTime());
+        } catch (RuntimeException e) {
+            return iso;
+        }
+    }
+
+    private void changesPage() {
+        float l = column(520), rr = x0 + x1 - l, y = page(), w = rr - l - 32 * dp, gap = 10 * dp;
+        String[][] all = news.get(newsKey(newsRepo));
+        if (all == null || all.length == 0) {
+            text(all == null ? "…" : t("e_net"), (l + rr) / 2, y + 70 * dp, 17 * dp, muted, CENTER, normal, rr - l);
+            y += 140 * dp;
+        } else for (String[] v : all) {
+            float h = 50 * dp;
+            for (int i = 2; i < v.length; i++) h += line(v[i], 0, 0, w, false) + 8 * dp;
+            h += 8 * dp;
+            if (y < getHeight() && y + h > 0) {
+                box(l, y, rr, y + h, 16 * dp, tile);
+                float dw = text(date(v[1]), rr - 16 * dp, y + 27 * dp, 14 * dp, muted, RIGHT, normal, w * .6f);
+                text(v[0], l + 16 * dp, y + 26 * dp, 19 * dp, ink, LEFT, bold, w - dw - 12 * dp);
+                float yy = y + 50 * dp;
+                for (int i = 2; i < v.length; i++) yy += line(v[i], l + 16 * dp, yy, w, true) + 8 * dp;
+            }
+            y += h + gap;
+        }
+        endPage(y - gap, t("changes"));
+    }
+
+    /** Günlükteki tek satır; maddelerin noktası solda asılı durur. Yüksekliğini döndürür. */
+    private float line(String s, float x, float y, float w, boolean draw) {
+        boolean dot = s.startsWith("• ");
+        float in = dot ? 16 * dp : 0;
+        if (dot && draw) {
+            paint.setColor(accent);
+            canvas.drawCircle(x + 4 * dp, y + 11 * dp, 2.5f * dp, paint);
+        }
+        return paragraph(dot ? s.substring(2) : s, x + in, y, w - in, 16 * dp, dot ? ink : muted, draw);
+    }
+
     // --- akış ---
 
     private void show(int s, boolean in) {
@@ -441,7 +515,7 @@ final class App extends Ui implements Installs.Listener {
     private boolean goBack() {
         if (sheet != NONE) closeSheet();
         else if (screen == HOME) return false;
-        else show(screen == LANGUAGES ? SETTINGS : screen == SHOT ? DETAIL : HOME, false);
+        else show(screen == LANGUAGES ? SETTINGS : screen == SHOT || screen == CHANGES && !SELF_REPO.equals(newsRepo) ? DETAIL : screen == CHANGES ? SETTINGS : HOME, false);
         return true;
     }
 
@@ -458,6 +532,7 @@ final class App extends Ui implements Installs.Listener {
         if (!heard) feel.play(Feel.TICK);
         switch (id) {
             case GO: show(a, true); break;
+            case NEWS: openNews(a == 1); break;
             case CLOSE: closeSheet(); break;
             case BACK: goBack(); break;
             case OPEN:
@@ -594,6 +669,7 @@ final class App extends Ui implements Installs.Listener {
             case DETAIL: detail(); break;
             case SETTINGS: settings(); break;
             case LANGUAGES: tongues(); break;
+            case CHANGES: changesPage(); break;
             default: shot();
         }
         unmirror();
@@ -832,6 +908,11 @@ final class App extends Ui implements Installs.Listener {
             button(l, y, rr, y + bh, action(game, st), null, ACT, i, true);
             y += bh + gap;
         }
+        if (st != Rules.WAIT && st != Rules.SOON && st != Rules.OFFLINE || now) {
+            long v = latest(game.repo);
+            button(l, y, rr, y + bh, t("changes"), v < 0 ? "" : Rules.name(v), NEWS, 0, false);
+            y += bh + gap;
+        }
         if (game.shots.length > 0) y = shots(l, y, rr) + gap;
         String[][] f = game.features(tr);
         for (String[] s : f) {
@@ -983,6 +1064,11 @@ final class App extends Ui implements Installs.Listener {
             }
             y = b + 10 * dp;
         }
+        box(l, y, rr, y + 54 * dp, 16 * dp, pressed(NEWS, 1) ? mix(tile, ink, .1f) : tile);
+        float vw = text(VERSION, rr - 16 * dp, y + 27 * dp, 17 * dp, muted, RIGHT, normal, 0);
+        text(t("changes"), l + 16 * dp, y + 27 * dp, 17 * dp, ink, LEFT, normal, rr - l - vw - 48 * dp);
+        hit(l, y, rr, y + 54 * dp, NEWS, 1, false);
+        y += 64 * dp;
         y = Math.max(y + 20 * dp, y1 - 66 * dp - scroll);
         text("renstek", (l + rr) / 2, y + 12 * dp, 24 * dp, ORANGE, CENTER, title, 0);
         text(t("version") + " " + VERSION, (l + rr) / 2, y + 38 * dp, 13 * dp, muted, CENTER, normal, 0);

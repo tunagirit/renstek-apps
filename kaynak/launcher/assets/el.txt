@@ -7,6 +7,7 @@ sound=Ήχος
 haptic=Δόνηση
 noHaptic=Δεν υπάρχει σε αυτή τη συσκευή
 close=Κλείσιμο
+changes=Αλλαγές
 version=Έκδοση
 mode=Θέμα
 mode0=Αυτόματο

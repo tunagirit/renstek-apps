@@ -7,6 +7,7 @@ sound=Garsas
 haptic=Vibracija
 noHaptic=Šiame įrenginyje nėra
 close=Uždaryti
+changes=Pakeitimai
 version=Versija
 mode=Tema
 mode0=Automatinė

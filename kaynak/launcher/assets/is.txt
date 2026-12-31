@@ -7,6 +7,7 @@ sound=Hljóð
 haptic=Titringur
 noHaptic=Ekki í þessu tæki
 close=Loka
+changes=Breytingar
 version=Útgáfa
 mode=Þema
 mode0=Sjálfvirkt

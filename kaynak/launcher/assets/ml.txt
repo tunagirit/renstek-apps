@@ -7,6 +7,7 @@ sound=ശബ്ദം
 haptic=വൈബ്രേഷൻ
 noHaptic=ഈ ഉപകരണത്തിലില്ല
 close=അടയ്ക്കുക
+changes=മാറ്റങ്ങൾ
 version=പതിപ്പ്
 mode=തീം
 mode0=സ്വയമേവ

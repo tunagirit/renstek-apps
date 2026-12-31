@@ -40,6 +40,7 @@ final class Installs {
     private static final String CATALOG =
         "https://raw.githubusercontent.com/tunagirit/renstek-apps/main/oyunlar.json";
     private static final String IMAGES = "https://raw.githubusercontent.com/tunagirit/";
+    private static final String RAW = "https://raw.githubusercontent.com/";
     private static final int MAX_TEXT = 1 << 20;
     private static final int MAX_IMAGE = 8 << 20;
 
@@ -53,6 +54,9 @@ final class Installs {
 
         /** Açılamadıysa null. */
         void image(String url, Bitmap b);
+
+        /** Değişiklik günlüğü (CHANGELOG.md); ulaşılamadıysa null. */
+        void changes(String repo, boolean tr, String md);
 
         /** pct -1: sistem kuruyor. */
         void progress(String id, int pct);
@@ -226,6 +230,59 @@ final class Installs {
                 main.post(() -> listener.image(url, null));
             }
         });
+    }
+
+    /** Değişiklik günlüğü: saklanan hemen gösterilir, ardından yenilenir. Türkçe dışında İngilizcesi istenir. */
+    void changes(String repo, boolean tr) {
+        net.execute(() -> {
+            File dir = new File(act.getCacheDir(), "gunluk");
+            File f = new File(dir, repo.replace('/', '_') + (tr ? ".tr" : ".en"));
+            boolean shown = false;
+            try (InputStream in = new FileInputStream(f)) {
+                String s = text(in);
+                main.post(() -> listener.changes(repo, tr, s));
+                shown = true;
+            } catch (IOException e) {
+                // daha önce indirilmemiş
+            }
+            String s = null;
+            try {
+                s = tr ? null : read(RAW + repo + "/main/CHANGELOG.en.md");
+                if (s == null) {
+                    s = read(RAW + repo + "/main/CHANGELOG.md");
+                }
+                if (s != null) {
+                    dir.mkdirs();
+                    File part = File.createTempFile("indir", null, dir);
+                    try (OutputStream out = new FileOutputStream(part)) {
+                        out.write(s.getBytes("UTF-8"));
+                    }
+                    if (!part.renameTo(f)) {
+                        part.delete();
+                    }
+                }
+            } catch (IOException e) {
+                // saklanan ya da null
+            }
+            if (s != null || !shown) {
+                final String r = s;
+                main.post(() -> listener.changes(repo, tr, r));
+            }
+        });
+    }
+
+    /** Dosya yoksa null. */
+    private String read(String url) throws IOException {
+        HttpURLConnection c = connect(url);
+        try {
+            int code = c.getResponseCode();
+            if (code != 200 && code != 404) {
+                throw new IOException("yanıt " + code);
+            }
+            return code == 200 ? text(c.getInputStream()) : null;
+        } finally {
+            c.disconnect();
+        }
     }
 
     private void fetchImage(String url, File to) throws IOException {

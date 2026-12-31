@@ -7,6 +7,7 @@ sound=Bunyi
 haptic=Getaran
 noHaptic=Tiada pada peranti ini
 close=Tutup
+changes=Perubahan
 version=Versi
 mode=Tema
 mode0=Automatik

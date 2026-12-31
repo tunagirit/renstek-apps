@@ -7,6 +7,7 @@ sound=Âm thanh
 haptic=Rung
 noHaptic=Thiết bị này không có
 close=Đóng
+changes=Thay đổi
 version=Phiên bản
 mode=Giao diện
 mode0=Tự động

@@ -7,6 +7,7 @@ sound=Sauti
 haptic=Mtetemo
 noHaptic=Haipo kwenye kifaa hiki
 close=Funga
+changes=Mabadiliko
 version=Toleo
 mode=Mandhari
 mode0=Otomatiki

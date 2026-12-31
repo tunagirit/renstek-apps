@@ -7,6 +7,7 @@ sound=Heli
 haptic=Vibratsioon
 noHaptic=Selles seadmes puudub
 close=Sulge
+changes=Muudatused
 version=Versioon
 mode=Teema
 mode0=Automaatne

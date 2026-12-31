@@ -7,6 +7,7 @@ sound=Zvuk
 haptic=Vibrovanie
 noHaptic=Na tomto zariadení nie je
 close=Zavrieť
+changes=Zmeny
 version=Verzia
 mode=Motív
 mode0=Automaticky

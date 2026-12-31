@@ -7,6 +7,7 @@ sound=ਧੁਨੀ
 haptic=ਥਰਥਰਾਹਟ
 noHaptic=ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਨਹੀਂ ਹੈ
 close=ਬੰਦ ਕਰੋ
+changes=ਤਬਦੀਲੀਆਂ
 version=ਸੰਸਕਰਣ
 mode=ਥੀਮ
 mode0=ਆਟੋਮੈਟਿਕ

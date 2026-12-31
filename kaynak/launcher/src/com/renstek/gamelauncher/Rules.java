@@ -1,5 +1,7 @@
 package com.renstek.gamelauncher;
 
+import java.util.ArrayList;
+
 /** Sürüm ve düğme kuralları; Android'den bağımsız (test/RulesTest). */
 final class Rules {
     /** Son yayın hakkında bilinen; diğer değerler version() sonucudur. */
@@ -45,6 +47,27 @@ final class Rules {
             if (!(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || extra.indexOf(c) >= 0)) return false;
         }
         return s.length() > 0 && !s.contains("..");
+    }
+
+    /** CHANGELOG.md → her sürüm için {numara, tarih, satırlar...}; madde olan satır "• " ile başlar. */
+    static String[][] changes(String md) {
+        ArrayList<String[]> all = new ArrayList<String[]>();
+        ArrayList<String> one = new ArrayList<String>();
+        for (String raw : (md + "\n## ").split("\n", -1)) {
+            String s = raw.trim();
+            if (s.startsWith("## ") || s.equals("##")) {
+                if (one.size() > 2) all.add(one.toArray(new String[0]));
+                one.clear();
+                int a = s.indexOf('['), b = s.indexOf(']');
+                if (a < 0 || b < a || version(s.substring(a + 1, b)) < 0) continue;
+                one.add(s.substring(a + 1, b));
+                one.add(s.length() >= b + 11 ? s.substring(s.length() - 10) : "");
+            } else if (one.size() > 0 && s.length() > 0 && !s.startsWith("#")) {
+                s = s.replace("**", "").replace("`", "");
+                one.add(s.startsWith("- ") ? "• " + s.substring(2) : s);
+            }
+        }
+        return all.toArray(new String[0][]);
     }
 
     private Rules() {

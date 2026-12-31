@@ -7,6 +7,7 @@ sound=Hang
 haptic=Rezgés
 noHaptic=Ezen az eszközön nincs
 close=Bezárás
+changes=Változások
 version=Verzió
 mode=Téma
 mode0=Automatikus

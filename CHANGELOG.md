@@ -1,5 +1,9 @@
 # Değişiklik Günlüğü
 
+## [0.1.4] – 2027-01-01
+
+- Değişiklikler: uygulamanın sayfasında her sürümde neyin değiştiği görünür. Renstek Apps'in kendi değişiklikleri ayarlarda
+
 ## [0.1.3] – 2027-01-01
 
 - Telefon bütün uygulamaları zorla karartırken "Açık" tema artık siyah açılmaz

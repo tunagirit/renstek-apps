@@ -7,6 +7,7 @@ sound=Sain
 haptic=Dirgryniad
 noHaptic=Ddim ar y ddyfais hon
 close=Cau
+changes=Newidiadau
 version=Fersiwn
 mode=Thema
 mode0=Awtomatig

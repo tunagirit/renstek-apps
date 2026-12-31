@@ -7,6 +7,7 @@ sound=Tovush
 haptic=Tebranish
 noHaptic=Bu qurilmada yo‘q
 close=Yopish
+changes=O‘zgarishlar
 version=Versiya
 mode=Mavzu
 mode0=Avtomatik

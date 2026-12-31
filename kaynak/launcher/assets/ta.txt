@@ -7,6 +7,7 @@ sound=ஒலி
 haptic=அதிர்வு
 noHaptic=இந்தச் சாதனத்தில் இல்லை
 close=மூடு
+changes=மாற்றங்கள்
 version=பதிப்பு
 mode=தீம்
 mode0=தானியங்கு

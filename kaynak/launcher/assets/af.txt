@@ -7,6 +7,7 @@ sound=Klank
 haptic=Vibrasie
 noHaptic=Nie op hierdie toestel nie
 close=Maak toe
+changes=Veranderinge
 version=Weergawe
 mode=Tema
 mode0=Outomaties

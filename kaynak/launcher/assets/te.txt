@@ -7,6 +7,7 @@ sound=ధ్వని
 haptic=వైబ్రేషన్
 noHaptic=ఈ పరికరంలో లేదు
 close=మూసివేయి
+changes=మార్పులు
 version=వెర్షన్
 mode=థీమ్
 mode0=ఆటోమేటిక్

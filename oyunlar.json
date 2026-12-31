@@ -18,9 +18,9 @@
       "ozellikler": {
         "en": [
           ["Eight kinds", "Classic, Killer, X, Mini 4x4, Mini 6x6, Big 12x12, Jigsaw and Hyper."],
-          ["Up to five levels", "Easy, Medium, Hard, Expert and Master. Nothing is locked, and every puzzle has exactly one solution."],
+          ["Up to five levels", "Easy, Medium, Hard, Expert and Master. Expert and Master end at three mistakes. Nothing is locked, and every puzzle has exactly one solution."],
           ["Hints that explain", "A hint shows the next logical step and why it works, not just the number."],
-          ["Notes, undo, redo", "Notes can fill themselves in. Mistakes and clashing numbers are marked."],
+          ["Notes, undo, redo", "Notes can fill themselves in. Mistakes are never given away."],
           ["Daily puzzle", "A Classic and a Killer every day, with badges and detailed statistics."],
           ["Picks up where you left off", "Your game waits for you, even after the app is closed."],
           ["RensPoint shop", "Earn points by playing and spend them on 12 colours, 6 board shapes and 12 digit styles. Never sold for money."],
@@ -32,9 +32,9 @@
         ],
         "tr": [
           ["Sekiz tür", "Klasik, Killer, X, Mini 4x4, Mini 6x6, Büyük 12x12, Düzensiz ve Hyper."],
-          ["Beşe kadar seviye", "Kolay, Orta, Zor, Uzman ve Usta. Kilitli bölüm yok, her bulmacanın tek çözümü var."],
+          ["Beşe kadar seviye", "Kolay, Orta, Zor, Uzman ve Usta. Uzman ve Usta üç hatada biter. Kilitli bölüm yok, her bulmacanın tek çözümü var."],
           ["Anlatan ipucu", "İpucu yalnızca sayıyı vermez, sonraki mantıklı adımı ve nedenini gösterir."],
-          ["Notlar, geri al, ileri al", "Notlar istersen kendiliğinden dolar. Hatalar ve çakışan sayılar işaretlenir."],
+          ["Notlar, geri al, ileri al", "Notlar istersen kendiliğinden dolar. Hatalar tahtada gösterilmez."],
           ["Günlük bulmaca", "Her gün bir Klasik, bir Killer; ayrıca rozetler ve ayrıntılı istatistik."],
           ["Kaldığın yerden devam", "Uygulama kapansa da yarım kalan oyun durur."],
           ["RensPoint mağazası", "Oynadıkça puan kazan; 12 renk, 6 tahta biçimi ve 12 rakam stiline harca. Parayla satılmaz."],

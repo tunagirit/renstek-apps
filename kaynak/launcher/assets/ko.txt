@@ -7,6 +7,7 @@ sound=소리
 haptic=진동
 noHaptic=이 기기에 없음
 close=닫기
+changes=변경 사항
 version=버전
 mode=테마
 mode0=자동

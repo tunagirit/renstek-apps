@@ -32,6 +32,12 @@ public class RulesTest {
         is(Rules.plain("../b", ".-_/"), false);
         is(Rules.plain("a b", ".-_"), false);
         is(Rules.plain("", ".-_"), false);
+        String[][] c = Rules.changes("# Günlük\r\n\r\n## [0.2.0] – 2027-01-01\r\n\r\n- **Bir** şey\r\n- İki\r\n\n## [boş] – x\n- atlanır\n## [0.1.0]\nİlk sürüm\n");
+        is(c.length, 2);
+        is(String.join("|", c[0]), "0.2.0|2027-01-01|• Bir şey|• İki");
+        is(String.join("|", c[1]), "0.1.0||İlk sürüm");
+        is(Rules.changes("").length, 0);
+        is(Rules.changes("404: Not Found").length, 0);
         System.out.println("kurallar temiz");
     }
 }

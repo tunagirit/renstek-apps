@@ -7,6 +7,7 @@ sound=Səs
 haptic=Vibrasiya
 noHaptic=Bu cihazda yoxdur
 close=Bağla
+changes=Dəyişikliklər
 version=Versiya
 mode=Tema
 mode0=Avtomatik

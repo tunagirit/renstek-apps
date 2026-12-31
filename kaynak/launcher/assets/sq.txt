@@ -7,6 +7,7 @@ sound=Tingulli
 haptic=Dridhja
 noHaptic=Nuk ka në këtë pajisje
 close=Mbyll
+changes=Ndryshimet
 version=Versioni
 mode=Tema
 mode0=Automatike

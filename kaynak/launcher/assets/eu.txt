@@ -7,6 +7,7 @@ sound=Soinua
 haptic=Dardara
 noHaptic=Ez dago gailu honetan
 close=Itxi
+changes=Aldaketak
 version=Bertsioa
 mode=Gaia
 mode0=Automatikoa

@@ -7,6 +7,7 @@ sound=Sunet
 haptic=Vibrații
 noHaptic=Nu există pe acest dispozitiv
 close=Închide
+changes=Modificări
 version=Versiune
 mode=Temă
 mode0=Automat

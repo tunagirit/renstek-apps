@@ -7,6 +7,7 @@ sound=Som
 haptic=Vibração
 noHaptic=Não há neste aparelho
 close=Fechar
+changes=Mudanças
 version=Versão
 mode=Tema
 mode0=Automático

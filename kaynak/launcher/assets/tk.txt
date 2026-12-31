@@ -7,6 +7,7 @@ sound=Ses
 haptic=Titreme
 noHaptic=Bu enjamda ýok
 close=Ýap
+changes=Üýtgeşmeler
 version=Wersiýa
 mode=Tema
 mode0=Awtomatik

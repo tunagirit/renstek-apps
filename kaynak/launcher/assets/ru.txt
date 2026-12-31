@@ -7,6 +7,7 @@ sound=Звук
 haptic=Вибрация
 noHaptic=Нет на этом устройстве
 close=Закрыть
+changes=Изменения
 version=Версия
 mode=Тема
 mode0=Авто

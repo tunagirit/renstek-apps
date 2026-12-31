@@ -7,6 +7,7 @@ sound=အသံ
 haptic=တုန်ခါမှု
 noHaptic=ဤစက်တွင်မရှိပါ
 close=ပိတ်ရန်
+changes=ပြောင်းလဲမှုများ
 version=ဗားရှင်း
 mode=အပြင်အဆင်
 mode0=အလိုအလျောက်

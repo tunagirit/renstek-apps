@@ -7,6 +7,7 @@ sound=Lyd
 haptic=Vibration
 noHaptic=Ikke på denne enhed
 close=Luk
+changes=Ændringer
 version=Version
 mode=Tema
 mode0=Automatisk

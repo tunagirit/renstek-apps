@@ -7,6 +7,7 @@ sound=Toun
 haptic=Vibratioun
 noHaptic=Net op dësem Apparat
 close=Zoumaachen
+changes=Ännerungen
 version=Versioun
 mode=Design
 mode0=Automatesch

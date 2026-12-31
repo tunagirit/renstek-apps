@@ -7,6 +7,7 @@ sound=Geluid
 haptic=Trillen
 noHaptic=Niet op dit apparaat
 close=Sluiten
+changes=Wijzigingen
 version=Versie
 mode=Thema
 mode0=Automatisch

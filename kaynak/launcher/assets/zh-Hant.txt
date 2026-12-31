@@ -7,6 +7,7 @@ sound=聲音
 haptic=震動
 noHaptic=此裝置不支援
 close=關閉
+changes=更新內容
 version=版本
 mode=主題
 mode0=自動

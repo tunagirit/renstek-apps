@@ -7,6 +7,7 @@ sound=ध्वनि
 haptic=वाइब्रेशन
 noHaptic=इस डिवाइस पर नहीं है
 close=बंद करें
+changes=बदलाव
 version=संस्करण
 mode=थीम
 mode0=स्वचालित

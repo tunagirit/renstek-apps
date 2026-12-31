@@ -19,6 +19,7 @@ Renstek oyunlarını ve uygulamalarını yükleyip güncelleyen Android uygulama
 - İndirilecek adres, paket adı ve imza denetimi `Installs.java`'da kalır; uzaktan gelen listeye güvenilmez.
 - Kurulum izni indirmeden önce istenir: izin değişince Android launcher'ı kapatır, bekleyen oyun saklanan kayıttan sürer.
 - Android 5.0–7.1 GitHub'ın kök sertifikalarını tanımaz; `Roots.java` eksikleri `kaynak/launcher/res/raw/kokler.txt`'ten ekler. GitHub sertifika sağlayıcısını değiştirirse bu dosya güncellenir. Ağ değişikliği Android 5'te de denenir.
+- Değişiklikler ekranı uygulamanın kendi reposundaki `CHANGELOG.md` (Türkçe) ve `CHANGELOG.en.md` (diğer diller) dosyalarını `main` dalından okur; ikisi de her yayında birlikte güncellenir. Biçim: `## [0.1.0] – 2027-01-01` ve altında `- ` maddeleri. Launcher'ınki pakete de gömülür.
 - Sürüm bilgisi GitHub API'sinden değil `/releases/latest` yönlendirmesinden okunur (API sınırı saatte 60 istek).
 - Yayınlar `~/Renstek-imza` içindeki kalıcı anahtarla imzalanır (repoya girmez). Yayından önce `apksigner verify --print-certs` ile bak; özet `Installs.java` içindeki `CERT` ile aynı olmalı.
 - Yayın etiketi `v0.1.0`, dosya adı `renstek-apps-0.1.0.apk`; launcher kendini buradan günceller.

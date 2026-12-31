@@ -7,6 +7,7 @@ sound=声音
 haptic=振动
 noHaptic=此设备不支持
 close=关闭
+changes=更新内容
 version=版本
 mode=主题
 mode0=自动

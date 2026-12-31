@@ -7,6 +7,7 @@ sound=សំឡេង
 haptic=ការញ័រ
 noHaptic=មិនមាននៅលើឧបករណ៍នេះ
 close=បិទ
+changes=ការផ្លាស់ប្ដូរ
 version=កំណែ
 mode=រូបរាង
 mode0=ស្វ័យប្រវត្តិ

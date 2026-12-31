@@ -7,6 +7,7 @@ sound=Звук
 haptic=Вибрации
 noHaptic=Го нема на овој уред
 close=Затвори
+changes=Промени
 version=Верзија
 mode=Тема
 mode0=Автоматски

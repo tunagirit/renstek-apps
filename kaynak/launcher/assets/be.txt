@@ -7,6 +7,7 @@ sound=Гук
 haptic=Вібрацыя
 noHaptic=Няма на гэтай прыладзе
 close=Закрыць
+changes=Змены
 version=Версія
 mode=Тэма
 mode0=Аўтаматычна

@@ -7,6 +7,7 @@ sound=Ձայն
 haptic=Թրթռում
 noHaptic=Այս սարքում չկա
 close=Փակել
+changes=Փոփոխություններ
 version=Տարբերակ
 mode=Թեմա
 mode0=Ավտոմատ

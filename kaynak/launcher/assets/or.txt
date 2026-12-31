@@ -7,6 +7,7 @@ sound=ଧ୍ୱନି
 haptic=କମ୍ପନ
 noHaptic=ଏହି ଡିଭାଇସରେ ନାହିଁ
 close=ବନ୍ଦ କରନ୍ତୁ
+changes=ପରିବର୍ତ୍ତନଗୁଡ଼ିକ
 version=ସଂସ୍କରଣ
 mode=ଥିମ୍
 mode0=ସ୍ୱୟଂଚାଳିତ

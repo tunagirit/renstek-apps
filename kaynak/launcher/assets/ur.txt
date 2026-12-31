@@ -7,6 +7,7 @@ sound=آواز
 haptic=وائبریشن
 noHaptic=اس آلے پر موجود نہیں
 close=بند کریں
+changes=تبدیلیاں
 version=ورژن
 mode=تھیم
 mode0=خودکار

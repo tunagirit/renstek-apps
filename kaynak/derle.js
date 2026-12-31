@@ -15,6 +15,7 @@ try{require('./diller.js')('launcher')}catch(e){console.error(e);process.exit(1)
 fs.rmSync(out,{recursive:true,force:true});for(const d of['gen','liste','dex'])fs.mkdirSync(path.join(out,d),{recursive:true});
 // Oyun listesi gömülür: internetsiz ilk açılışta da oyunlar görünür
 fs.copyFileSync(path.join(root,'../oyunlar.json'),path.join(out,'liste/oyunlar.json'));
+for(const f of['CHANGELOG.md','CHANGELOG.en.md']){const s=fs.readFileSync(path.join(root,'..',f),'utf8');if(!s.includes(`## [${version}]`))throw f+' içinde '+version+' yok';fs.writeFileSync(path.join(out,'liste',f),s)}
 const res=path.join(out,'res.zip'),raw=path.join(out,'ham.apk'),al=path.join(out,'hizali.apk'),apk=path.join(dist,`renstek-apps-${version}.apk`);
 run(path.join(bt,'aapt2'),['compile','--dir',path.join(g,'res'),'-o',res]);
 run(path.join(bt,'aapt2'),['link','-o',raw,'-I',jar,'--manifest',path.join(g,'AndroidManifest.xml'),...['launcher/assets','cekirdek/assets'].flatMap(d=>['-A',path.join(root,d)]),'-A',path.join(out,'liste'),'--java',path.join(out,'gen'),'--min-sdk-version','21','--target-sdk-version','37','--version-name',version,'--version-code',''+code,res]);

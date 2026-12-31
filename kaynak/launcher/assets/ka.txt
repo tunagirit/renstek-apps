@@ -7,6 +7,7 @@ sound=ხმა
 haptic=ვიბრაცია
 noHaptic=ამ მოწყობილობაზე არ არის
 close=დახურვა
+changes=ცვლილებები
 version=ვერსია
 mode=თემა
 mode0=ავტომატური

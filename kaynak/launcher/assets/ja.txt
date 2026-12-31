@@ -7,6 +7,7 @@ sound=サウンド
 haptic=バイブレーション
 noHaptic=この端末にはありません
 close=閉じる
+changes=変更内容
 version=バージョン
 mode=テーマ
 mode0=自動
