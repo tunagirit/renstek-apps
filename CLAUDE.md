@@ -13,7 +13,8 @@ Renstek oyunlarını ve uygulamalarını yükleyip güncelleyen Android uygulama
 
 ## Kurallar
 - **Tasarım ve simgeler renstek-sudoku ile birebir aynıdır:** karolar, renkler, düğmeler, paneller, ayarlar ve dil ekranı oradaki `App.java`'dan alındı. Birinde değişen ötekinde de değişir.
-- Launcher simgesi oyunlarla aynı takımdadır: turuncu zemin, beyaz çizim.
+- Simge: turuncu zeminde beyaz alışveriş çantası, içinde dört uygulama karesi (biri daire); oyunlardaki çerçeve kullanılmaz. Dört yerde birlikte değişir: `branding/renstek-apps.svg`, `res/drawable/icon.xml`, `icon_on.xml`, `assets/simge.svg`.
+- Launcher kendi listesinde yalnızca kendi güncellemesi varken görünür.
 - Ekran yalnızca bir şey değişince çizilir.
 - İndirilecek adres, paket adı ve imza denetimi `Installs.java`'da kalır; uzaktan gelen listeye güvenilmez.
 - Kurulum izni indirmeden önce istenir: izin değişince Android launcher'ı kapatır, bekleyen oyun saklanan kayıttan sürer.

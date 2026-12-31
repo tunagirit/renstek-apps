@@ -4,6 +4,7 @@
 
 **Renstek Apps**'in ilk sürümü. Renstek Game Launcher ve Renstek App Launcher'ın yerini alır; baştan yazıldı.
 
+- Yeni simge: uygulama marketi çantası
 - Üstte iki sekme: Oyunlar ve Uygulamalar
 - Yeni Sudoku ile aynı tasarım: karolar, simgeler, yazı tipi, ayarlar
 - Kaydırma artık Android'in kendi kaydırma hareketini kullanır
