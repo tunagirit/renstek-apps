@@ -1,6 +1,6 @@
 # Renstek Apps
 
-Renstek oyunlarını ve uygulamalarını yükleyip güncelleyen Android uygulaması. Eski adı Renstek Game Launcher'dı; App Launcher 0.5.0'da bununla birleşti. Paket adı güncelleme sürsün diye `com.renstek.gamelauncher` kaldı. Saf Java ve Canvas, harici kütüphane yok. Rust sürümü (0.4.1 ve öncesi) bırakıldı, kodu buraya taşınmaz. iOS sonra: Apple başka uygulama kurmaya izin vermez.
+Renstek oyunlarını ve uygulamalarını yükleyip güncelleyen Android uygulaması. Eski adı Renstek Game Launcher'dı; App Launcher da bununla birleşti; numara 0.1.0'dan yeniden başladı. Paket adı güncelleme sürsün diye `com.renstek.gamelauncher` kaldı. Saf Java ve Canvas, harici kütüphane yok. Eski Rust launcher (0.4.1 ve öncesi) bırakıldı, kodu buraya taşınmaz. iOS sonra: Apple başka uygulama kurmaya izin vermez.
 
 - `oyunlar.json`: `oyunlar` ve `uygulamalar` dizileri, iki sekmenin listesi; kayıt biçimleri aynı. Launcher bunu `main` dalından okur, APK'ya da gömülür. `main`'e giden değişiklik hemen yayındadır.
 - `kaynak/cekirdek`: renstek-sudoku'daki ortak kod ve yazı tipleri. Farkı yalnızca `Ui.java`'daki kaydırma (Android'in `Scroller` ve `VelocityTracker`'ı); Sudoku'ya da aynen alınabilir.
@@ -23,7 +23,7 @@ Renstek oyunlarını ve uygulamalarını yükleyip güncelleyen Android uygulama
 - Yayın etiketi `v0.1.0`, dosya adı `renstek-apps-0.1.0.apk`; launcher kendini buradan günceller.
 
 ## Sürüm numaraları
-- Numara `kaynak/launcher/surum.txt` ve `App.VERSION` içinde, ikisi aynı olmalı. 0.4.1'den eski launcher'lar numaraya baktığı için küçültülmez. İlk yayın `0.1.0`; düzeltme üçüncü haneyi, yeni özellik ikinciyi artırır. `1.0.0`'a geçilmez, harfli numara kullanılmaz, ayrıca onay istenmez.
+- Numara `kaynak/launcher/surum.txt` ve `App.VERSION` içinde, ikisi aynı olmalı. Launcher kendi güncellemesini numaraya bakarak bulur, bu yüzden küçültülmez. İç numara (versionCode) 6001000'den başlar, eski launcher'ın (4001) üstüne kurulur. İlk yayın `0.1.0`; düzeltme üçüncü haneyi, yeni özellik ikinciyi artırır. `1.0.0`'a geçilmez, harfli numara kullanılmaz, ayrıca onay istenmez.
 
 ## Yeni oyun ya da uygulama eklemek
 `oyunlar.json` dosyasındaki `oyunlar` ya da `uygulamalar` dizisine kayıt eklenip `main` dalına gönderilir; launcher'ı yeniden yayınlamak gerekmez. Oyunun ya da uygulamanın:
