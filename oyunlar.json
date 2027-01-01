@@ -183,6 +183,52 @@
           ["Minicik", "Yaklaşık 2750 KB. Bir şey değişmedikçe ekran yeniden çizilmez."]
         ]
       }
+    },
+    {
+      "id": "backgammon",
+      "paket": "com.renstek.backgammon",
+      "repo": "tunagirit/renstek-backgammon",
+      "enAz": 300000,
+      "ad": {
+        "en": "Backgammon",
+        "tr": "Tavla"
+      },
+      "aciklama": {
+        "en": "Six kinds of backgammon, against the computer or a friend. No ads, works offline.",
+        "tr": "Altı tür tavla, bilgisayara ya da arkadaşına karşı. Reklamsız, internetsiz oynanır."
+      },
+      "ikon": "<svg viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M18.35,18h4.9L20.8,30.4zM18.35,46h4.9L20.8,33.6zM23.95,18h4.9L26.4,30.4zM23.95,46h4.9L26.4,33.6zM29.55,18h4.9L32,30.4zM29.55,46h4.9L32,33.6zM35.15,18h4.9L37.6,30.4zM35.15,46h4.9L37.6,33.6zM40.75,18h4.9L43.2,30.4zM40.75,46h4.9L43.2,33.6z\" fill=\"#fff\" opacity=\".4\"/><path d=\"M18.3,20.7a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM18.3,26a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM35.1,20.7a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM40.7,20.7a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM40.7,26a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM40.7,31.3a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM18.3,43.3a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM29.5,43.3a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM40.7,43.3a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM40.7,38a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0z\" fill=\"#fff\"/></svg>",
+      "gorseller": ["docs/ana-ekran.png", "docs/oyun.png", "docs/ozellik.png", "docs/koyu.png", "docs/tablet.png"],
+      "ozellikler": {
+        "en": [
+          ["Six games", "Classic, Kız Tavlası, Gul Bara, Tapa, Narde and Plakoto, each with its own short rules. Nothing is locked."],
+          ["Computer or a friend", "Four levels, or two players on one device. Play to 1, 3, 5 or 7 points, with a doubling cube in Classic if you like."],
+          ["Dice you can check", "The fingerprint of the dice is shown before the game and the key after it, so anyone can see that nothing was changed."],
+          ["Easy moves", "Tap or drag. Possible moves are marked, and you can undo until you confirm. Hints show a good move."],
+          ["Daily puzzles and badges", "Two positions every day: find the best move. Plus statistics for every game and 10 badges."],
+          ["Picks up where you left off", "Your game waits for you, even after the app is closed."],
+          ["RensPoint shop", "Earn points by playing and spend them on 12 boards, 12 checker sets, 12 dice and 12 colours. Never sold for money."],
+          ["Themes", "Light, dark, AMOLED black or automatic, plus colour-blind modes."],
+          ["Sound and vibration", "Short, soft wooden taps and light touches. Turn either off in the settings."],
+          ["82 languages", "Opens in your phone's language; change it in the settings."],
+          ["Every screen", "Phone, tablet, foldable, split screen and landscape."],
+          ["Tiny", "About 550 KB. The screen is redrawn only when something changes."]
+        ],
+        "tr": [
+          ["Altı tür", "Klasik, Kız Tavlası, Gülbahar, Hapis, Uzun Tavla ve Plakoto; her birinin kısa kural özeti var. Kilitli bölüm yok."],
+          ["Bilgisayar ya da arkadaş", "Dört seviye ya da aynı cihazda iki kişi. 1, 3, 5 ya da 7 puana oynanır; Klasik'te istersen katlama küpü açılır."],
+          ["Denetlenebilir zar", "Zarların özeti oyundan önce, anahtarı oyundan sonra gösterilir; hiçbir şeyin değişmediğini herkes görebilir."],
+          ["Kolay hamle", "Dokun ya da sürükle. Oynanabilen pullar işaretlenir, onaylayana kadar geri alınır. İpucu iyi bir hamle gösterir."],
+          ["Günlük bulmaca ve rozetler", "Her gün iki konum: en iyi hamleyi bul. Ayrıca her tür için istatistik ve 10 rozet."],
+          ["Kaldığın yerden devam", "Uygulama kapansa da yarım kalan oyun durur."],
+          ["RensPoint mağazası", "Oynadıkça puan kazan; 12 tahta, 12 pul takımı, 12 zar ve 12 renge harca. Parayla satılmaz."],
+          ["Tema", "Açık, koyu, AMOLED siyah ya da otomatik; ayrıca renk körü modları."],
+          ["Ses ve titreşim", "Kısa, yumuşak ahşap tıklar ve hafif dokunuşlar. İkisi de ayarlardan kapanır."],
+          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
+          ["Her ekran", "Telefon, tablet, katlanabilir, bölünmüş ve yatay ekran."],
+          ["Minicik", "Yaklaşık 550 KB. Bir şey değişmedikçe ekran yeniden çizilmez."]
+        ]
+      }
     }
   ],
   "uygulamalar": []
