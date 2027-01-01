@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.5] – 2027-01-01
+
+- New bottom bar: refresh and settings sit at the bottom of the home screen, back at the bottom of each page
+
 ## [0.1.4] – 2027-01-01
 
 - Changes: open an app's page to see what is new in each version. The changes of Renstek Apps are in the settings

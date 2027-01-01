@@ -1,5 +1,9 @@
 # Değişiklik Günlüğü
 
+## [0.1.5] – 2027-01-01
+
+- Yeni alt çubuk: yenileme ve ayarlar ana ekranın altında, geri düğmesi sayfaların altında
+
 ## [0.1.4] – 2027-01-01
 
 - Değişiklikler: uygulamanın sayfasında her sürümde neyin değiştiği görünür. Renstek Apps'in kendi değişiklikleri ayarlarda

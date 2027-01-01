@@ -54,6 +54,8 @@ public abstract class Ui extends View {
     private boolean[] quick = new boolean[64];
     private int hits;
     private int downId = -1, downArg;
+    /** Dokunmayı yalnızca yutan yer; odak buraya gitmez. */
+    protected int mute = -1;
     protected int focusId = -1, focusArg;
     protected boolean keys;
 
@@ -401,6 +403,11 @@ public abstract class Ui extends View {
     }
 
     /** "M x y L x y C … Z" biçimindeki kısa yol dilini çözer. */
+    /** Kaydırılan içeriğin dışında duran düğme: odak ona gelince sayfa kaymaz. */
+    protected boolean fixed(int id) {
+        return false;
+    }
+
     protected static Path path(String s) {
         Path p = new Path();
         String[] t = s.split(" ");
@@ -570,7 +577,8 @@ public abstract class Ui extends View {
         for (int i = 0; i < hits; i++) if (ids[i] == focusId && args[i] == focusArg) from = i;
         float least = Float.MAX_VALUE;
         for (int i = 0; i < hits; i++) {
-            if (i == from) continue;
+            // Yalnızca dokunmayı yutan yerler odak almaz
+            if (i == from || ids[i] == mute) continue;
             float d;
             if (from < 0) d = box[i * 4 + 1] * 4 + box[i * 4];
             else {
@@ -593,7 +601,7 @@ public abstract class Ui extends View {
         focusId = ids[best];
         focusArg = args[best];
         // Odaktaki satır ekranın dışındaysa oraya kay
-        if (scrollMax > 0) {
+        if (!fixed(focusId) && scrollMax > 0) {
             if (box[best * 4 + 3] > y1 - 60 * dp) scroll += box[best * 4 + 3] - y1 + 60 * dp;
             if (box[best * 4 + 1] < y0 + 80 * dp) scroll -= y0 + 80 * dp - box[best * 4 + 1];
         }

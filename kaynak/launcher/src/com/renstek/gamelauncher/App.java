@@ -25,7 +25,7 @@ import renstek.core.Ui;
 
 /** Bütün ekranlar. Görünüm renstek-sudoku App.java ile aynıdır; birinde değişen ötekinde de değişir. */
 final class App extends Ui implements Installs.Listener {
-    static final String VERSION = "0.1.4";
+    static final String VERSION = "0.1.5";
     private static final String SELF = "com.renstek.gamelauncher", SELF_REPO = "tunagirit/renstek-apps";
     /** Bu süreden eski sürüm bilgisi ekrana dönünce yenilenir; izin ekranından dönüş de bu süre beklenir (ms). */
     private static final long FRESH = 10 * 60 * 1000;
@@ -67,6 +67,9 @@ final class App extends Ui implements Installs.Listener {
     private final int accent = ORANGE, onAccent = ON_ORANGE;
     private int mine;
     private boolean light, wasNight;
+    /** Alt çubuk: yatık telefonda sağda durur. */
+    private boolean side;
+    private int strip;
 
     // Oyunlar
     private Game[] games;
@@ -115,6 +118,7 @@ final class App extends Ui implements Installs.Listener {
         feel = new Feel(a, new int[] {R.raw.dugme, R.raw.dugme, R.raw.dugme, R.raw.hata, R.raw.tamam, R.raw.tamam});
         for (int i = 0; i < set.length; i++) set[i] = store.getInt(SETTING[i], SETTING_DEFAULT[i]);
         style();
+        mute = SWALLOW;
         again.addArc(new RectF(4, 4, 20, 20), 0, 328);
         selfIcon = asset("simge.svg");
         games = Game.list(store.getString("list", null));
@@ -168,6 +172,7 @@ final class App extends Ui implements Installs.Listener {
         wasNight = night();
         light = set[MODE] == 1 || set[MODE] == 0 && !wasNight;
         int th = light ? 0 : 1 + set[DARK];
+        strip = th == 0 ? 0xFFDFE0E5 : th == 1 ? 0xFF26272D : 0xFF131316;
         mine = light ? mix(accent, 0xFF000000, .32f) : mix(accent, 0xFFFFFFFF, .3f);
         feel.sound = set[SOUND] == 1;
         feel.haptic = set[HAPTIC] == 1;
@@ -661,6 +666,13 @@ final class App extends Ui implements Installs.Listener {
     protected void draw() {
         enter = run(enter, .2f);
         if (sheet != NONE) slide = run(slide, .22f);
+        // Tam ekran görüntüde çubuk yok
+        float right = x1, low = y1;
+        side = x1 - x0 > (y1 - y0) * 1.05f && y1 - y0 < 480 * dp;
+        if (screen != SHOT) {
+            if (side) x1 -= 58 * dp;
+            else y1 -= 54 * dp;
+        }
         canvas.save();
         if (enter < 1) canvas.translate((1 - ease(enter)) * 28 * dp * (deeper == rtl ? -1 : 1), 0);
         if (screen != SHOT) mirror((x0 + x1) / 2);
@@ -674,9 +686,66 @@ final class App extends Ui implements Installs.Listener {
         }
         unmirror();
         canvas.restore();
+        if (screen != SHOT) toolbar(right, low);
         if (note != null && sheet == NONE) note();
+        x1 = right;
+        y1 = low;
         if (sheet != NONE) sheet();
         unmirror();
+    }
+
+    private void toolbar(float right, float low) {
+        float w = getWidth(), h = getHeight();
+        paint.setColor(strip);
+        if (side) {
+            canvas.drawRect(x1, 0, w, h, paint);
+            hit(x1, 0, w, h, SWALLOW, 0, true);
+        } else {
+            canvas.drawRect(0, y1, w, h, paint);
+            hit(0, y1, w, h, SWALLOW, 0, true);
+        }
+        float cx = (x1 + right) / 2, cy = (y1 + low) / 2, step = 60 * dp;
+        if (screen != HOME) {
+            // Geri düğmesi sayfanın sütunuyla hizalı; sağdan sola dillerde sağda durur
+            float x = side ? cx : Math.max(x0, (x0 + right - 544 * dp) / 2) + 32 * dp, y = side ? low - step / 2 : cy;
+            if (!side && rtl) x = x0 + right - x;
+            mirror(x);
+            item(back, x, y, BACK, 0);
+            unmirror();
+            return;
+        }
+        float l = column(x1 - x0 > 700 * dp ? 1000 : 520), gx = side ? cx : x0 + right - l - 12 * dp, gy = side ? y0 + step / 2 : cy, ax = side ? cx : gx - step, ay = side ? gy + step : cy;
+        if (!side && rtl) {
+            gx = x0 + right - gx;
+            ax = x0 + right - ax;
+        }
+        item(gear, gx, gy, GO, SETTINGS);
+        canvas.save();
+        // Denetim sürerken döner; bitince turunu tamamlar
+        if (checking || spin > 0) {
+            spin += dt * 1.1f;
+            if (spin >= 1) spin = checking ? spin - 1 : 0;
+            canvas.rotate(360 * spin, ax, ay);
+            more();
+        }
+        icon(again, ax, ay, 26 * dp, pressed(REFRESH, 0) ? mine : ink);
+        canvas.restore();
+        reach(ax, ay, REFRESH, 0);
+        if (side) text("v" + VERSION, cx, low - 16 * dp, 13 * dp, muted, CENTER, normal, 52 * dp);
+        else text("v" + VERSION, rtl ? x0 + right - l : l, cy, 13 * dp, muted, rtl ? RIGHT : LEFT, normal, 0);
+    }
+
+    private void item(Path p, float x, float y, int id, int arg) {
+        arrow(p, x, y, 26 * dp, pressed(id, arg) ? mine : ink);
+        reach(x, y, id, arg);
+    }
+
+    private void reach(float x, float y, int id, int arg) {
+        hit(x - 29 * dp, y - 27 * dp, x + 29 * dp, y + 27 * dp, id, arg, false);
+    }
+
+    protected boolean fixed(int id) {
+        return id == BACK || id == GO || id == REFRESH;
     }
 
     private void button(float l, float t, float rr, float b, String s, String side, int id, int arg, boolean main) {
@@ -712,10 +781,7 @@ final class App extends Ui implements Installs.Listener {
         canvas.drawRect(-getWidth(), 0, 2 * getWidth(), y0 + 60 * dp, paint);
         hit(-getWidth(), 0, 2 * getWidth(), y0 + 60 * dp, SWALLOW, 0, true);
         if (name == null) return;
-        float y = y0 + 32 * dp, l = column(520) - 12 * dp;
-        arrow(back, l + 20 * dp, y, 24 * dp, ink);
-        hit(l - 8 * dp, y0 + 4 * dp, l + 48 * dp, y0 + 60 * dp, BACK, 0, false);
-        text(name, l + 48 * dp, y, 20 * dp, ink, LEFT, bold, x1 - l - 110 * dp);
+        text(name, column(520) + 4 * dp, y0 + 32 * dp, 22 * dp, ink, LEFT, bold, x1 - x0 - 48 * dp);
     }
 
     private void picture(String key, String svg, float l, float t, float size) {
@@ -781,22 +847,7 @@ final class App extends Ui implements Installs.Listener {
             y += 140 * dp;
         }
         endPage(y - gap, null);
-        float hy = y0 + 32 * dp;
-        text("Renstek Apps", l + 2 * dp, hy, 25 * dp, ink, LEFT, title, rr - l - 112 * dp);
-        float gx = rr - 12 * dp, ax = gx - 50 * dp;
-        icon(gear, gx, hy, 25 * dp, ink);
-        hit(gx - 25 * dp, hy - 25 * dp, gx + 25 * dp, hy + 25 * dp, GO, SETTINGS, false);
-        canvas.save();
-        // Denetim sürerken döner; bitince turunu tamamlar
-        if (checking || spin > 0) {
-            spin += dt * 1.1f;
-            if (spin >= 1) spin = checking ? spin - 1 : 0;
-            canvas.rotate((rtl ? -360 : 360) * spin, ax, hy);
-            more();
-        }
-        icon(again, ax, hy, 25 * dp, ink);
-        canvas.restore();
-        hit(ax - 25 * dp, hy - 25 * dp, ax + 25 * dp, hy + 25 * dp, REFRESH, 0, false);
+        text("Renstek Apps", l + 2 * dp, y0 + 32 * dp, 25 * dp, ink, LEFT, title, rr - l - 4 * dp);
     }
 
     private int count(int tab) {
