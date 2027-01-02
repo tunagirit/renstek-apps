@@ -282,8 +282,8 @@
       "repo": "tunagirit/renstek-gems",
       "enAz": 1000000,
       "ad": {
-        "en": "Gems",
-        "tr": "Gems"
+        "en": "Gem Match",
+        "tr": "Taş Eşleştirme"
       },
       "aciklama": {
         "en": "Match three or more gems: three modes, special gems and combos. No ads, works offline.",
