@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/tunagirit/renstek-apps/releases"><img src="https://img.shields.io/badge/⬇_Download_for_Android-F26B1F?style=for-the-badge" alt="⬇ Download for Android"></a>
+  <a href="https://github.com/tunagirit/renstek-apps/releases/latest"><img src="https://img.shields.io/badge/Legacy%3A_Android_1.1_%E2%80%93_4.4-455a64?style=for-the-badge" alt="Legacy: Android 1.1 – 4.4"></a>
 </p>
 
 <p align="center">
@@ -13,8 +14,8 @@
 
 <p align="center">
   <a href="https://github.com/tunagirit/renstek-apps/releases/latest"><img src="https://img.shields.io/github/v/release/tunagirit/renstek-apps?label=version&color=F26B1F" alt="Latest version"></a>
-  <img src="https://img.shields.io/badge/Android_1.1–17-455a64" alt="Android 1.1–17">
-  <img src="https://img.shields.io/badge/Tested_on_a_real_phone%3A_Android_17-2e7d32" alt="Tested on a real phone: Android 17">
+  <img src="https://img.shields.io/badge/Android_1.1_%E2%80%93_17-455a64" alt="Android 1.1 – 17">
+  <img src="https://img.shields.io/badge/Tested_on_real_phones%3A_Android_2.3.3_%26_17-2e7d32" alt="Tested on real phones: Android 2.3.3 and 17">
   <img src="https://img.shields.io/badge/license-All%20rights%20reserved-b71c1c" alt="All rights reserved">
 </p>
 
@@ -65,8 +66,9 @@ There is no iOS version yet. On Android 1.1–4.4 the phone asks you to confirm 
 1. Download the file for your phone from [Releases](../../releases) and open it.
 2. If your phone asks, allow installing from this source. Renstek Apps asks for the same permission on your first install.
 
-### ✅ Tested on a real phone
-- **Android 17**
+### ✅ Tested on real phones
+- **Android 17**: the standard package
+- **Android 2.3.3**: the Legacy package
 
 ---
 
@@ -103,7 +105,8 @@ iOS sürümü henüz yok. Android 1.1–4.4'te telefon her kurulumda onay ister.
 2. Telefon isterse bu kaynaktan yüklemeye izin ver. İlk yüklemede Renstek Apps de kendisi için aynı izni ister.
 
 ### ✅ Gerçek telefonda denendi
-- **Android 17**
+- **Android 17**: normal paket
+- **Android 2.3.3**: Legacy paketi
 
 ---
 
