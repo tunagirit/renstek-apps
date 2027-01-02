@@ -25,7 +25,7 @@ import renstek.core.Ui;
 
 /** Bütün ekranlar. Görünüm renstek-sudoku App.java ile aynıdır; birinde değişen ötekinde de değişir. */
 final class App extends Ui implements Installs.Listener {
-    static final String VERSION = "0.1.5";
+    static final String VERSION = "0.1.6";
     private static final String SELF = "com.renstek.gamelauncher", SELF_REPO = "tunagirit/renstek-apps";
     /** Bu süreden eski sürüm bilgisi ekrana dönünce yenilenir; izin ekranından dönüş de bu süre beklenir (ms). */
     private static final long FRESH = 10 * 60 * 1000;
@@ -184,6 +184,10 @@ final class App extends Ui implements Installs.Listener {
         if (!locale.equals(Locale.getDefault().toString())) speak();
         if (night() != wasNight) style();
         invalidate();
+    }
+
+    void close() {
+        feel.close();
     }
 
     void pause() {

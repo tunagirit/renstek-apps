@@ -34,6 +34,7 @@ public class MainActivity extends Activity {
 
     protected void onDestroy() {
         installs.close();
+        app.close();
         super.onDestroy();
     }
 

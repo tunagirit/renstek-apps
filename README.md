@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://github.com/tunagirit/renstek-apps/releases/latest"><img src="https://img.shields.io/github/v/release/tunagirit/renstek-apps?label=version&color=F26B1F" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/Android_5.0%2B-455a64" alt="Android 5.0+">
+  <img src="https://img.shields.io/badge/Tested_on_a_real_phone%3A_Android_17-2e7d32" alt="Tested on a real phone: Android 17">
   <img src="https://img.shields.io/badge/license-All%20rights%20reserved-b71c1c" alt="All rights reserved">
 </p>
 
@@ -59,6 +60,9 @@ Requires Android 5.0 or later. There is no iOS version yet.
 1. Download `renstek-apps-….apk` from [Releases](../../releases) and open it.
 2. If your phone asks, allow installing from this source. Renstek Apps asks for the same permission on your first install.
 
+### ✅ Tested on a real phone
+- **Android 17**
+
 ---
 
 <a id="türkçe"></a>
@@ -87,6 +91,9 @@ Android 5.0 ve üstü gerekir. iOS sürümü henüz yok.
 
 1. [Releases](../../releases) sayfasından `renstek-apps-….apk` dosyasını telefona indirip aç.
 2. Telefon isterse bu kaynaktan yüklemeye izin ver. İlk yüklemede Renstek Apps de kendisi için aynı izni ister.
+
+### ✅ Gerçek telefonda denendi
+- **Android 17**
 
 ---
 

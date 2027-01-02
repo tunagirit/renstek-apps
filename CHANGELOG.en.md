@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.6] – 2027-01-02
+
+- Opening and closing the app again and again no longer leaves sound tasks behind
+- Holding the confirm key on a keyboard or remote presses a button only once
+
 ## [0.1.5] – 2027-01-01
 
 - New bottom bar: refresh and settings sit at the bottom of the home screen, back at the bottom of each page

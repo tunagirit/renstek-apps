@@ -1,5 +1,10 @@
 # Değişiklik Günlüğü
 
+## [0.1.6] – 2027-01-02
+
+- Tekrar tekrar girip çıkınca arkada biriken ses işleri artık kapanıyor
+- Klavyede ya da kumandada basılı tutulan onay tuşu düğmeye yalnızca bir kez basar
+
 ## [0.1.5] – 2027-01-01
 
 - Yeni alt çubuk: yenileme ve ayarlar ana ekranın altında, geri düğmesi sayfaların altında

@@ -5,6 +5,7 @@ import android.media.AudioManager;
 import android.media.SoundPool;
 import android.os.Handler;
 import android.os.HandlerThread;
+import android.os.Looper;
 import android.os.Process;
 import android.os.SystemClock;
 import android.os.Vibrator;
@@ -86,6 +87,19 @@ public final class Feel {
         here = false;
         thread.removeCallbacks(cool);
         thread.post(cool);
+    }
+
+    /** Uygulama kapanınca sesleri ve iş parçacığını bırakır; yoksa her açılışta biri daha birikir. */
+    public void close() {
+        rest();
+        thread.post(new Runnable() {
+            public void run() {
+                if (pool != null) pool.release();
+                pool = null;
+                warm = 0;
+                Looper.myLooper().quit();
+            }
+        });
     }
 
     public void play(final int kind) {
