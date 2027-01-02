@@ -229,6 +229,52 @@
           ["Minicik", "Yaklaşık 550 KB. Bir şey değişmedikçe ekran yeniden çizilmez."]
         ]
       }
+    },
+    {
+      "id": "chess",
+      "paket": "com.renstek.chess",
+      "repo": "tunagirit/renstek-chess",
+      "enAz": 300000,
+      "ad": {
+        "en": "Chess",
+        "tr": "Satranç"
+      },
+      "aciklama": {
+        "en": "Chess against the computer or a friend, with endless puzzles. No ads, works offline.",
+        "tr": "Bilgisayara ya da arkadaşına karşı satranç ve bitmeyen bulmacalar. Reklamsız, internetsiz oynanır."
+      },
+      "ikon": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" rx=\"14\" fill=\"#F26B1F\"/><rect x=\"11.5\" y=\"11.5\" width=\"41\" height=\"41\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"27.48\" y=\"18.15\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"18.15\" y=\"27.48\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"36.82\" y=\"27.48\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"27.48\" y=\"36.82\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#F79F6D\"/><rect x=\"18.15\" y=\"18.15\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"36.82\" y=\"18.15\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"27.48\" y=\"27.48\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"18.15\" y=\"36.82\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"36.82\" y=\"36.82\" width=\"9.03\" height=\"9.03\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"30.39\" y=\"19.13\" width=\"3.22\" height=\"3.22\" rx=\"1.61\" fill=\"#fff\"/><rect x=\"30.08\" y=\"21.94\" width=\"3.85\" height=\"0.96\" rx=\"0.48\" fill=\"#fff\"/><rect x=\"31.12\" y=\"22.19\" width=\"1.76\" height=\"2.89\" rx=\"0.24\" fill=\"#fff\"/><rect x=\"29.51\" y=\"24.67\" width=\"4.97\" height=\"1.6\" rx=\"0.56\" fill=\"#fff\"/><rect x=\"21.06\" y=\"28.47\" width=\"3.22\" height=\"3.22\" rx=\"1.61\" fill=\"#fff\"/><rect x=\"20.74\" y=\"31.28\" width=\"3.85\" height=\"0.96\" rx=\"0.48\" fill=\"#fff\"/><rect x=\"21.78\" y=\"31.52\" width=\"1.76\" height=\"2.89\" rx=\"0.24\" fill=\"#fff\"/><rect x=\"20.18\" y=\"34.01\" width=\"4.97\" height=\"1.6\" rx=\"0.56\" fill=\"#fff\"/><rect x=\"31.52\" y=\"28.15\" width=\"0.96\" height=\"2.73\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"30.64\" y=\"28.79\" width=\"2.73\" height=\"0.88\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"29.6\" y=\"30.56\" width=\"2.88\" height=\"2.88\" rx=\"1.44\" fill=\"#F26B1F\"/><rect x=\"31.52\" y=\"30.56\" width=\"2.88\" height=\"2.88\" rx=\"1.44\" fill=\"#F26B1F\"/><rect x=\"30.32\" y=\"32\" width=\"3.37\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"29.35\" y=\"34.01\" width=\"5.29\" height=\"1.6\" rx=\"0.56\" fill=\"#F26B1F\"/><rect x=\"20.02\" y=\"19.3\" width=\"1.36\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"21.99\" y=\"19.3\" width=\"1.36\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"23.95\" y=\"19.3\" width=\"1.36\" height=\"2.09\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"20.02\" y=\"20.66\" width=\"5.3\" height=\"1.36\" rx=\"0.32\" fill=\"#F26B1F\"/><rect x=\"20.9\" y=\"21.7\" width=\"3.53\" height=\"3.21\" rx=\"0.16\" fill=\"#F26B1F\"/><rect x=\"19.86\" y=\"24.67\" width=\"5.61\" height=\"1.6\" rx=\"0.56\" fill=\"#F26B1F\"/><rect x=\"39.72\" y=\"37.8\" width=\"3.22\" height=\"3.22\" rx=\"1.61\" fill=\"#F26B1F\"/><rect x=\"39.41\" y=\"40.61\" width=\"3.85\" height=\"0.96\" rx=\"0.48\" fill=\"#F26B1F\"/><rect x=\"40.45\" y=\"40.85\" width=\"1.76\" height=\"2.89\" rx=\"0.24\" fill=\"#F26B1F\"/><rect x=\"38.85\" y=\"43.34\" width=\"4.97\" height=\"1.6\" rx=\"0.56\" fill=\"#F26B1F\"/></svg>",
+      "gorseller": ["docs/ana-ekran.png", "docs/oyun.png", "docs/ozellik.png", "docs/koyu.png", "docs/tablet.png"],
+      "ozellikler": {
+        "en": [
+          ["Computer or a friend", "Eight levels with an approximate Elo from 500 to 2200, or two players on one device."],
+          ["Endless puzzles", "Almost 15,000 puzzles: find the mate, the best move or the winning endgame. Your rating picks the next one."],
+          ["Two daily challenges", "A puzzle and a game every day: win from a given position."],
+          ["With or without a clock", "No time limit, or 1, 3+2, 5, 10, 15+10 and 30 minutes."],
+          ["Easy to follow", "Tap or drag. Possible moves, the last move and check are marked. Move list, undo and a hint for the best move."],
+          ["Picks up where you left off", "Your game waits for you, even after the app is closed."],
+          ["RensPoint shop", "Earn points by playing and spend them on 12 boards, 12 piece sets and 12 colours. Never sold for money."],
+          ["Themes", "Light, dark, AMOLED black or automatic, plus colour-blind modes."],
+          ["Sound and vibration", "Short, soft wooden taps and light touches. Turn either off in the settings."],
+          ["82 languages", "Opens in your phone's language; change it in the settings."],
+          ["Every screen", "Phone, tablet, foldable, split screen and landscape."],
+          ["Tiny", "About 850 KB. The screen is redrawn only when something changes."]
+        ],
+        "tr": [
+          ["Bilgisayar ya da arkadaş", "Yaklaşık Elo'su 500'den 2200'e çıkan sekiz seviye ya da aynı cihazda iki kişi."],
+          ["Bitmeyen bulmacalar", "15.000'e yakın bulmaca: matı, en iyi hamleyi ya da kazandıran oyun sonunu bul. Sıradakini puanın belirler."],
+          ["Her gün iki görev", "Her gün bir bulmaca ve bir oyun: verilen konumdan kazan."],
+          ["Süreli ya da süresiz", "Süresiz ya da 1, 3+2, 5, 10, 15+10 ve 30 dakika."],
+          ["Kolay takip", "Dokun ya da sürükle. Gidilecek kareler, son hamle ve şah işaretlenir. Hamle listesi, geri alma ve en iyi hamle ipucu var."],
+          ["Kaldığın yerden devam", "Uygulama kapansa da yarım kalan oyun durur."],
+          ["RensPoint mağazası", "Oynadıkça puan kazan; 12 tahta, 12 taş seti ve 12 renge harca. Parayla satılmaz."],
+          ["Tema", "Açık, koyu, AMOLED siyah ya da otomatik; ayrıca renk körü modları."],
+          ["Ses ve titreşim", "Kısa, yumuşak ahşap tıklar ve hafif dokunuşlar. İkisi de ayarlardan kapanır."],
+          ["82 dil", "Telefonun diliyle açılır, ayarlardan değiştirilebilir."],
+          ["Her ekran", "Telefon, tablet, katlanabilir, bölünmüş ve yatay ekran."],
+          ["Minicik", "Yaklaşık 850 KB. Bir şey değişmedikçe ekran yeniden çizilmez."]
+        ]
+      }
     }
   ],
   "uygulamalar": []
