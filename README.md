@@ -39,7 +39,7 @@
 ## 🇬🇧 English
 
 ### What is it?
-**Renstek Apps** installs, opens and updates Renstek games and apps from one place on your Android phone or tablet. The first game is [Sudoku](https://github.com/tunagirit/renstek-sudoku).
+**Renstek Apps** installs, opens and updates Renstek games and apps from one place on your Android phone or tablet. There are 13 games so far, from [Sudoku](https://github.com/tunagirit/renstek-sudoku) to [Checkers](https://github.com/tunagirit/renstek-checkers).
 
 ### ✨ Highlights
 | | |
@@ -53,7 +53,7 @@
 | 🌗 **Themes** | Light, dark, AMOLED black or automatic. |
 | 🌍 **82 languages** | Opens in your phone's language; change it in the settings. Descriptions are in English and Turkish. |
 | 📐 **Every screen** | Phone, tablet, foldable, split screen and landscape. |
-| 🪶 **Tiny** | About 240 KB. |
+| 🪶 **Tiny** | About 280 KB. |
 
 ### 📲 Install
 | Your phone | File |
@@ -77,7 +77,7 @@ There is no iOS version yet. On Android 1.1–4.4 the phone asks you to confirm 
 ## 🇹🇷 Türkçe
 
 ### Nedir?
-**Renstek Apps**, Renstek oyunlarını ve uygulamalarını Android telefon ve tablette tek yerden yükler, açar ve günceller. İlk oyun: [Sudoku](https://github.com/tunagirit/renstek-sudoku).
+**Renstek Apps**, Renstek oyunlarını ve uygulamalarını Android telefon ve tablette tek yerden yükler, açar ve günceller. Şimdilik 13 oyun var: [Sudoku](https://github.com/tunagirit/renstek-sudoku), [Satranç](https://github.com/tunagirit/renstek-chess), [Tavla](https://github.com/tunagirit/renstek-backgammon), [Dama](https://github.com/tunagirit/renstek-checkers) ve diğerleri.
 
 ### ✨ Öne çıkanlar
 | | |
@@ -91,7 +91,7 @@ There is no iOS version yet. On Android 1.1–4.4 the phone asks you to confirm 
 | 🌗 **Tema** | Açık, koyu, AMOLED siyah ya da otomatik. |
 | 🌍 **82 dil** | Telefonun diliyle açılır, ayarlardan değiştirilebilir. Açıklamalar Türkçe ve İngilizcedir. |
 | 📐 **Her ekran** | Telefon, tablet, katlanabilir, bölünmüş ve yatay ekran. |
-| 🪶 **Minicik** | Yaklaşık 240 KB. |
+| 🪶 **Minicik** | Yaklaşık 280 KB. |
 
 ### 📲 Kurulum
 | Telefonun | Dosya |
