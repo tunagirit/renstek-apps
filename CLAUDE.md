@@ -10,6 +10,10 @@ Renstek oyunlarını ve uygulamalarını yükleyip güncelleyen Android uygulama
 ## Komutlar
 - Test: `sh kaynak/test.sh` · APK: `node kaynak/derle.js` → `dist/` · deneme imzasıyla: `node kaynak/derle.js deneme`
 - Android 5.0 – 17 desteklenir. Yeni Android çağrıları sürüm denetimiyle yapılır.
+- Legacy paketi (Android 1.1–4.4): `node kaynak/derle-legacy.js`, ekranlar ortak, ağ ve kurulum `kaynak/legacy/` içinde. Her sürümde iki paket birlikte yayınlanır (`renstek-apps-<sürüm>.apk` ve `-legacy.apk`); oyunlarda da Legacy paketi eksik olursa eski telefonda kurulum hata verir.
+- Eski Android GitHub'a bağlanamaz (TLS 1.2 yok): Legacy her şeyi `http://renstek.com/renstek-legacy.php` üzerinden alır. Kaynağı `kaynak/site/` içindedir; değişirse kullanıcı hosting paneline elle yükler. Yeni sürümleri en geç 10 dakikada kendisi görür.
+- Yol şifresiz olduğu için paket kurulmadan `Seal` ile denetlenir (`kaynak/legacy/test/SealTest.java`); bu denetim gevşetilmez.
+- `App`, `Game`, `Rules` ve `MainActivity` iki pakette ortaktır: Android 1.1'den sonraki çağrı buraya yazılmaz, `Modern` içinden geçer.
 
 ## Kurallar
 - **Tasarım ve simgeler renstek-sudoku ile birebir aynıdır:** karolar, renkler, düğmeler, paneller, ayarlar ve dil ekranı oradaki `App.java`'dan alındı. Birinde değişen ötekinde de değişir.

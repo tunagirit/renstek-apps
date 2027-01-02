@@ -1,0 +1,1 @@
+<resources><string name="app_name">Renstek Apps</string><color name="zemin">#ECECEF</color><style name="App" parent="android:Theme.NoTitleBar"><item name="android:windowBackground">@color/zemin</item></style></resources>

@@ -25,7 +25,7 @@ import renstek.core.Ui;
 
 /** Bütün ekranlar. Görünüm renstek-sudoku App.java ile aynıdır; birinde değişen ötekinde de değişir. */
 final class App extends Ui implements Installs.Listener {
-    static final String VERSION = "0.1.6";
+    static final String VERSION = "0.1.7";
     private static final String SELF = "com.renstek.gamelauncher", SELF_REPO = "tunagirit/renstek-apps";
     /** Bu süreden eski sürüm bilgisi ekrana dönünce yenilenir; izin ekranından dönüş de bu süre beklenir (ms). */
     private static final long FRESH = 10 * 60 * 1000;
@@ -250,7 +250,7 @@ final class App extends Ui implements Installs.Listener {
     public void catalog(String json) {
         Game[] l = Game.list(json);
         if (l != null) {
-            store.edit().putString("list", json).apply();
+            Modern.save(store.edit().putString("list", json));
             games = l;
             icons.clear();
             if (game != null) {
@@ -273,7 +273,7 @@ final class App extends Ui implements Installs.Listener {
             reached++;
             long v = Rules.version(tag);
             latest.put(repo, v);
-            store.edit().putLong("v:" + repo, v).apply();
+            Modern.save(store.edit().putLong("v:" + repo, v));
         } else if (latest(repo) == Rules.ASKING) latest.put(repo, Rules.FAILED);
         invalidate();
         if (!waiting.isEmpty()) return;
@@ -312,7 +312,7 @@ final class App extends Ui implements Installs.Listener {
             permit = id;
             StringBuilder b = new StringBuilder(id);
             for (String q : queue) b.append(' ').append(q);
-            store.edit().putString("wait", b.toString()).putLong("waitAt", System.currentTimeMillis()).apply();
+            Modern.save(store.edit().putString("wait", b.toString()).putLong("waitAt", System.currentTimeMillis()));
             open(ASK);
             return;
         }
@@ -346,7 +346,7 @@ final class App extends Ui implements Installs.Listener {
 
     private void forget() {
         permit = null;
-        store.edit().remove("wait").remove("waitAt").apply();
+        Modern.save(store.edit().remove("wait").remove("waitAt"));
         if (sheet == ASK) sheet = NONE;
     }
 
@@ -447,7 +447,7 @@ final class App extends Ui implements Installs.Listener {
     private String date(String iso) {
         try {
             int y = Integer.parseInt(iso.substring(0, 4)), m = Integer.parseInt(iso.substring(5, 7)), d = Integer.parseInt(iso.substring(8));
-            return DateFormat.getDateInstance(DateFormat.LONG, Locale.forLanguageTag(Text.LANGS[text.lang][0])).format(new GregorianCalendar(y, m - 1, d).getTime());
+            return DateFormat.getDateInstance(DateFormat.LONG, Modern.locale(Text.LANGS[text.lang][0])).format(new GregorianCalendar(y, m - 1, d).getTime());
         } catch (RuntimeException e) {
             return iso;
         }
@@ -580,18 +580,18 @@ final class App extends Ui implements Installs.Listener {
                     open(PICK);
                 } else if (a != HAPTIC || feel.canVibrate) {
                     set[a] ^= 1;
-                    store.edit().putInt(SETTING[a], set[a]).apply();
+                    Modern.save(store.edit().putInt(SETTING[a], set[a]));
                     style();
                 }
                 break;
             case CHOOSE:
                 set[pick] = a;
-                store.edit().putInt(SETTING[pick], a).apply();
+                Modern.save(store.edit().putInt(SETTING[pick], a));
                 closeSheet();
                 style();
                 break;
             case TONGUE:
-                store.edit().putString("lang", a < 0 ? "" : Text.LANGS[a][0]).apply();
+                Modern.save(store.edit().putString("lang", a < 0 ? "" : Text.LANGS[a][0]));
                 speak();
                 show(SETTINGS, false);
                 break;
@@ -756,7 +756,7 @@ final class App extends Ui implements Installs.Listener {
         int c = main ? accent : tile;
         if (pressed(id, arg)) c = mix(c, ink, .12f);
         box(l, t, rr, b, 16 * dp, c);
-        int fg = main ? onAccent : ink;
+        int fg = main ? onAccent : id == REMOVE ? light ? 0xFFC62828 : 0xFFFF8A80 : ink;
         float y = (t + b) / 2;
         if (side == null) text(s, (l + rr) / 2, y, (main ? 21 : 19) * dp, fg, CENTER, main ? bold : normal, rr - l - 24 * dp);
         else {
@@ -907,7 +907,7 @@ final class App extends Ui implements Installs.Listener {
         String now = g == null ? VERSION : have.containsKey(g.id) ? have.get(g.id).version : null;
         long v = latest(g == null ? SELF_REPO : g.repo);
         if (st == Rules.SOON) return t("soon");
-        if (st == Rules.UPDATE && v > Rules.version(now)) return "\u200e" + now + " → " + Rules.name(v);
+        if (st == Rules.UPDATE && v > Rules.version(now)) return (rtl ? "\u200e" : "") + now + " → " + Rules.name(v);
         // Baştan yazılan oyunda numara küçülür; yalnızca yenisi yazılır
         if (st == Rules.UPDATE) now = null;
         if (now == null && v < 0) return "";
@@ -968,6 +968,11 @@ final class App extends Ui implements Installs.Listener {
             button(l, y, rr, y + bh, t("changes"), v < 0 ? "" : Rules.name(v), NEWS, 0, false);
             y += bh + gap;
         }
+        if (have.containsKey(game.id) && st != Rules.FOREIGN && busy == null) {
+            // Onayı sistem sorar
+            button(l, y, rr, y + bh, t("uninstall"), null, REMOVE, i, false);
+            y += bh + gap;
+        }
         if (game.shots.length > 0) y = shots(l, y, rr) + gap;
         String[][] f = game.features(tr);
         for (String[] s : f) {
@@ -978,10 +983,6 @@ final class App extends Ui implements Installs.Listener {
                 paragraph(s[1], l + 16 * dp, y + 44 * dp, w - 32 * dp, 16 * dp, muted, true);
             }
             y += h + gap;
-        }
-        if (have.containsKey(game.id) && st != Rules.FOREIGN && busy == null) {
-            button(l, y, rr, y + bh, t("uninstall"), null, REMOVE, i, false);
-            y += bh + gap;
         }
         endPage(y - gap, game.name(tr));
     }

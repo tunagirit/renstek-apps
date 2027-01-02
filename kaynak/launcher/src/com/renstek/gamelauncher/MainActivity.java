@@ -26,6 +26,12 @@ public class MainActivity extends Activity {
         installs.resumed(true);
     }
 
+    /** Eski Android'de öbür ekrandan dönünce ilk kare görünmeyebilir: ekran kısa aralıkla yeniden çizilir. */
+    public void onWindowFocusChanged(boolean on) {
+        super.onWindowFocusChanged(on);
+        if (on && app != null) for (int i = 1; i <= 3; i++) app.postInvalidateDelayed(i * 150);
+    }
+
     protected void onPause() {
         super.onPause();
         installs.resumed(false);

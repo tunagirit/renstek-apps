@@ -1,5 +1,10 @@
 # Değişiklik Günlüğü
 
+## [0.1.7] – 2027-01-02
+
+- Yüklü uygulama artık kolayca silinir: "Kaldır" düğmesi uygulamanın sayfasında, "Oyna"nın hemen altında
+- Renstek Apps artık Android 1.1–4.4 telefonlarda da çalışır (Legacy paketi)
+
 ## [0.1.6] – 2027-01-02
 
 - Tekrar tekrar girip çıkınca arkada biriken ses işleri artık kapanıyor

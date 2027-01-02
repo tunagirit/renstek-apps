@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/tunagirit/renstek-apps/releases/latest"><img src="https://img.shields.io/github/v/release/tunagirit/renstek-apps?label=version&color=F26B1F" alt="Latest version"></a>
-  <img src="https://img.shields.io/badge/Android_5.0%2B-455a64" alt="Android 5.0+">
+  <img src="https://img.shields.io/badge/Android_1.1–17-455a64" alt="Android 1.1–17">
   <img src="https://img.shields.io/badge/Tested_on_a_real_phone%3A_Android_17-2e7d32" alt="Tested on a real phone: Android 17">
   <img src="https://img.shields.io/badge/license-All%20rights%20reserved-b71c1c" alt="All rights reserved">
 </p>
@@ -43,7 +43,7 @@
 ### ✨ Highlights
 | | |
 |---|---|
-| 🎮 **Games and apps in one place** | Two tabs: Games and Apps. Install, open and update with one tap, or update everything at once. New ones show up by themselves. |
+| 🎮 **Games and apps in one place** | Two tabs: Games and Apps. Install, open, update and uninstall from one place, or update everything at once. New ones show up by themselves. |
 | 🖼️ **Look before you install** | Tap one to see its screenshots and features. |
 | 🛡️ **Safe installs** | Only files signed by Renstek are installed. |
 | 🙅 **No ads, no account** | Nothing to sign up for, and no tracking. |
@@ -55,9 +55,14 @@
 | 🪶 **Tiny** | About 240 KB. |
 
 ### 📲 Install
-Requires Android 5.0 or later. There is no iOS version yet.
+| Your phone | File |
+|---|---|
+| Android 5.0–17 | `renstek-apps-….apk` |
+| Android 1.1–4.4 | `renstek-apps-…-legacy.apk` |
 
-1. Download `renstek-apps-….apk` from [Releases](../../releases) and open it.
+There is no iOS version yet. On Android 1.1–4.4 the phone asks you to confirm each install.
+
+1. Download the file for your phone from [Releases](../../releases) and open it.
 2. If your phone asks, allow installing from this source. Renstek Apps asks for the same permission on your first install.
 
 ### ✅ Tested on a real phone
@@ -75,7 +80,7 @@ Requires Android 5.0 or later. There is no iOS version yet.
 ### ✨ Öne çıkanlar
 | | |
 |---|---|
-| 🎮 **Oyunlar ve uygulamalar tek yerde** | İki sekme: Oyunlar ve Uygulamalar. Tek dokunuşla yükle, aç, güncelle; istersen hepsini birden güncelle. Yeniler listeye kendiliğinden gelir. |
+| 🎮 **Oyunlar ve uygulamalar tek yerde** | İki sekme: Oyunlar ve Uygulamalar. Yükle, aç, güncelle ya da sil; istersen hepsini birden güncelle. Yeniler listeye kendiliğinden gelir. |
 | 🖼️ **Yüklemeden önce gör** | Birine dokun; ekran görüntülerine ve özelliklerine bak. |
 | 🛡️ **Güvenli kurulum** | Yalnızca Renstek imzası taşıyan dosyalar kurulur. |
 | 🙅 **Reklam ve hesap yok** | Üye olmak gerekmez, izleme yapılmaz. |
@@ -87,9 +92,14 @@ Requires Android 5.0 or later. There is no iOS version yet.
 | 🪶 **Minicik** | Yaklaşık 240 KB. |
 
 ### 📲 Kurulum
-Android 5.0 ve üstü gerekir. iOS sürümü henüz yok.
+| Telefonun | Dosya |
+|---|---|
+| Android 5.0–17 | `renstek-apps-….apk` |
+| Android 1.1–4.4 | `renstek-apps-…-legacy.apk` |
 
-1. [Releases](../../releases) sayfasından `renstek-apps-….apk` dosyasını telefona indirip aç.
+iOS sürümü henüz yok. Android 1.1–4.4'te telefon her kurulumda onay ister.
+
+1. Telefonuna uygun dosyayı [Releases](../../releases) sayfasından indirip aç.
 2. Telefon isterse bu kaynaktan yüklemeye izin ver. İlk yüklemede Renstek Apps de kendisi için aynı izni ister.
 
 ### ✅ Gerçek telefonda denendi

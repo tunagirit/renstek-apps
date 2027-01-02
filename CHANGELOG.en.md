@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.7] – 2027-01-02
+
+- Installed apps are now easy to remove: the "Uninstall" button sits near the top of the app's page, just below "Play"
+- Renstek Apps now also runs on Android 1.1–4.4 phones (Legacy package)
+
 ## [0.1.6] – 2027-01-02
 
 - Opening and closing the app again and again no longer leaves sound tasks behind
